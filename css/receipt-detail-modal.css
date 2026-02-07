@@ -1,0 +1,275 @@
+/* ==========================================================================
+   RECEIPT-DETAIL-MODAL.CSS - Modal szczegółów paragonu, archiwum
+   ========================================================================== */
+
+/* === Receipt Detail Modal Content === */
+.receipt-detail-modal-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* === Receipt Detail Modal Header === */
+.receipt-detail-modal-header {
+    text-align: left;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+    margin-bottom: 1rem;
+}
+
+.receipt-detail-modal-header h3 {
+    font-size: 1.3rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 0.5rem;
+}
+
+.receipt-detail-modal-header p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.receipt-detail-modal-header strong {
+    color: var(--text-primary);
+}
+
+/* === Receipt Detail Modal Items === */
+.receipt-detail-modal-items {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.receipt-detail-modal-items .receipt-item {
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    background-color: var(--bg-panel);
+}
+
+.receipt-detail-modal-items .receipt-item .receipt-item-details-and-qty .item-name {
+    font-weight: 600;
+}
+
+/* === Receipt Detail Modal Footer === */
+.receipt-detail-modal-footer {
+    flex-shrink: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color-light);
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: flex-start;
+}
+
+.receipt-detail-modal-footer .modal-button {
+    flex: 1 1 auto;
+    min-width: 120px;
+}
+
+/* === Return Option Buttons === */
+.return-option-buttons {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.return-option-buttons .modal-button {
+    flex: 1;
+}
+
+/* === Return Item Controls === */
+.return-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.return-item-controls input[type="number"] {
+    width: 60px;
+    padding: 0.4rem;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.return-item-controls .return-all-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    background-color: var(--nexus-orange-light);
+    border: 1px solid var(--nexus-orange);
+    color: var(--nexus-orange-darker);
+    border-radius: var(--border-radius-sm);
+}
+
+.return-item-controls .return-all-btn:hover {
+    background-color: var(--nexus-orange);
+    color: white;
+}
+
+/* === Correction Item Row === */
+.correction-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    background-color: var(--bg-panel);
+}
+
+.correction-item-row.new-item {
+    border-left: 3px solid var(--nexus-green);
+}
+
+.correction-item-row.modified-item {
+    border-left: 3px solid var(--nexus-orange);
+}
+
+.correction-item-row .item-details {
+    flex-grow: 1;
+}
+
+.correction-item-row .item-name {
+    font-weight: 600;
+}
+
+.correction-item-row .item-modification-info {
+    font-size: 0.8em;
+    color: var(--text-secondary);
+}
+
+.correction-item-row .item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* === Correction Rows === */
+.correction-row-modified {
+    background-color: var(--nexus-orange-light) !important;
+    border-left: 4px solid var(--nexus-orange) !important;
+}
+
+.correction-row-new {
+    background-color: var(--nexus-green-light) !important;
+    border-left: 4px solid var(--nexus-green) !important;
+}
+
+.correction-row-removed {
+    background-color: var(--nexus-red-light) !important;
+    border-left: 4px solid var(--nexus-red) !important;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* === Item Original Info === */
+.item-original-info {
+    font-size: 0.8em;
+    color: var(--text-secondary);
+    margin-top: 0.2em;
+    line-height: 1.1;
+}
+
+/* === Correction Info Box === */
+.correction-info-box {
+    padding: 0.8rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid;
+}
+
+.correction-info-box p {
+    margin: 0.2em 0;
+    font-size: 0.9em;
+}
+
+.correction-info-box p:first-child {
+    font-weight: bold;
+    font-size: 1em;
+}
+
+/* === Receipt Archive Item === */
+.receipt-archive-item {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border-color-light);
+    cursor: pointer;
+    transition: background-color 0.1s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.receipt-archive-item:last-child {
+    border-bottom: none;
+}
+
+.receipt-archive-item:hover {
+    background-color: var(--bg-accent-light);
+}
+
+.receipt-archive-item .tx-id {
+    font-weight: 600;
+    color: var(--nexus-blue);
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.receipt-archive-item .tx-datetime {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-align: left;
+    line-height: 1.3;
+    margin-top: 0.15rem;
+}
+
+.receipt-archive-item .tx-total {
+    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+}
+
+.receipt-archive-item.corrected-item {
+    background-color: var(--nexus-orange-light);
+    border-left: 4px solid var(--nexus-orange-darker);
+}
+
+.receipt-archive-item.corrected-item .tx-id {
+    color: var(--nexus-orange-darker);
+    font-weight: 700;
+}
+
+.receipt-archive-item > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+    margin-right: 0.5rem;
+    min-width: 0;
+}
+
+/* === TX ID Cashier === */
+.tx-id-cashier {
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+/* === TX DB Detail Actions Button Disabled === */
+.tx-db-detail-actions button:disabled {
+    background-color: var(--nexus-grey-light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-disabled) !important;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    filter: none;
+}
+

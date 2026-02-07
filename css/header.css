@@ -1,0 +1,249 @@
+/* ==========================================================================
+   HEADER.CSS - Górny pasek, wskaźniki statusu
+   ========================================================================== */
+
+/* === Top Header Bar === */
+.top-header-bar {
+    flex-shrink: 0;
+    background-color: var(--bg-panel);
+    padding: 0.6rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(50, 70, 110, 0.05);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 55px;
+    gap: 1rem;
+    flex-wrap: nowrap;
+}
+
+.top-header-bar .header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--nexus-blue);
+    flex-shrink: 0;
+}
+
+.top-header-bar .header-title i {
+    font-size: 1rem;
+    color: var(--nexus-blue);
+}
+
+/* === Header Status Info === */
+.header-status-info {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.header-info-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.header-info-text i {
+    color: var(--nexus-grey);
+}
+
+/* === Header Status Indicators === */
+.header-status-indicators {
+    padding-left: 1rem;
+    border-left: 1px solid var(--border-color-light);
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.header-status-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-accent-light);
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color-light);
+    cursor: help;
+    transition: all 0.2s ease-out;
+}
+
+.header-status-item:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-soft);
+}
+
+.header-status-item .status-icon {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.header-status-item .status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.header-status-item .status-dot.online {
+    background-color: var(--nexus-green);
+    animation: pulse-green 2s infinite;
+}
+
+.header-status-item .status-dot.offline {
+    background-color: var(--nexus-red);
+    animation: pulse-red 2s infinite;
+}
+
+.header-status-item .status-dot.neutral {
+    background-color: var(--nexus-grey);
+}
+
+/* === Header Actions === */
+.top-header-bar .header-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.header-action-btn {
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+    border-radius: var(--border-radius-base);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15),
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -2px 2px rgba(0,0,0,0.1);
+    transition: all 0.15s ease-out;
+}
+
+.header-action-btn.btn-color-purple {
+    background-image: linear-gradient(160deg, var(--nexus-purple) 0%, #5a28c7 100%);
+}
+
+.header-action-btn.btn-color-blue {
+    background-image: linear-gradient(160deg, var(--nexus-blue) 0%, #0056b3 100%);
+}
+
+.header-action-btn.btn-color-orange {
+    background-image: linear-gradient(160deg, var(--nexus-orange) 0%, #e66a00 100%);
+}
+
+.header-action-btn.btn-color-red {
+    background-image: linear-gradient(160deg, var(--nexus-red) 0%, #d62c4d 100%);
+}
+
+.header-action-btn.btn-color-green {
+    background-image: linear-gradient(160deg, var(--nexus-green) 0%, #008f63 100%);
+}
+
+.header-action-btn.btn-color-grey {
+    background-image: linear-gradient(160deg, #6c757d 0%, #5a6268 100%);
+}
+
+.header-action-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 7px 14px rgba(0,0,0,0.2),
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -2px 2px rgba(0,0,0,0.1);
+    filter: brightness(1.1);
+}
+
+.header-action-btn:active {
+    transform: translateY(0px) scale(1);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.25);
+    filter: brightness(0.95);
+}
+
+/* === Sidebar Footer === */
+.sidebar-footer {
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-placeholder);
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    margin: 0 0.8rem;
+}
+
+/* === Sidebar Status Indicators === */
+.sidebar-status-indicators {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--border-color-light);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.status-item-detailed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.status-item-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease;
+}
+
+.status-indicator.online {
+    background-color: var(--nexus-green);
+    animation: pulse-green 2s infinite;
+}
+
+.status-indicator.offline {
+    background-color: var(--nexus-red);
+}
+
+.status-indicator.neutral {
+    background-color: var(--nexus-grey);
+}
+
+.status-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.status-details {
+    padding-left: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-placeholder);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.version-info {
+    font-size: 0.8rem;
+    color: var(--text-placeholder);
+    text-align: center;
+}
+

@@ -1,0 +1,364 @@
+/* ==========================================================================
+   OVERLAYS.CSS - Nakładki, ekran blokady, overlay zmiany
+   ========================================================================== */
+
+/* === Sales View Overlay === */
+.sales-view-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Efekt zamrożenia - nieprzezroczyste tło zamiast "mleka" */
+    background: rgba(255, 255, 255, 0.92);
+    /* WYŁĄCZONY blur - bardzo kosztowny dla GPU */
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--nexus-blue-darker);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+    pointer-events: none; /* Nie blokuj kliknięć gdy nieaktywny */
+    /* Optymalizacja - wyłącz transformacje i animacje */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    /* Efekt zamrożenia - lekki cień dla głębi */
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.05);
+}
+
+.sales-view-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; /* Blokuj kliknięcia tylko gdy aktywny */
+}
+
+.sales-view-overlay i {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 1;
+    color: var(--text-secondary);
+    /* Lepsza widoczność na zamrożonym tle - mniej niebieski */
+    transform: translateZ(0);
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.2));
+}
+
+.sales-view-overlay span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    /* Lepsza widoczność na zamrożonym tle - neutralny kolor */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transform: translateZ(0);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.sales-view-overlay #open-shift-prompt {
+    font-size: 0.9em;
+    margin-top: 1.5rem;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.sales-view-overlay #overlay-clock {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    opacity: 1;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    /* Lepsza widoczność na zamrożonym tle - neutralne tło zamiast niebieskiego */
+    transform: translateZ(0);
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* === Open Shift Button === */
+.sales-view-overlay .open-shift-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    background-color: var(--nexus-blue);
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    /* Minimalne przejścia dla wydajności */
+    transition: background-color 0.15s ease-out, transform 0.1s ease-out;
+    /* Lepszy cień dla widoczności na zamrożonym tle - przycisk może zostać niebieski */
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.3);
+    vertical-align: middle;
+    transform: translateZ(0);
+}
+
+.sales-view-overlay .open-shift-button:hover {
+    background-color: var(--nexus-blue-darker);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.35);
+}
+
+.sales-view-overlay .open-shift-button:active {
+    background-color: var(--nexus-blue);
+}
+
+.sales-view-overlay .open-shift-button i {
+    position: relative;
+    top: 1px;
+    font-size: 1em;
+}
+
+/* === Session Lock Overlay === */
+.session-lock-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(30, 40, 60, 0.92);
+    z-index: 2000;
+    /* backdrop-filter disabled for performance */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.session-lock-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lock-screen-box {
+    text-align: center;
+    color: var(--text-white);
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s var(--transition-bezier), opacity 0.3s var(--transition-bezier);
+}
+
+.session-lock-overlay.active .lock-screen-box {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.lock-screen-avatar {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.lock-screen-box h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.lock-screen-box p {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+.lock-screen-box .modal-button {
+    min-width: 200px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    background-color: var(--nexus-blue);
+}
+
+.lock-screen-box .modal-button:hover {
+    background-color: var(--nexus-blue-darker);
+}
+
+/* === Change Due Modal === */
+.change-due-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(30, 40, 60, 0.9);
+    /* backdrop-filter disabled for performance */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+}
+
+.change-due-modal-overlay.show {
+    opacity: 1;
+}
+
+.change-modal-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 4rem;
+    min-width: 380px;
+    background-color: var(--bg-panel);
+    background-image: radial-gradient(circle at top, hsla(158, 100%, 96%, 0.7) 0%, transparent 70%);
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-color);
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease-out;
+    overflow: hidden;
+}
+
+.change-modal-box.show {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+@keyframes content-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.change-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background-color: var(--nexus-green-light);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 179, 122, 0.2);
+    animation: content-appear 0.4s 0.1s backwards;
+}
+
+.change-modal-icon i {
+    font-size: 2.5rem;
+    color: var(--nexus-green-darker);
+}
+
+.change-modal-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: content-appear 0.4s 0.2s backwards;
+}
+
+.change-modal-value {
+    font-family: var(--font-main);
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--nexus-green-darker);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    animation: content-appear 0.4s 0.3s backwards;
+}
+
+.change-modal-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--text-placeholder);
+    cursor: pointer;
+    border-radius: 25%;
+    transition: all 0.2s ease-out;
+}
+
+.change-modal-close-btn:hover {
+    background-color: rgba(0,0,0,0.1);
+    color: var(--nexus-red);
+    transform: scale(1.1) rotate(90deg);
+}
+
+.change-modal-timer-bar-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background-color: var(--border-color-light);
+}
+
+.change-modal-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--nexus-green);
+    animation: countdown-timer linear forwards;
+}
+
+@keyframes countdown-timer {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+/* === Receipt Change Due Info === */
+.receipt-change-due-info {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--bg-accent-light);
+    border: 1px dashed var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    transform: translateY(-10px);
+    transition: all 0.25s ease-out;
+}
+
+.receipt-change-due-info strong {
+    font-family: var(--font-mono);
+}
+
+.receipt-change-due-info.visible {
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+    transform: translateY(0);
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+.receipt-change-due-info.fading-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+

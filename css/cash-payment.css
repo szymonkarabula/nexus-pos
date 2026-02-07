@@ -1,0 +1,796 @@
+/* ==========================================================================
+   CASH PAYMENT MODAL - Profesjonalny design zgodny ze standardami POS
+   ========================================================================== */
+
+/* Specjalna szerokość dla modala płatności gotówką */
+.modal-base.modal-large:has(.cash-payment-modal) {
+    min-width: 550px;
+    max-width: 95%;
+    width: auto;
+    transition: min-width 0.3s ease-in-out;
+}
+
+.modal-base.modal-large:has(.cash-payment-modal.has-numpad) {
+    min-width: 900px;
+    max-width: 95%;
+    width: auto;
+}
+
+/* Upewnij się, że modal-dialog ma odpowiednią wysokość dla numpada */
+.modal-dialog:has(.cash-payment-modal.has-numpad) {
+    max-height: 95vh;
+    overflow: visible;
+}
+
+.receipt-modal-content:has(.cash-payment-modal.has-numpad) {
+    overflow: visible;
+    max-height: none;
+}
+
+.modal-base.modal-large:has(.cash-payment-modal) .modal-content-area {
+    padding: 1.25rem;
+    overflow: visible;
+    max-height: none;
+}
+
+.modal-base.modal-large:has(.cash-payment-modal.has-numpad) .modal-content-area {
+    min-height: 400px;
+}
+
+.modal-base.modal-large:has(.cash-payment-modal) .modal-header {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 0;
+    position: relative;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* Przycisk toggle numpada */
+.cash-numpad-toggle-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-out;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.15);
+}
+
+.cash-numpad-toggle-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.25);
+}
+
+.cash-numpad-toggle-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.2);
+}
+
+.cash-numpad-toggle-btn.active {
+    background-color: var(--nexus-blue);
+    color: white;
+}
+
+.cash-numpad-toggle-btn i {
+    font-size: 1.1rem;
+}
+
+.modal-base.modal-large:has(.cash-payment-modal) .modal-actions,
+.modal-base.modal-large:has(.cash-payment-modal) .modal-footer {
+    padding: 1rem 1.25rem;
+    border-top: 2px solid var(--border-color);
+}
+
+/* Całkowite ukrycie domyślnego paska akcji w modalu płatności gotówką */
+.modal-base:has(.cash-payment-modal) .modal-actions {
+    display: none;
+}
+
+/* ===== GŁÓWNY LAYOUT ===== */
+.cash-payment-modal {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-items: stretch;
+    min-height: 380px;
+}
+
+/* Główna treść - lewa strona */
+.cash-payment-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    align-self: stretch;
+    justify-content: space-between;
+}
+
+/* Boczny panel z numpadem */
+.cash-payment-numpad-sidebar {
+    flex: 0 0 auto;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    justify-content: flex-start;
+}
+
+.cash-payment-modal:not(.has-numpad) .cash-payment-numpad-sidebar {
+    display: none;
+}
+
+/* ===== SEKCJA: KWOTA DO ZAPŁATY ===== */
+.cash-payment-header {
+    text-align: center;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-accent-dark, #2c3e50); /* Stonowany kolor */
+    border-radius: 10px;
+    border: 2px solid var(--border-color-light, #4a5a6a);
+    margin-bottom: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cash-amount-display {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.cash-amount-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cash-amount-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cash-amount-foreign {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.foreign-amount {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== SEKCJA: INPUT I RESZTA ===== */
+.cash-payment-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.cash-input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cash-input-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.cash-input-label i {
+    font-size: 1.2rem;
+    color: #28a745;
+}
+
+.cash-input-container {
+    width: 100%;
+    position: relative;
+}
+
+/* Duży, czytelny input zgodny z POS */
+.cash-amount-input.numpad-input-modern {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 2.25rem;
+    font-weight: 900;
+    text-align: center;
+    border: 3px solid #28a745;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1a1a1a;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+    cursor: text;
+    outline: none;
+    letter-spacing: 0.1em;
+}
+
+.cash-amount-input.numpad-input-modern:hover {
+    border-color: #218838;
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.3);
+}
+
+.cash-amount-input.numpad-input-modern:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.25), 0 8px 20px rgba(40, 167, 69, 0.3);
+    transform: scale(1.01);
+}
+
+.cash-amount-input.numpad-input-modern.input-error-shake {
+    animation: shake 0.5s ease-in-out;
+    border-color: #dc3545;
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.25);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+    20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+/* Wyświetlanie reszty - duże i czytelne */
+.cash-change-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+    margin-top: 0;
+}
+
+.cash-change-display.has-change {
+    background: #d4edda;
+    border-color: #28a745;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+}
+
+.cash-change-display.insufficient {
+    background: #f8d7da;
+    border-color: #dc3545;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+}
+
+.change-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.change-label::before {
+    content: '';
+    font-size: 1.2rem;
+}
+
+.cash-change-display.has-change .change-label {
+    color: #155724;
+}
+
+.cash-change-display.insufficient .change-label {
+    color: #721c24;
+}
+
+.change-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #495057;
+    transition: color 0.3s ease;
+}
+
+.cash-change-display.has-change .change-value {
+    color: #28a745;
+}
+
+.cash-change-display.insufficient .change-value {
+    color: #dc3545;
+}
+
+/* ===== NUMPAD - Przywrócenie domyślnego stylu z ciemnego motywu ===== */
+.cash-payment-numpad-sidebar .numpad-modern-container {
+    background: var(--bg-numpad-panel, linear-gradient(135deg, #2b3a4a 0%, #3a4a5a 100%));
+    border-color: var(--border-color, #4a5a6a);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.2),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cash-payment-numpad-sidebar .numpad-modern-btn {
+    background: var(--bg-numpad-keys, linear-gradient(135deg, #3a4a5a 0%, #4a5a6a 100%));
+    color: var(--text-primary, #e0e0e0);
+    border-color: var(--border-color-light, #5a6a7a);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.cash-payment-numpad-sidebar .numpad-modern-btn:hover {
+    background: var(--bg-numpad-keys-hover, linear-gradient(135deg, #4a5a6a 0%, #5a6a7a 100%));
+    border-color: var(--nexus-blue, #667eea);
+    color: var(--text-primary, #ffffff);
+}
+
+.cash-payment-numpad-sidebar .numpad-modern-btn:active {
+    background: var(--bg-numpad-keys-active, linear-gradient(135deg, #2b3a4a 0%, #3a4a5a 100%));
+    transform: translateY(1px);
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cash-payment-numpad-sidebar .numpad-btn-clear {
+    background: var(--nexus-red, linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%));
+    color: white;
+    border-color: transparent;
+}
+
+.cash-payment-numpad-sidebar .numpad-btn-clear:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+}
+
+.cash-payment-numpad-sidebar .numpad-btn-backspace {
+    background: var(--bg-secondary, linear-gradient(135deg, #6c757d 0%, #5a6268 100%));
+    color: white;
+    border-color: transparent;
+}
+
+.cash-payment-numpad-sidebar .numpad-btn-backspace:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #6c757d 100%);
+}
+
+.cash-payment-numpad-sidebar .numpad-modern-grid {
+    gap: 0.75rem;
+}
+
+
+/* ===== RESPONSYWNOŚĆ ===== */
+@media (max-width: 900px) {
+    .cash-payment-modal {
+        flex-direction: column;
+    }
+    
+    .cash-payment-numpad-sidebar {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .modal-base.modal-large:has(.cash-payment-modal.has-numpad) {
+        min-width: 900px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cash-amount-value {
+        font-size: 2.5rem;
+    }
+    
+    .cash-amount-input.numpad-input-modern {
+        font-size: 2.5rem;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .change-value {
+        font-size: 1.5rem;
+    }
+    
+    .modal-base.modal-large:has(.cash-payment-modal) {
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    .modal-base.modal-large:has(.cash-payment-modal) .modal-content-area {
+        padding: 1rem;
+    }
+    
+    .cash-payment-numpad-sidebar {
+        width: 100%;
+    }
+    
+    .cash-payment-numpad-sidebar .numpad-modern-btn {
+        min-height: 70px;
+        font-size: 1.8rem;
+    }
+}
+
+/* ===== ANIMACJE ===== */
+.cash-payment-modal {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== KAFELKI AKCJI - KOLOROWE ===== */
+.cash-payment-actions {
+    display: flex;
+    gap: 1rem;
+    padding: 0;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.cash-action-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1.25rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-height: 100px;
+}
+
+.cash-action-tile i {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.cash-action-tile span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Anuluj - stonowany czerwony */
+.cash-action-cancel {
+    background: var(--nexus-red-dark, #c0392b);
+}
+
+.cash-action-cancel:hover {
+    background: var(--nexus-red-darker, #a93226);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.cash-action-cancel:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Podziel Płatność - stonowany szary/niebieski */
+.cash-action-split {
+    background: var(--bg-secondary, #34495e);
+    color: var(--text-primary, #ecf0f1);
+}
+
+.cash-action-split:hover {
+    background: var(--bg-secondary-hover, #4a627a);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.cash-action-split:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Zatwierdź - stonowany zielony */
+.cash-action-confirm {
+    background: var(--nexus-green, #27ae60);
+}
+
+.cash-action-confirm:hover {
+    background: var(--nexus-green-darker, #229954);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.cash-action-confirm:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   CASH OPERATION MODAL (Wpłata/Wypłata) - Ten sam schemat co płatność gotówką
+   ========================================================================== */
+
+/* Specjalna szerokość dla modala operacji gotówkowych */
+.modal-base.modal-large:has(.cash-operation-modal) {
+    min-width: 450px;
+    max-width: 95%;
+    width: auto;
+    transition: min-width 0.3s ease-in-out;
+}
+
+.modal-base.modal-large:has(.cash-operation-modal.has-numpad) {
+    min-width: 900px;
+    max-width: 95%;
+    width: auto;
+}
+
+.modal-base.modal-large:has(.cash-operation-modal) .modal-content-area {
+    padding: 1.25rem;
+    overflow: visible;
+    max-height: none;
+}
+
+.modal-base.modal-large:has(.cash-operation-modal) .modal-header {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 0;
+    position: relative;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* Całkowite ukrycie domyślnego paska akcji */
+.modal-base:has(.cash-operation-modal) .modal-actions {
+    display: none;
+}
+
+/* Główny layout */
+.cash-operation-modal {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-items: stretch;
+    min-height: 300px;
+}
+
+/* Główna treść - lewa strona */
+.cash-operation-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    align-self: stretch;
+    justify-content: center;
+}
+
+/* Boczny panel z numpadem */
+.cash-operation-numpad-sidebar {
+    flex: 0 0 auto;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    justify-content: flex-start;
+}
+
+.cash-operation-modal:not(.has-numpad) .cash-operation-numpad-sidebar {
+    display: none;
+}
+
+/* Przycisk toggle numpada - spójny styl z przyciskiem klawiatury */
+.cash-op-numpad-toggle-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.15);
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    z-index: 10;
+}
+
+.cash-op-numpad-toggle-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.25);
+}
+
+.cash-op-numpad-toggle-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.2);
+}
+
+.cash-op-numpad-toggle-btn.active {
+    background-color: var(--nexus-blue);
+    color: white;
+}
+
+.cash-op-numpad-toggle-btn i {
+    font-size: 1.1rem;
+}
+
+/* Style numpada */
+.cash-operation-numpad-sidebar .numpad-modern-container {
+    background: var(--bg-numpad-panel, linear-gradient(135deg, #2b3a4a 0%, #3a4a5a 100%));
+    border-color: var(--border-color, #4a5a6a);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.2),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cash-operation-numpad-sidebar .numpad-modern-btn {
+    background: var(--bg-numpad-keys, linear-gradient(135deg, #3a4a5a 0%, #4a5a6a 100%));
+    color: var(--text-primary, #e0e0e0);
+    border-color: var(--border-color-light, #5a6a7a);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.cash-operation-numpad-sidebar .numpad-modern-btn:hover {
+    background: var(--bg-numpad-keys-hover, linear-gradient(135deg, #4a5a6a 0%, #5a6a7a 100%));
+    border-color: var(--nexus-blue, #667eea);
+    color: var(--text-primary, #ffffff);
+}
+
+.cash-operation-numpad-sidebar .numpad-modern-btn:active {
+    background: var(--bg-numpad-keys-active, linear-gradient(135deg, #2b3a4a 0%, #3a4a5a 100%));
+    transform: translateY(1px);
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cash-operation-numpad-sidebar .numpad-btn-clear {
+    background: var(--nexus-red, linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%));
+    color: white;
+    border-color: transparent;
+}
+
+.cash-operation-numpad-sidebar .numpad-btn-clear:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+}
+
+.cash-operation-numpad-sidebar .numpad-modern-grid {
+    gap: 0.75rem;
+}
+
+/* Input */
+.payment-amount-input.numpad-input-modern {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 2.25rem;
+    font-weight: 900;
+    text-align: center;
+    border: 3px solid var(--nexus-blue);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    cursor: text;
+    outline: none;
+    letter-spacing: 0.1em;
+}
+
+.payment-amount-input.numpad-input-modern:hover {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+.payment-amount-input.numpad-input-modern:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.25), 0 8px 20px rgba(102, 126, 234, 0.3);
+    transform: scale(1.01);
+}
+
+/* Kafelki akcji */
+.cash-operation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.cash-op-action-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-height: 70px;
+    width: 100%;
+}
+
+.cash-op-action-tile i {
+    font-size: 1.5rem;
+    margin-bottom: 0.15rem;
+}
+
+.cash-op-action-tile span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Anuluj - stonowany czerwony */
+.cash-op-action-cancel {
+    background: var(--nexus-red-dark, #c0392b);
+}
+
+.cash-op-action-cancel:hover {
+    background: var(--nexus-red-darker, #a93226);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.cash-op-action-cancel:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Dalej - stonowany niebieski */
+.cash-op-action-confirm {
+    background: var(--nexus-blue, #667eea);
+}
+
+.cash-op-action-confirm:hover {
+    background: var(--nexus-blue-darker, #5568d3);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.cash-op-action-confirm:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}

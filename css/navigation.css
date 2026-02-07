@@ -1,0 +1,82 @@
+/* =============================================
+   HEADER NAVIGATION STYLES
+   Style dla nawigacji w headerze
+   ============================================= */
+
+/* Główny kontener nawigacji */
+.header-navigation {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-left: 2rem;
+}
+
+/* Podstawowy styl dla każdego przycisku nawigacji */
+.header-nav-item a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15), 
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -2px 2px rgba(0,0,0,0.1);
+    transition: all 0.15s ease-out;
+    overflow: hidden;
+}
+
+/* Domyślnie ukrywamy tekst, zostawiając tylko ikonę */
+.header-nav-item a span {
+    display: none;
+}
+.header-nav-item a i {
+    font-size: 1.2rem;
+    transition: all 0.15s ease-out;
+}
+
+/* Styl dla AKTYWNEGO przycisku - rozszerza się i pokazuje tekst */
+.header-nav-item.active a {
+    width: auto;
+    padding: 0 1.2rem;
+    gap: 0.6em;
+}
+.header-nav-item.active a span {
+    display: inline;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Efekt po najechaniu myszką (dla wszystkich) lub gdy przycisk jest aktywny */
+.header-nav-item.active a,
+.header-nav-item a:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 7px 14px rgba(0,0,0,0.2),
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -2px 2px rgba(0,0,0,0.1);
+    filter: brightness(1.1);
+}
+
+/* Efekt wciśnięcia przycisku */
+.header-nav-item a:active {
+    transform: translateY(0px) scale(1);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.25);
+    filter: brightness(0.95);
+}
+
+/* Definicje kolorów dla poszczególnych przycisków */
+.nav-color-blue a { background-image: linear-gradient(160deg, var(--nexus-blue) 0%, #0056b3 100%); }
+.nav-color-green a { background-image: linear-gradient(160deg, var(--nexus-green) 0%, #008f63 100%); }
+.nav-color-orange a { background-image: linear-gradient(160deg, var(--nexus-orange) 0%, #e66a00 100%); }
+.nav-color-purple a { background-image: linear-gradient(160deg, var(--nexus-purple) 0%, #5a28c7 100%); }
+.nav-color-teal a { background-image: linear-gradient(160deg, #17a2b8, #117a8b); }
+.nav-color-red a { background-image: linear-gradient(160deg, var(--nexus-red) 0%, #d62c4d 100%); }
+.nav-color-pink a { background-image: linear-gradient(160deg, #e83e8c, #c21a68); }
+.nav-color-grey a { background-image: linear-gradient(160deg, #6c757d, #5a6268 100%); }
+

@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\szymo\\Desktop\\Kasa Micha\u0142\\Kasa fiskalna\\drivers\\FiscalBrigde\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FB1459B8-0C2E-4D83-9151-4963346BCABA}|FiscalBrigde\\FiscalBrigde.csproj|c:\\users\\szymo\\desktop\\kasa micha\u0142\\kasa fiskalna\\drivers\\fiscalbrigde\\fiscalbrigde\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FB1459B8-0C2E-4D83-9151-4963346BCABA}|FiscalBrigde\\FiscalBrigde.csproj|solutionrelative:fiscalbrigde\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\szymo\\Desktop\\Kasa Micha\u0142\\Kasa fiskalna\\drivers\\FiscalBrigde\\FiscalBrigde\\Program.cs",
+              "RelativeDocumentMoniker": "FiscalBrigde\\Program.cs",
+              "ToolTip": "C:\\Users\\szymo\\Desktop\\Kasa Micha\u0142\\Kasa fiskalna\\drivers\\FiscalBrigde\\FiscalBrigde\\Program.cs*",
+              "RelativeToolTip": "FiscalBrigde\\Program.cs*",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAwGIAAAD3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T19:26:04.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

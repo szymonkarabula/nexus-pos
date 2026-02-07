@@ -1,0 +1,106 @@
+========================================
+NEXUS POS - INSTALACJA NA STARSZYCH KOMPUTERACH
+========================================
+
+Jeśli masz stary komputer z 32-bitowym Windows, musisz użyć specjalnej wersji instalatora.
+
+========================================
+KROK 1: SPRAWDŹ ARCHITEKTURĘ SYSTEMU
+========================================
+
+Metoda 1 - Przez właściwości komputera:
+1. Kliknij prawym przyciskiem na "Ten komputer" lub "Mój komputer"
+2. Wybierz "Właściwości"
+3. Sprawdź "Typ systemu":
+   - "System operacyjny 64-bitowy" → użyj normalnego instalatora
+   - "System operacyjny 32-bitowy" → użyj instalatora 32-bit
+
+Metoda 2 - Przez wiersz polecenia:
+1. Naciśnij Win + R
+2. Wpisz: cmd
+3. Wpisz: systeminfo | findstr /C:"System Type"
+4. Jeśli widzisz "x64" → użyj normalnego instalatora
+5. Jeśli widzisz "x86" → użyj instalatora 32-bit
+
+========================================
+KROK 2: POBIERZ ODPOWIEDNI INSTALATOR
+========================================
+
+DLA 64-BITOWEGO WINDOWS:
+- Plik: NEXUS POS SETUP 6.1.XXX.exe
+- Rozmiar: ~150-200 MB
+
+DLA 32-BITOWEGO WINDOWS:
+- Plik: NEXUS POS SETUP 6.1.XXX-32bit.exe
+- Rozmiar: ~130-180 MB
+
+WAŻNE: Jeśli użyjesz niewłaściwego instalatora, zobaczysz błąd:
+"This app can't run on your PC" lub "64-bit Windows is required"
+
+========================================
+KROK 3: INSTALACJA
+========================================
+
+1. Skopiuj odpowiedni instalator na komputer
+2. Kliknij prawym przyciskiem na instalator
+3. Wybierz "Uruchom jako administrator"
+4. Postępuj zgodnie z instrukcjami na ekranie
+5. Po instalacji uruchom NEXUS POS
+
+========================================
+WYMAGANIA SYSTEMOWE - 32-BIT
+========================================
+
+Minimalne:
+- Windows 7/8/10/11 (32-bit)
+- Procesor: Intel Pentium 4 lub nowszy
+- RAM: 2 GB
+- Dysk: 500 MB wolnego miejsca
+
+Zalecane:
+- Windows 10 (32-bit)
+- Procesor: Intel Core 2 Duo lub nowszy
+- RAM: 4 GB
+- Dysk: 1 GB wolnego miejsca
+
+========================================
+ROZWIĄZYWANIE PROBLEMÓW
+========================================
+
+Problem: "This app can't run on your PC"
+Rozwiązanie: Używasz niewłaściwego instalatora. Sprawdź architekturę systemu (Krok 1).
+
+Problem: "64-bit Windows is required"
+Rozwiązanie: Masz 32-bitowy Windows. Użyj instalatora z sufiksem "-32bit".
+
+Problem: Aplikacja działa wolno
+Rozwiązanie:
+1. Zamknij inne programy
+2. Zwiększ RAM do 4 GB
+3. Wyłącz automatyczną synchronizację w ustawieniach
+
+Problem: Instalator nie uruchamia się
+Rozwiązanie:
+1. Uruchom jako administrator
+2. Wyłącz antywirus tymczasowo
+3. Sprawdź czy masz wystarczająco miejsca na dysku
+
+========================================
+WSPARCIE
+========================================
+
+Jeśli masz problemy z instalacją:
+1. Sprawdź logi w: %APPDATA%\NEXUS POS\logs\
+2. Skontaktuj się z supportem: support@nexus-pos.pl
+3. Telefon: +48 XXX XXX XXX
+
+========================================
+WAŻNE INFORMACJE
+========================================
+
+✓ Wersja 32-bit ma wszystkie funkcje wersji 64-bit
+✓ Może działać nieco wolniej na bardzo starych komputerach
+✓ Aktualizacje będą automatyczne (dla odpowiedniej wersji)
+✓ Nie możesz zmienić z 32-bit na 64-bit bez reinstalacji
+
+========================================

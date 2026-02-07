@@ -1,0 +1,1199 @@
+{
+  "timestamp": "2026-01-22T18:47:30.300516",
+  "analiza_logow": {
+    "total_lines": 1000,
+    "endpoints": {
+      "/v2/devices/get_events": 132,
+      "/v2/mp/status": 6,
+      "/menu/diagnostics": 1,
+      "/v2/pos/online/receipts/send_receipt": 1,
+      "/menu/register": 1,
+      "/v2/auth/registration": 18,
+      "/v2/mp/diagnostics": 1,
+      "/v2/mp/version": 2
+    },
+    "http_methods": {
+      "POST": 160,
+      "GET": 2
+    },
+    "status_codes": {
+      "200": 139,
+      "502": 2,
+      "499": 3,
+      "500": 4,
+      "492": 14
+    },
+    "errors_count": 45,
+    "registrations_count": 48,
+    "receipts_count": 2,
+    "promotions_count": 0,
+    "sample_errors": [
+      "[2026-01-22 18:39:27.616] [E] [23252] [http-server] session #171: closed (stream truncated)",
+      "[2026-01-22 18:39:28.791] [I] [18740] [http-client] session #336: HTTP/1.1 500 Internal Server Error (took 160ms)",
+      "[2026-01-22 18:39:28.791] [E] [7152] [edge-api-reg] Registration request failed: 500 Internal Server Error",
+      "[2026-01-22 18:39:28.791] [I] [7152] [http-server] session #172: HTTP/1.1 500 Internal Server Error",
+      "[2026-01-22 18:39:28.792] [E] [18740] [http-server] session #172: closed (stream truncated)",
+      "[2026-01-22 18:40:09.198] [E] [23252] [edge-api-agent] registration data not found",
+      "[2026-01-22 18:43:17.138] [E] [13256] [http-server] session #173: closed (Istniejce poczenie zostao gwatownie zamknite przez zdalnego hosta)",
+      "[2026-01-22 18:43:17.654] [E] [18740] [http-server] session #174: closed (Istniejce poczenie zostao gwatownie zamknite przez zdalnego hosta)",
+      "[2026-01-22 18:45:00.544] [E] [18740] [http-server] session #175: closed (Istniejce poczenie zostao gwatownie zamknite przez zdalnego hosta)",
+      "[2026-01-22 18:45:00.554] [E] [13256] [http-server] session #176: closed (Istniejce poczenie zostao gwatownie zamknite przez zdalnego hosta)"
+    ],
+    "sample_registrations": [
+      "[2026-01-22 18:39:28.630] [I] [18740] [endpoint-handler] POST /v2/auth/registration request handler",
+      "[2026-01-22 18:39:28.630] [I] [18740] [edge-api-reg] process registration request",
+      "[2026-01-22 18:39:28.630] [I] [18740] [http-client] session #336: POST /v2/auth/registration HTTP/1.1",
+      "[2026-01-22 18:39:28.791] [E] [7152] [edge-api-reg] Registration request failed: 500 Internal Server Error",
+      "[2026-01-22 18:40:09.198] [E] [23252] [edge-api-agent] registration data not found"
+    ],
+    "sample_receipts": [
+      "[2026-01-22 18:34:41.479] [I] [13256] [http-server] session #160: POST /v2/pos/online/receipts/send_receipt HTTP/1.1",
+      "[2026-01-22 18:34:41.483] [I] [13256] [endpoint-handler] POST /v2/pos/online/receipts/send_receipt request handler"
+    ]
+  },
+  "analiza_plikow": {
+    "config2": {
+      "edge_api": {
+        "environment": "EP/TEST",
+        "environment_selected": true,
+        "environments": {
+          "EP/PROD": {
+            "host": "edge-api.europlatform.pl",
+            "port": 443
+          },
+          "EP/TEST": {
+            "host": "edge-api-test.europlatform.pl",
+            "port": 443
+          },
+          "WL/PROD": {
+            "host": "edge-api.hswl1.pl",
+            "port": 443
+          },
+          "WL/TEST": {
+            "host": "edge-api-t.especjal.pl",
+            "port": 443
+          }
+        }
+      },
+      "server": {
+        "address": "0.0.0.0",
+        "port": 10443
+      },
+      "ui": {
+        "show-window": false
+      }
+    },
+    "remote_config": {
+      "size": 6192,
+      "first_bytes_hex": "804a2bdcc31a91e38e447284865646859e92d8cbc192cc5410245164c814d62e283c7d124343bd864a2a6ee9a0c47b2ccd0d",
+      "entropy": 0.041343669250646,
+      "is_encrypted": false
+    },
+    "registration_data": {
+      "size": 1344,
+      "first_bytes_hex": "7901a0aa7667063215e9bdde3858d282c5b9058b5ba4674096e69e0017c6ffc6b49b858f37fa1f184238c18cdb0b0e07aa19",
+      "entropy": 0.18824404761904762
+    },
+    "all_files": {
+      "config2.json": {
+        "size": 763,
+        "modified": "2026-01-22T18:39:00.072313"
+      },
+      "config2.json.backup": {
+        "size": 765,
+        "modified": "2026-01-21T21:35:40.960158"
+      },
+      "config2.json.bak": {
+        "size": 765,
+        "modified": "2026-01-22T13:40:09.135575"
+      },
+      "encryption_version": {
+        "size": 3,
+        "modified": "2026-01-22T13:19:55.203159"
+      },
+      "extended_diagnostics": {
+        "size": 464,
+        "modified": "2026-01-22T13:40:09.159003"
+      },
+      "remote_config.json": {
+        "size": 6192,
+        "modified": "2026-01-21T21:35:36.548182"
+      },
+      "trace.log": {
+        "size": 4692284,
+        "modified": "2026-01-22T18:45:00.554638"
+      },
+      "events\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.190243"
+      },
+      "firmware\\radsrv32.exe.enc": {
+        "size": 31,
+        "modified": "2026-01-22T13:50:09.295730"
+      },
+      "generic\\cr_promos_table_str": {
+        "size": 224,
+        "modified": "2026-01-21T13:18:34.306086"
+      },
+      "generic\\last_pos_diagnostics": {
+        "size": 832,
+        "modified": "2026-01-22T11:46:11.372671"
+      },
+      "generic\\online_request_id": {
+        "size": 16,
+        "modified": "2026-01-21T21:46:21.766994"
+      },
+      "generic\\promos_by_ean": {
+        "size": 48,
+        "modified": "2026-01-21T13:18:34.300103"
+      },
+      "generic\\promos_global": {
+        "size": 16,
+        "modified": "2026-01-21T13:18:33.883426"
+      },
+      "generic\\promos_promoset": {
+        "size": 16,
+        "modified": "2026-01-21T13:18:33.886393"
+      },
+      "generic\\promos_table_str": {
+        "size": 656,
+        "modified": "2026-01-21T13:18:34.303087"
+      },
+      "generic\\rad_emka_onrid_map": {
+        "size": 16,
+        "modified": "2026-01-21T21:46:21.748006"
+      },
+      "generic\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:40.965156"
+      },
+      "generic\\receipt_737883797084000364990001_3": {
+        "size": 816,
+        "modified": "2026-01-21T21:46:21.769992"
+      },
+      "generic\\registration_data.json": {
+        "size": 1344,
+        "modified": "2026-01-21T13:18:23.324125"
+      },
+      "generic\\transaction_registry": {
+        "size": 240,
+        "modified": "2026-01-21T21:46:21.773991"
+      },
+      "logbook\\archive\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.176592"
+      },
+      "logbook\\broken\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.178586"
+      },
+      "logbook\\calculate_status\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.179583"
+      },
+      "logbook\\diagnostics\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.181018"
+      },
+      "logbook\\events_results\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.183200"
+      },
+      "logbook\\failed\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.177589"
+      },
+      "logbook\\promos\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.184324"
+      },
+      "logbook\\promos_inactivated\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.186585"
+      },
+      "logbook\\receipts\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.185327"
+      },
+      "rad\\config.json": {
+        "size": 64,
+        "modified": "2026-01-21T09:02:39.484367"
+      },
+      "rad\\config2.json": {
+        "size": 765,
+        "modified": "2026-01-21T21:35:40.960158"
+      },
+      "rad\\config2.json.bak": {
+        "size": 765,
+        "modified": "2026-01-21T21:35:40.961159"
+      },
+      "rad\\encryption_version": {
+        "size": 3,
+        "modified": "2026-01-21T09:02:44.883196"
+      },
+      "rad\\extended_diagnostics": {
+        "size": 480,
+        "modified": "2026-01-21T21:35:40.977165"
+      },
+      "rad\\remote_config.json": {
+        "size": 6192,
+        "modified": "2026-01-21T21:35:36.548182"
+      },
+      "rad\\trace.log": {
+        "size": 1507220,
+        "modified": "2026-01-22T12:15:46.205181"
+      },
+      "rad\\events\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.027022"
+      },
+      "rad\\firmware\\radsrv32.exe.enc": {
+        "size": 0,
+        "modified": "2026-01-21T21:45:41.144965"
+      },
+      "rad\\generic\\cr_promos_table_str": {
+        "size": 224,
+        "modified": "2026-01-21T13:18:34.306086"
+      },
+      "rad\\generic\\last_pos_diagnostics": {
+        "size": 832,
+        "modified": "2026-01-22T11:46:11.372671"
+      },
+      "rad\\generic\\online_request_id": {
+        "size": 16,
+        "modified": "2026-01-21T21:46:21.766994"
+      },
+      "rad\\generic\\promos_by_ean": {
+        "size": 48,
+        "modified": "2026-01-21T13:18:34.300103"
+      },
+      "rad\\generic\\promos_global": {
+        "size": 16,
+        "modified": "2026-01-21T13:18:33.883426"
+      },
+      "rad\\generic\\promos_promoset": {
+        "size": 16,
+        "modified": "2026-01-21T13:18:33.886393"
+      },
+      "rad\\generic\\promos_table_str": {
+        "size": 656,
+        "modified": "2026-01-21T13:18:34.303087"
+      },
+      "rad\\generic\\rad_emka_onrid_map": {
+        "size": 16,
+        "modified": "2026-01-21T21:46:21.748006"
+      },
+      "rad\\generic\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:40.965156"
+      },
+      "rad\\generic\\receipt_737883797084000364990001_3": {
+        "size": 816,
+        "modified": "2026-01-21T21:46:21.769992"
+      },
+      "rad\\generic\\registration_data.json": {
+        "size": 1344,
+        "modified": "2026-01-21T13:18:23.324125"
+      },
+      "rad\\generic\\transaction_registry": {
+        "size": 240,
+        "modified": "2026-01-21T21:46:21.773991"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_18_43_diagnostics_0": {
+        "size": 816,
+        "modified": "2026-01-21T13:18:43.526754"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_19_03_diagnostics_0": {
+        "size": 816,
+        "modified": "2026-01-21T13:19:03.759092"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_19_23_event_result_0": {
+        "size": 176,
+        "modified": "2026-01-21T13:19:23.826305"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_20_16_diagnostics_0": {
+        "size": 816,
+        "modified": "2026-01-21T13:20:16.125206"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_55_16_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T13:55:16.757638"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_56_08_calculate_status_0": {
+        "size": 2576,
+        "modified": "2026-01-21T13:56:08.310973"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_56_16_calculate_status_0": {
+        "size": 1088,
+        "modified": "2026-01-21T13:56:16.371006"
+      },
+      "rad\\logbook\\archive\\2026-01-21_13_56_16_receipt_0": {
+        "size": 960,
+        "modified": "2026-01-21T13:56:16.369008"
+      },
+      "rad\\logbook\\archive\\2026-01-21_14_56_49_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T14:56:49.535746"
+      },
+      "rad\\logbook\\archive\\2026-01-21_15_56_49_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T15:56:49.552249"
+      },
+      "rad\\logbook\\archive\\2026-01-21_16_56_49_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T16:56:49.591818"
+      },
+      "rad\\logbook\\archive\\2026-01-21_17_56_49_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T17:56:49.612809"
+      },
+      "rad\\logbook\\archive\\2026-01-21_18_56_49_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T18:56:49.625812"
+      },
+      "rad\\logbook\\archive\\2026-01-21_19_20_20_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T19:20:20.255789"
+      },
+      "rad\\logbook\\archive\\2026-01-21_20_20_20_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T20:20:20.272674"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_20_20_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T21:20:20.340066"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_44_49_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T21:44:49.622603"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_44_50_receipt_0": {
+        "size": 912,
+        "modified": "2026-01-21T21:44:50.222298"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_44_50_receipt_1": {
+        "size": 1280,
+        "modified": "2026-01-21T21:44:50.417186"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_45_50_calculate_status_0": {
+        "size": 2704,
+        "modified": "2026-01-21T21:45:50.976221"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_46_06_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T21:46:06.730678"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_46_21_calculate_status_0": {
+        "size": 1520,
+        "modified": "2026-01-21T21:46:21.753002"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_46_21_calculate_status_1": {
+        "size": 2480,
+        "modified": "2026-01-21T21:46:21.771991"
+      },
+      "rad\\logbook\\archive\\2026-01-21_21_46_50_receipt_0": {
+        "size": 912,
+        "modified": "2026-01-21T21:46:50.920787"
+      },
+      "rad\\logbook\\archive\\2026-01-21_22_46_06_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T22:46:07.000085"
+      },
+      "rad\\logbook\\archive\\2026-01-21_23_46_07_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-21T23:46:07.361455"
+      },
+      "rad\\logbook\\archive\\2026-01-22_00_46_07_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T00:46:07.688560"
+      },
+      "rad\\logbook\\archive\\2026-01-22_01_46_07_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T01:46:07.976835"
+      },
+      "rad\\logbook\\archive\\2026-01-22_02_46_08_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T02:46:08.244290"
+      },
+      "rad\\logbook\\archive\\2026-01-22_03_46_08_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T03:46:08.661233"
+      },
+      "rad\\logbook\\archive\\2026-01-22_04_46_08_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T04:46:08.967860"
+      },
+      "rad\\logbook\\archive\\2026-01-22_05_46_09_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T05:46:09.238525"
+      },
+      "rad\\logbook\\archive\\2026-01-22_06_46_09_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T06:46:09.500798"
+      },
+      "rad\\logbook\\archive\\2026-01-22_07_46_09_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T07:46:09.763565"
+      },
+      "rad\\logbook\\archive\\2026-01-22_08_46_10_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T08:46:10.017433"
+      },
+      "rad\\logbook\\archive\\2026-01-22_09_46_10_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T09:46:10.259177"
+      },
+      "rad\\logbook\\archive\\2026-01-22_10_46_10_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T10:46:10.662321"
+      },
+      "rad\\logbook\\archive\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.005152"
+      },
+      "rad\\logbook\\broken\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.009856"
+      },
+      "rad\\logbook\\calculate_status\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.011855"
+      },
+      "rad\\logbook\\diagnostics\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.012854"
+      },
+      "rad\\logbook\\emka_receipts\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.460614"
+      },
+      "rad\\logbook\\events_results\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.013853"
+      },
+      "rad\\logbook\\failed\\2026-01-22_11_46_11_diagnostics_0": {
+        "size": 832,
+        "modified": "2026-01-22T11:46:11.119470"
+      },
+      "rad\\logbook\\failed\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.008856"
+      },
+      "rad\\logbook\\online_limit_confirms\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.469596"
+      },
+      "rad\\logbook\\promos\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.014853"
+      },
+      "rad\\logbook\\promos_inactivated\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.016852"
+      },
+      "rad\\logbook\\receipts\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.015853"
+      },
+      "rad\\scripts\\advert_text.lua": {
+        "size": 3584,
+        "modified": "2026-01-21T09:02:45.007398"
+      },
+      "rad\\scripts\\async_get_promotions.lua": {
+        "size": 2080,
+        "modified": "2026-01-21T09:02:45.010397"
+      },
+      "rad\\scripts\\calculate_promotions.lua": {
+        "size": 60352,
+        "modified": "2026-01-21T09:02:44.988408"
+      },
+      "rad\\scripts\\calculate_promotions_pos.lua": {
+        "size": 1600,
+        "modified": "2026-01-21T09:02:45.045376"
+      },
+      "rad\\scripts\\calculate_promo_formulas.lua": {
+        "size": 65088,
+        "modified": "2026-01-21T13:56:25.323164"
+      },
+      "rad\\scripts\\cancel_receipt.lua": {
+        "size": 6912,
+        "modified": "2026-01-21T09:02:45.042377"
+      },
+      "rad\\scripts\\card_online.lua": {
+        "size": 1104,
+        "modified": "2026-01-21T09:02:44.987410"
+      },
+      "rad\\scripts\\cert.lua": {
+        "size": 8288,
+        "modified": "2026-01-21T09:02:44.983413"
+      },
+      "rad\\scripts\\change_environment.lua": {
+        "size": 1136,
+        "modified": "2026-01-21T09:02:44.982415"
+      },
+      "rad\\scripts\\clear_rad_data.lua": {
+        "size": 1024,
+        "modified": "2026-01-21T09:02:44.981414"
+      },
+      "rad\\scripts\\confirm_receipt.lua": {
+        "size": 13776,
+        "modified": "2026-01-21T09:02:45.009397"
+      },
+      "rad\\scripts\\diagnostics.lua": {
+        "size": 4816,
+        "modified": "2026-01-21T09:02:45.025388"
+      },
+      "rad\\scripts\\disable_promotions.lua": {
+        "size": 3168,
+        "modified": "2026-01-21T09:02:44.979414"
+      },
+      "rad\\scripts\\edge_api_utils.lua": {
+        "size": 65408,
+        "modified": "2026-01-21T13:56:29.618398"
+      },
+      "rad\\scripts\\emka.lua": {
+        "size": 14400,
+        "modified": "2026-01-21T09:02:45.043377"
+      },
+      "rad\\scripts\\get_promotions.lua": {
+        "size": 6912,
+        "modified": "2026-01-21T09:02:45.017392"
+      },
+      "rad\\scripts\\handle_pos_diagnostics.lua": {
+        "size": 4064,
+        "modified": "2026-01-21T13:56:27.150000"
+      },
+      "rad\\scripts\\html_keyboard.lua": {
+        "size": 7216,
+        "modified": "2026-01-21T09:02:45.037381"
+      },
+      "rad\\scripts\\json.lua": {
+        "size": 10032,
+        "modified": "2026-01-21T09:02:45.004399"
+      },
+      "rad\\scripts\\license.lua": {
+        "size": 11392,
+        "modified": "2026-01-21T09:02:44.984411"
+      },
+      "rad\\scripts\\licenses.lua": {
+        "size": 24848,
+        "modified": "2026-01-21T09:02:45.044377"
+      },
+      "rad\\scripts\\license_ep.lua": {
+        "size": 11408,
+        "modified": "2026-01-21T09:02:45.039380"
+      },
+      "rad\\scripts\\license_wl.lua": {
+        "size": 11392,
+        "modified": "2026-01-21T09:02:45.041383"
+      },
+      "rad\\scripts\\lottery.lua": {
+        "size": 4112,
+        "modified": "2026-01-21T09:02:45.047375"
+      },
+      "rad\\scripts\\menu.lua": {
+        "size": 58304,
+        "modified": "2026-01-21T09:02:45.048375"
+      },
+      "rad\\scripts\\online_limit.lua": {
+        "size": 13472,
+        "modified": "2026-01-21T09:02:45.050374"
+      },
+      "rad\\scripts\\process_promos.lua": {
+        "size": 2880,
+        "modified": "2026-01-21T09:02:44.986410"
+      },
+      "rad\\scripts\\promotions.lua": {
+        "size": 18848,
+        "modified": "2026-01-21T09:02:45.020390"
+      },
+      "rad\\scripts\\promo_descriptors.lua": {
+        "size": 43920,
+        "modified": "2026-01-21T09:02:45.019392"
+      },
+      "rad\\scripts\\quirks.lua": {
+        "size": 13792,
+        "modified": "2026-01-21T13:56:22.619042"
+      },
+      "rad\\scripts\\rad_started.lua": {
+        "size": 2688,
+        "modified": "2026-01-21T09:02:44.971419"
+      },
+      "rad\\scripts\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-21T21:35:41.018851"
+      },
+      "rad\\scripts\\report_config.lua": {
+        "size": 880,
+        "modified": "2026-01-21T09:02:45.001402"
+      },
+      "rad\\scripts\\rp_search.lua": {
+        "size": 8464,
+        "modified": "2026-01-21T09:02:44.971419"
+      },
+      "rad\\scripts\\send_diagnostics.lua": {
+        "size": 3104,
+        "modified": "2026-01-21T09:02:44.987410"
+      },
+      "rad\\scripts\\send_receipt.lua": {
+        "size": 3104,
+        "modified": "2026-01-21T09:02:45.021389"
+      },
+      "rad\\scripts\\setup_runtime.lua": {
+        "size": 720,
+        "modified": "2026-01-21T09:02:44.969419"
+      },
+      "rad\\scripts\\set_events_period.lua": {
+        "size": 736,
+        "modified": "2026-01-21T09:02:45.038381"
+      },
+      "rad\\scripts\\set_logbook_report_period.lua": {
+        "size": 784,
+        "modified": "2026-01-21T09:02:44.970419"
+      },
+      "rad\\scripts\\share_promotions.lua": {
+        "size": 3344,
+        "modified": "2026-01-21T09:02:44.985410"
+      },
+      "rad\\scripts\\shutdown.lua": {
+        "size": 992,
+        "modified": "2026-01-21T09:02:45.013395"
+      },
+      "rad\\scripts\\simple_test.lua": {
+        "size": 656,
+        "modified": "2026-01-21T09:02:45.024389"
+      },
+      "rad\\scripts\\update_config.lua": {
+        "size": 752,
+        "modified": "2026-01-21T09:02:45.011397"
+      },
+      "rad\\scripts\\upgrade.lua": {
+        "size": 1056,
+        "modified": "2026-01-21T09:02:45.049373"
+      },
+      "rad\\scripts\\upload_logs.lua": {
+        "size": 768,
+        "modified": "2026-01-21T09:02:45.023389"
+      },
+      "rad\\scripts\\upload_rad_data.lua": {
+        "size": 768,
+        "modified": "2026-01-21T09:02:45.008398"
+      },
+      "rad\\scripts\\utils.lua": {
+        "size": 6400,
+        "modified": "2026-01-21T09:02:44.968420"
+      },
+      "scripts\\advert_text.lua": {
+        "size": 3584,
+        "modified": "2026-01-22T13:19:55.439060"
+      },
+      "scripts\\async_get_promotions.lua": {
+        "size": 2080,
+        "modified": "2026-01-22T13:19:55.447460"
+      },
+      "scripts\\calculate_promotions.lua": {
+        "size": 60352,
+        "modified": "2026-01-22T13:19:55.429511"
+      },
+      "scripts\\calculate_promotions_pos.lua": {
+        "size": 1600,
+        "modified": "2026-01-22T13:19:55.518543"
+      },
+      "scripts\\calculate_promo_formulas.lua": {
+        "size": 64896,
+        "modified": "2026-01-22T13:19:55.437558"
+      },
+      "scripts\\cancel_receipt.lua": {
+        "size": 6912,
+        "modified": "2026-01-22T13:19:55.515536"
+      },
+      "scripts\\card_online.lua": {
+        "size": 1104,
+        "modified": "2026-01-22T13:19:55.427507"
+      },
+      "scripts\\cert.lua": {
+        "size": 8288,
+        "modified": "2026-01-22T13:19:55.419182"
+      },
+      "scripts\\change_environment.lua": {
+        "size": 1136,
+        "modified": "2026-01-22T13:19:55.417170"
+      },
+      "scripts\\clear_rad_data.lua": {
+        "size": 1024,
+        "modified": "2026-01-22T13:19:55.417170"
+      },
+      "scripts\\confirm_receipt.lua": {
+        "size": 13776,
+        "modified": "2026-01-22T13:19:55.439060"
+      },
+      "scripts\\diagnostics.lua": {
+        "size": 4816,
+        "modified": "2026-01-22T13:19:55.485529"
+      },
+      "scripts\\disable_promotions.lua": {
+        "size": 3168,
+        "modified": "2026-01-22T13:19:55.413146"
+      },
+      "scripts\\edge_api_utils.lua": {
+        "size": 65328,
+        "modified": "2026-01-22T13:19:55.527571"
+      },
+      "scripts\\emka.lua": {
+        "size": 14400,
+        "modified": "2026-01-22T13:19:55.515536"
+      },
+      "scripts\\get_promotions.lua": {
+        "size": 6912,
+        "modified": "2026-01-22T13:19:55.457401"
+      },
+      "scripts\\handle_pos_diagnostics.lua": {
+        "size": 3184,
+        "modified": "2026-01-22T13:19:55.482521"
+      },
+      "scripts\\html_keyboard.lua": {
+        "size": 7216,
+        "modified": "2026-01-22T13:19:55.495336"
+      },
+      "scripts\\json.lua": {
+        "size": 10032,
+        "modified": "2026-01-22T13:19:55.433518"
+      },
+      "scripts\\license.lua": {
+        "size": 11392,
+        "modified": "2026-01-22T13:19:55.422987"
+      },
+      "scripts\\licenses.lua": {
+        "size": 24848,
+        "modified": "2026-01-22T13:19:55.515536"
+      },
+      "scripts\\license_ep.lua": {
+        "size": 11408,
+        "modified": "2026-01-22T13:19:55.499432"
+      },
+      "scripts\\license_wl.lua": {
+        "size": 11392,
+        "modified": "2026-01-22T13:19:55.505515"
+      },
+      "scripts\\lottery.lua": {
+        "size": 4112,
+        "modified": "2026-01-22T13:19:55.535581"
+      },
+      "scripts\\menu.lua": {
+        "size": 58304,
+        "modified": "2026-01-22T13:19:55.535581"
+      },
+      "scripts\\online_limit.lua": {
+        "size": 13472,
+        "modified": "2026-01-22T13:19:55.565609"
+      },
+      "scripts\\process_promos.lua": {
+        "size": 2880,
+        "modified": "2026-01-22T13:19:55.425492"
+      },
+      "scripts\\promotions.lua": {
+        "size": 18848,
+        "modified": "2026-01-22T13:19:55.470465"
+      },
+      "scripts\\promo_descriptors.lua": {
+        "size": 43920,
+        "modified": "2026-01-22T13:19:55.469460"
+      },
+      "scripts\\quirks.lua": {
+        "size": 12176,
+        "modified": "2026-01-22T13:19:55.409138"
+      },
+      "scripts\\rad_started.lua": {
+        "size": 2688,
+        "modified": "2026-01-22T13:19:55.409138"
+      },
+      "scripts\\rad_storage.lock": {
+        "size": 0,
+        "modified": "2026-01-22T13:40:09.186585"
+      },
+      "scripts\\report_config.lua": {
+        "size": 880,
+        "modified": "2026-01-22T13:19:55.431514"
+      },
+      "scripts\\rp_search.lua": {
+        "size": 8464,
+        "modified": "2026-01-22T13:19:55.401591"
+      },
+      "scripts\\send_diagnostics.lua": {
+        "size": 3104,
+        "modified": "2026-01-22T13:19:55.427507"
+      },
+      "scripts\\send_receipt.lua": {
+        "size": 3104,
+        "modified": "2026-01-22T13:19:55.480506"
+      },
+      "scripts\\setup_runtime.lua": {
+        "size": 720,
+        "modified": "2026-01-22T13:19:55.389278"
+      },
+      "scripts\\set_events_period.lua": {
+        "size": 736,
+        "modified": "2026-01-22T13:19:55.499432"
+      },
+      "scripts\\set_logbook_report_period.lua": {
+        "size": 784,
+        "modified": "2026-01-22T13:19:55.397551"
+      },
+      "scripts\\share_promotions.lua": {
+        "size": 3344,
+        "modified": "2026-01-22T13:19:55.422987"
+      },
+      "scripts\\shutdown.lua": {
+        "size": 992,
+        "modified": "2026-01-22T13:19:55.457401"
+      },
+      "scripts\\simple_test.lua": {
+        "size": 656,
+        "modified": "2026-01-22T13:19:55.484525"
+      },
+      "scripts\\update_config.lua": {
+        "size": 752,
+        "modified": "2026-01-22T13:19:55.454380"
+      },
+      "scripts\\upgrade.lua": {
+        "size": 1056,
+        "modified": "2026-01-22T13:19:55.547566"
+      },
+      "scripts\\upload_logs.lua": {
+        "size": 768,
+        "modified": "2026-01-22T13:19:55.482521"
+      },
+      "scripts\\upload_rad_data.lua": {
+        "size": 768,
+        "modified": "2026-01-22T13:19:55.439060"
+      },
+      "scripts\\utils.lua": {
+        "size": 6400,
+        "modified": "2026-01-22T13:19:55.385243"
+      }
+    }
+  },
+  "analiza_komunikacji": {},
+  "analiza_protokolu": {
+    "Status bez danych": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/text",
+        "Content-Length": "757",
+        "Server": "RAD 3.5.1",
+        "Connection": "close"
+      },
+      "body": "{\"current_scripts_version\":\"3.0.1\",\"embedded_scripts_version\":\"3.0.1\",\"extended\":\"{\\\"radsrv\\\":{\\\"backup_version\\\":\\\"UNKNOWN\\\",\\\"version\\\":\\\"3.5.1\\\"},\\\"system_info\\\":{\\\"data_dir\\\":\\\"C:/rad\\\",\\\"data_dir_permissions\\\":\\\"<unknown>\\\",\\\"kernel_version\\\":\\\"<unknown>\\\",\\\"machine\\\":\\\"<unknown>\\\",\\\"system\\\":\\\"Windows\\\",\\\"user\\\":\\\"<unknown>\\\",\\\"version\\\":\\\"<unknown>\\\"},\\\"windows\\\":{\\\"admin\\\":true,\\\"bits\\\":64,\\\"version\\\":\\\"Windows 10 Home\\\\u0000\\\"}}\",\"failed_logbook_entries_count\":0,\"last_edge_communication",
+      "content_type": "application/text"
+    },
+    "Status z pustym JSON": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/text",
+        "Content-Length": "757",
+        "Server": "RAD 3.5.1",
+        "Connection": "close"
+      },
+      "body": "{\"current_scripts_version\":\"3.0.1\",\"embedded_scripts_version\":\"3.0.1\",\"extended\":\"{\\\"radsrv\\\":{\\\"backup_version\\\":\\\"UNKNOWN\\\",\\\"version\\\":\\\"3.5.1\\\"},\\\"system_info\\\":{\\\"data_dir\\\":\\\"C:/rad\\\",\\\"data_dir_permissions\\\":\\\"<unknown>\\\",\\\"kernel_version\\\":\\\"<unknown>\\\",\\\"machine\\\":\\\"<unknown>\\\",\\\"system\\\":\\\"Windows\\\",\\\"user\\\":\\\"<unknown>\\\",\\\"version\\\":\\\"<unknown>\\\"},\\\"windows\\\":{\\\"admin\\\":true,\\\"bits\\\":64,\\\"version\\\":\\\"Windows 10 Home\\\\u0000\\\"}}\",\"failed_logbook_entries_count\":0,\"last_edge_communication",
+      "content_type": "application/text"
+    },
+    "Get Events (bez tokena)": {
+      "status": 499,
+      "headers": {
+        "Content-Type": "application/text",
+        "Server": "RAD 3.5.1",
+        "Connection": "close"
+      },
+      "body": "",
+      "error": true
+    },
+    "Get Events (z tokenem, niezaszyfrowane)": {
+      "status": 498,
+      "headers": {
+        "Content-Type": "application/text",
+        "Server": "RAD 3.5.1",
+        "Connection": "close"
+      },
+      "body": "",
+      "error": true
+    }
+  },
+  "odkryte_endpointy": {
+    "/v2/auth/registration": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 500,
+      "POST_exists": true
+    },
+    "/v2/auth/confirm": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 405,
+      "POST_exists": true
+    },
+    "/v2/auth/mcuidcheck": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 400,
+      "POST_exists": true
+    },
+    "/v2/auth/mcuidclear": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 400,
+      "POST_exists": true
+    },
+    "/v2/auth/refresh": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/auth/token": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/mp/status": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 200,
+      "POST_exists": true
+    },
+    "/v2/mp/version": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 200,
+      "POST_exists": true
+    },
+    "/v2/mp/diagnostics": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/mp/loyalty": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/mp/config": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/mp/health": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/devices/get_events": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/devices/confirm_events": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/devices/result_events": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/devices/list": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/promos/get_promos": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/promos/promos_inactivated": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/promos/promos_activated": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/promos/sync": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/pos/online/promo/calculate": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/pos/online/promo/calculate2": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/pos/online/promo/confirm": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/pos/online/promo/cancel": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/pos/online/receipts/send_receipt": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/pos/online/receipts/list": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/receipts/send_receipt": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/receipts/list": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/receipts/status": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/v2/data_requests/ean_search": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/data_requests/rp_search": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/online/card": {
+      "method": "GET",
+      "status": 405,
+      "exists": true,
+      "POST_status": 499,
+      "POST_exists": true
+    },
+    "/v2/online/status": {
+      "method": "GET",
+      "status": 404,
+      "exists": false,
+      "POST_status": 404,
+      "POST_exists": false
+    },
+    "/menu": {
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "exists": true,
+      "POST_status": 405,
+      "POST_exists": true
+    },
+    "/menu/diagnostics": {
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "exists": true,
+      "POST_status": 405,
+      "POST_exists": true
+    },
+    "/menu/register": {
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "exists": true,
+      "POST_status": 405,
+      "POST_exists": true
+    },
+    "/menu/service": {
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "exists": true,
+      "POST_status": 405,
+      "POST_exists": true
+    },
+    "/mplatform": {
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "exists": true,
+      "POST_status": 405,
+      "POST_exists": true
+    }
+  },
+  "odkryte_sekrety": {
+    "environment_variables": {
+      "VSCODE_GIT_IPC_AUTH_TOKEN": "1cb1fdeb618ce4678472ce843c2c69571b6d88e4d1d399df29ad7e48bb0acc01"
+    }
+  }
+}

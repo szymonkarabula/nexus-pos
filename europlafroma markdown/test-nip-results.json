@@ -1,0 +1,31 @@
+{
+  "nip": "5130257527",
+  "timestamp": "2025-12-21T13:34:48.553Z",
+  "results": [
+    {
+      "success": false,
+      "data": null,
+      "method": "GUS API (mojepanstwo.pl) - REST",
+      "error": "HTTP 500: Internal Server Error"
+    },
+    {
+      "success": true,
+      "data": {
+        "name": "WÓDKI GÓRALSKIE SZYMON KARABUŁA",
+        "street": "ul. Babilon",
+        "number": "1",
+        "postalCode": "32-087",
+        "city": "Zielonki",
+        "nip": "5130257527",
+        "regon": "381815669",
+        "owner": "SZYMON KARABUŁA",
+        "wojewodztwo": "MAŁOPOLSKIE",
+        "powiat": "krakowski",
+        "gmina": "Zielonki",
+        "status": "AKTYWNY",
+        "dataRozpoczecia": "2018-11-15"
+      },
+      "method": "CEIDG API (REST v3) - dane.biznes.gov.pl"
+    }
+  ]
+}

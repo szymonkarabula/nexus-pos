@@ -1,0 +1,214 @@
+/* === Moduł Ustawień Bonów Rabatowych === */
+
+.discount-vouchers-modal {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 70vh; /* Ograniczenie wysokości dla scrollowania */
+    padding: 0; /* Padding przeniesiony do sekcji */
+}
+
+.discount-vouchers-intro {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    margin: 1.5rem 1.5rem 1rem 1.5rem;
+    line-height: 1.5;
+}
+
+/* === Nawigacja Zakładek === */
+.voucher-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.voucher-tab {
+    padding: 0.8rem 1.2rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.voucher-tab:hover {
+    color: var(--nexus-blue);
+    background: var(--bg-accent-light);
+    border-radius: 8px 8px 0 0;
+}
+
+.voucher-tab.active {
+    color: var(--nexus-blue);
+    border-bottom-color: var(--nexus-blue);
+}
+
+.voucher-tab i {
+    font-size: 1.1em;
+}
+
+/* === Treść Zakładek === */
+.voucher-tab-content {
+    display: none;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    overflow-y: auto; /* Scrollowanie treści zakładki */
+    animation: fadeIn 0.3s ease;
+}
+
+.voucher-tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Sekcje === */
+.voucher-section {
+    background: var(--bg-accent-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.voucher-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.voucher-section-header i {
+    font-size: 1.2em;
+    color: var(--nexus-blue);
+}
+
+.voucher-section-header h4 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+/* === Formularze === */
+.voucher-form-field {
+    margin-bottom: 1.2rem;
+}
+
+.voucher-form-field:last-child {
+    margin-bottom: 0;
+}
+
+.voucher-form-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: var(--text-primary);
+}
+
+.voucher-form-field input[type="number"],
+.voucher-form-field input[type="text"] {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.95em;
+    transition: border-color 0.2s;
+}
+
+.voucher-form-field input:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.1);
+}
+
+.voucher-form-field .hint {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.8em;
+    color: var(--text-secondary);
+}
+
+/* === Przełączniki (Toggle) === */
+.voucher-toggle-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.voucher-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.voucher-toggle-label span {
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--text-primary);
+}
+
+.voucher-toggle-hint {
+    margin-top: 0.5rem;
+    margin-left: 3.8rem; /* Wcięcie pod tekst, omijając slider */
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* === Info Box === */
+.voucher-info-box {
+    background: rgba(0, 110, 255, 0.08);
+    border-left: 4px solid var(--nexus-blue);
+    padding: 1rem;
+    border-radius: 6px;
+    margin: 1.2rem 0;
+}
+
+.voucher-info-box p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.voucher-info-box strong {
+    color: var(--nexus-blue);
+}
+
+/* === Przycisk Podglądu === */
+.voucher-preview-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    font-size: 1em;
+    margin-top: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.voucher-preview-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+}
+

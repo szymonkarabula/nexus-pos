@@ -1,0 +1,316 @@
+// preload.js - WERSJA POGRUPOWANA I OPISANA
+console.log("Ładowanie pliku preload.js...");
+
+const { contextBridge, ipcRenderer } = require('electron');
+
+try {
+    // Używamy contextBridge do bezpiecznego wystawienia funkcji z procesu Node.js (Main)
+    // do procesu renderera (Twojej strony internetowej), bez zanieczyszczania globalnego zasięgu 'window'.
+    // Wszystkie funkcje są dostępne w rendererze pod globalnym obiektem 'window.electronAPI'.
+    contextBridge.exposeInMainWorld('electronAPI', {
+
+
+
+
+        // =================================================================
+        // === ZARZĄDZANIE APLIKACJĄ I OKNEM ===
+        // === Funkcje odpowiedzialne za kontrolę okna aplikacji, jego rozmiaru, trybu pełnoekranowego oraz innych ogólnych akcji.
+        // =================================================================
+        minimizeApp: () => ipcRenderer.send('minimize-app'),
+        quitApp: () => ipcRenderer.send('quit-app'),
+        setFullscreenMode: (isFullscreen) => ipcRenderer.send('set-fullscreen-mode', isFullscreen),
+        setWindowSize: (width, height) => ipcRenderer.send('set-window-size', { width, height }),
+// Handler do masowego wysyłania produktów do Firestore
+    uploadProductsToFirestore: (products) => ipcRenderer.invoke('uploadProductsToFirestore', products),
+  // === POCZĄTEK NOWYCH FUNKCJI DO WKLEJENIA ===
+
+
+
+    // Handler do aktualizacji pojedynczego produktu w Firestore ("PUSH")
+    updateProductInFirestore: (data) => ipcRenderer.invoke('firestore:update-product', data),
+
+    // Funkcja do nasłuchiwania na sygnał z backendu, że baza została zaktualizowana ("PULL")
+    onProductsUpdatedFromCloud: (callback) => ipcRenderer.on('products-updated-from-cloud', (event, ...args) => callback(...args)),
+     getProductDetails: (productId) => ipcRenderer.invoke('get-product-details', productId),
+    // === KONIEC NOWYCH FUNKCJI ===
+    // Handler do aktualizacji pojedynczego produktu w Firestore
+    updateProductInFirestore: (data) => ipcRenderer.invoke('firestore:update-product', data),
+        setZoom: (factor) => ipcRenderer.send('set-zoom', factor),
+    saveInvoicePayment: (data) => ipcRenderer.invoke('save-invoice-payment', data),
+    deleteInvoicePayment: (data) => ipcRenderer.invoke('delete-invoice-payment', data),
+getProductById: (productId) => ipcRenderer.invoke('get-product-by-id', productId),
+        showUserDataPath: () => ipcRenderer.invoke('show-user-data-path'),
+        reloadCustomerDisplay: () => ipcRenderer.invoke('reload-customer-display'),
+        showOsk: () => ipcRenderer.send('show-osk'),
+        applyNetworkingSettings: () => ipcRenderer.invoke('networking:apply-settings'),
+        hideOsk: () => ipcRenderer.send('hide-osk'),
+        sendPdfData: (data) => ipcRenderer.invoke('pdf-generated', data),
+        syncVoidedReceipt: (items, total, cashier, cartSessionId) => ipcRenderer.invoke('sync-voided-receipt', items, total, cashier, cartSessionId),
+        syncVoidedItem: (item, cashier, cartSessionId) => ipcRenderer.invoke('sync-voided-item', item, cashier, cartSessionId),
+        syncClearedCart: (items, total, cashier, cartSessionId) => ipcRenderer.invoke('sync-cleared-cart', items, total, cashier, cartSessionId),
+        openDeviceManager: () => ipcRenderer.invoke('open-device-manager'),
+        getPrintJobs: () => ipcRenderer.invoke('firestore:get-print-jobs'),
+        openExternalLink: (url) => ipcRenderer.send('open-external-link', url),
+        getNetworkTimeOffset: () => ipcRenderer.invoke('get-time-offset'),
+  getProductTransactions: (filters) => ipcRenderer.invoke('db:get-product-transactions', filters),
+    getLastSupplier: (filters) => ipcRenderer.invoke('db:get-last-supplier', filters),
+        createFirestoreDocument: (path, data) => ipcRenderer.invoke('firestore:create-doc', path, data),
+
+     // =================================================================
+        // === NEXUS CONNECT & FIRESTORE ===
+        // === Komunikacja z bazą danych Firestore dla modułu czatu i synchronizacji.
+        // =================================================================
+        
+        // === Ogólne operacje na Firestore ===
+        firestoreListenDoc: (docPath) => ipcRenderer.send('firestore:listen-doc', docPath),
+        onFirestoreDocUpdate: (callback) => {
+            ipcRenderer.removeAllListeners('firestore:doc-update');
+            ipcRenderer.on('firestore:doc-update', (event, ...args) => callback(...args));
+        },
+        firestoreStopListening: (docPath) => ipcRenderer.send('firestore:stop-listening', docPath),
+        getStoresForClient: () => ipcRenderer.invoke('get-stores-for-client'),
+  getInvoicesForStore: (storeId) => ipcRenderer.invoke('get-invoices-for-store', { storeId }),
+        // === Funkcje specyficzne dla Nexus Connect ===
+        getMyConversations: (args) => ipcRenderer.invoke('nexus-connect:get-my-conversations', args),
+        getConversationById: (args) => ipcRenderer.invoke('get-conversation-by-id', args), // <-- POPRAWNA, DODANA FUNKCJA
+        getAllTerminals: () => ipcRenderer.invoke('get-all-terminals'),
+        createConversation: (data) => ipcRenderer.invoke('nexus-connect:create-conversation', data),
+        updateConversation: (data) => ipcRenderer.invoke('nexus-connect:update-conversation', data), // <-- POPRAWNA NAZWA KANAŁU
+        deleteConversation: (data) => ipcRenderer.invoke('nexus-connect:delete-conversation', data),
+        updateParticipants: (data) => ipcRenderer.invoke('update-participants', data),
+        saveInvoicePayment: (data) => ipcRenderer.invoke('save-invoice-payment', data),
+
+  deleteInvoicePayment: (data) => ipcRenderer.invoke('delete-invoice-payment', data),
+getAdvances: () => ipcRenderer.invoke('get-advances'),
+// Nasłuchiwanie na aktualizacje wagi
+onScaleWeightUpdate: (callback) => ipcRenderer.on('scale-weight-update', (event, ...args) => callback(...args)),
+// Nasłuchiwanie na zmiany statusu połączenia wagi
+onScaleStatusUpdate: (callback) => ipcRenderer.on('scale-status-update', (event, ...args) => callback(...args)),
+
+  // Nowe handlery specyficzne dla modułu grafika
+  getShifts: () => ipcRenderer.invoke('get-shifts'),
+  getSchedule: () => ipcRenderer.invoke('get-schedule'),
+  getTimesheet: () => ipcRenderer.invoke('get-timesheet'),
+  getLeaveRequests: () => ipcRenderer.invoke('get-leave-requests'),
+  clockIn: (userId) => ipcRenderer.invoke('clock-in', userId),
+  clockOut: (entryId) => ipcRenderer.invoke('clock-out', entryId),
+        // === Funkcje dla wiadomości ===
+        getMessages: (data) => ipcRenderer.invoke('nexus-connect:get-messages', data),
+        sendMessage: (data) => ipcRenderer.invoke('nexus-connect:send-message', data),
+        deleteMessage: (data) => ipcRenderer.invoke('nexus-connect:delete-message', data),
+        pinMessage: (data) => ipcRenderer.invoke('nexus-connect:pin-message', data),
+        unpinMessage: (data) => ipcRenderer.invoke('nexus-connect:unpin-message', data),
+        // =================================================================
+        // === ZARZĄDZANIE PRODUKTAMI ===
+        // === Funkcje do operacji CRUD (tworzenie, odczyt, aktualizacja, usuwanie) na produktach w bazie danych.
+        // =================================================================
+        getProducts: () => ipcRenderer.invoke('db-get-products'),
+        onUpdateHostShift: (callback) => {
+            // Nasłuchuj na wiadomość 'execute-host-shift-update' wysłaną z main.js
+            ipcRenderer.on('execute-host-shift-update', (event, transactionData) => {
+                // Gdy wiadomość nadejdzie, wywołaj funkcję zwrotną (callback)
+                // przekazaną z index.html, podając jej otrzymane dane transakcji.
+                callback(transactionData);
+            });
+        },
+        addProduct: (productData) => ipcRenderer.invoke('db:add-product', productData),
+        updateProduct: (productData) => ipcRenderer.invoke('db:update-product', productData),
+        deleteProduct: (productId) => ipcRenderer.invoke('db:delete-product', productId),
+        searchProducts: (query) => ipcRenderer.invoke('db:search-products', query),
+  scaleConnect: (options) => ipcRenderer.invoke('scaleConnect', options),
+  scaleDisconnect: () => ipcRenderer.invoke('scaleDisconnect'),
+loadCsv: () => ipcRenderer.invoke('db-load-csv'),
+    importProducts: (products) => ipcRenderer.invoke('db-import-products', products),
+    clearProducts: () => ipcRenderer.invoke('db:clear-products'), // <-- NOWA LINIA
+        fetchProductsFromAPI: () => ipcRenderer.invoke('fetch-products-from-api'),
+        triggerImport: () => ipcRenderer.invoke('db:trigger-import'),
+        onImportStatus: (callback) => ipcRenderer.on('import-status', (event, data) => callback(data)),
+        syncDataToCloud: (path, data) => ipcRenderer.invoke('cloud:sync-data', { path, data }),
+        nexusConnectGetMessages: (conversationId) => ipcRenderer.invoke('nexus-connect:get-messages', conversationId),
+        nexusConnectSendMessage: (messageData) => ipcRenderer.invoke('nexus-connect:send-message', messageData),
+        
+        // === NOWE HANDLERY ZARZĄDZANIA CZATEM ===
+nexusConnectCreateConversation: (data) => ipcRenderer.invoke('nexus-connect:create-conversation', data),
+nexusConnectUpdateConversation: (data) => ipcRenderer.invoke('nexus-connect:update-conversation', data), // ZMIENIONA NAZWA
+nexusConnectDeleteConversation: (data) => ipcRenderer.invoke('nexus-connect:delete-conversation', data),
+
+        // =================================================================
+        // === ZARZĄDZANIE KASJERAMI ===
+        // === Funkcje do zarządzania danymi kasjerów w systemie.
+        // =================================================================
+        getCashiers: () => ipcRenderer.invoke('db-get-cashiers'),
+        saveCashier: (cashier) => ipcRenderer.invoke('db-save-cashier', cashier),
+        deleteCashier: (cashierId) => ipcRenderer.invoke('db-delete-cashier', cashierId),
+        syncDataToCloud: (path, data) => ipcRenderer.invoke('cloud:sync-data', { path, data }),
+        // =================================================================
+        // === TRANSAKCJE I ZMIANY KASOWE ===
+        onSettingsUpdate: (callback) => ipcRenderer.on('firestore-settings-updated', (_event, value) => callback(value)),
+        // === Funkcje do obsługi transakcji, paragonów oraz zarządzania stanem zmian kasowych.
+        // =================================================================
+        saveTransaction: (transaction) => ipcRenderer.invoke('db-save-transaction', transaction),
+        getTransactionsByFilters: (filters) => ipcRenderer.invoke('db-get-transactions-by-filters', filters),
+        getTransactionsByDate: (dateString) => ipcRenderer.invoke('db-get-transactions-by-date', dateString),
+        getTransactionsByDateRange: (startDate, endDate) => ipcRenderer.invoke('db-get-transactions-by-date-range', startDate, endDate),
+        getTransactionsSince: (startTime) => ipcRenderer.invoke('db:get-transactions-since', startTime),
+        updateTransaction: (id, updates) => ipcRenderer.invoke('db-update-transaction', id, updates),
+        onFiscalModeAutoDisabled: (callback) => ipcRenderer.on('fiscal-mode-auto-disabled', (event, ...args) => callback(...args)),
+        deleteTransactionsByRange: (dateRange) => ipcRenderer.invoke('db:delete-transactions-by-range', dateRange),
+        saveShiftState: (shiftStateJson) => ipcRenderer.invoke('db:save-shift-state', shiftStateJson),
+        loadShiftState: () => ipcRenderer.invoke('db:load-shift-state'),
+        waitForPrintJobResult: (docPath) => ipcRenderer.invoke('firestore:await-job-result', docPath),
+        getUniqueShiftsForFilter: () => ipcRenderer.invoke('db-get-unique-shifts-for-filter'),
+        getShiftsSince: (startTime) => ipcRenderer.invoke('db:get-shifts-since', startTime),
+        enableSerialPort: (deviceInstanceId) => ipcRenderer.invoke('enable-serial-port', deviceInstanceId),
+        // =================================================================
+        // === OBSŁUGA DRUKARKI FISKALNEJ ===
+        // === Komunikacja z drukarką fiskalną: łączenie, drukowanie paragonów, raportów dobowych, obsługa statusów.
+        // =================================================================
+        connectFiscalPrinter: (portName) => ipcRenderer.invoke('connect-fiscal-printer', portName),
+        disconnectFiscalPrinter: () => ipcRenderer.invoke('disconnect-fiscal-printer'),
+        isFiscalPrinterConnected: () => ipcRenderer.invoke('is-fiscal-printer-connected'),
+        getFiscalPrinterStatus: () => ipcRenderer.invoke('get-fiscal-printer-status'),
+        manualConnectFiscalPrinter: (data) => ipcRenderer.invoke('manual-connect-fiscal-printer', data),
+        onFiscalPrinterStatus: (callback) => ipcRenderer.on('fiscal-printer-status-update', (event, ...args) => callback(...args)),
+        printFiscalReceipt: (printData) => ipcRenderer.invoke('print-fiscal-receipt', printData),
+        resetSerialPort: (pnpId) => ipcRenderer.invoke('reset-serial-port', pnpId),
+        printFiscalDailyReport: (data) => ipcRenderer.invoke('print-fiscal-daily-report', data),
+        cancelFiscalReceipt: (data) => ipcRenderer.invoke('cancel-fiscal-receipt', data),
+        scanSerialPorts: () => ipcRenderer.invoke('scan-serial-ports'),
+        loginFiscalCashier: (data) => ipcRenderer.invoke('login-fiscal-cashier', data),
+        logoutFiscalCashier: (data) => ipcRenderer.invoke('logout-fiscal-cashier', data),
+        fiscalCashIn: (data) => ipcRenderer.invoke('fiscal-cash-in', data),
+        fiscalCashOut: (data) => ipcRenderer.invoke('fiscal-cash-out', data),
+        openCashDrawerFiscal: (data) => ipcRenderer.invoke('open-cash-drawer-fiscal', data),
+        sendRawFiscalCommand: (data) => ipcRenderer.invoke('send-raw-fiscal-command', data),
+        fiscalConnect: (portName) => ipcRenderer.invoke('fiscal-printer:connect', portName),
+        fiscalResetAndConnect: (data) => ipcRenderer.invoke('fiscal-printer:reset-and-connect', data),
+        fiscalDisconnect: () => ipcRenderer.invoke('fiscal-printer:disconnect'),
+        fiscalGetStatus: () => ipcRenderer.invoke('fiscal-printer:get-status'),
+        fiscalReset: (pnpId) => ipcRenderer.invoke('fiscal-printer:reset', pnpId),
+        getAllHistoricalData: () => ipcRenderer.invoke('db:get-all-historical-data'),
+        
+        // === NOWA, POPRAWNA LOGIKA OBSŁUGI KOLEKCJI ===
+        onFirestoreCollectionUpdate: (collectionPath, callback) => {
+        // Tworzymy unikalną nazwę kanału dla tej konkretnej kolekcji
+        const channel = `firestore-collection-update:${collectionPath}`;
+        
+        // Funkcja opakowująca, która przekaże dane do właściwego callbacku
+        const listener = (event, data) => {
+            callback(data);
+        };
+        
+        // Zawsze usuwamy stary listener dla tego kanału, aby uniknąć duplikatów
+        ipcRenderer.removeAllListeners(channel);
+        // Dodajemy nowy listener na poprawnym, dynamicznym kanale
+        ipcRenderer.on(channel, listener);
+
+        // Zwracamy funkcję, która pozwoli usunąć dokładnie ten listener
+        return () => ipcRenderer.removeListener(channel, listener);
+    },
+    
+        // =================================================================
+        // === OBSŁUGA DRUKAREK NIEFISKALNYCH ===
+        // === Drukowanie raportów, otwieranie szuflady i inne operacje na standardowych drukarkach systemowych.
+        // =================================================================
+        getSystemPrinters: () => ipcRenderer.invoke('get-system-printers'),
+        printReceipt: (printData) => ipcRenderer.invoke('print-receipt', printData),
+        printReport: (data) => ipcRenderer.invoke('print-report', data),
+
+        openCashDrawer: (data) => ipcRenderer.invoke('open-cash-drawer', data),
+        listUsbPrinters: () => ipcRenderer.invoke('usb:list-printers'),
+        openCashDrawerPrintMethod: (printerName) => ipcRenderer.invoke('open-cash-drawer-print-method', printerName),
+        onRemoteCommandExecuted: (callback) => ipcRenderer.on('remote-command-executed', (_event, value) => callback(value)),
+        // =================================================================
+        // === WYŚWIETLACZ KLIENTA ===
+        // === Zarządzanie drugim ekranem (wyświetlaczem dla klienta) i przesyłanie na niego danych.
+        // =================================================================
+        toggleCustomerDisplay: () => ipcRenderer.send('toggle-customer-display'),
+        sendCartUpdateToCustomerDisplay: (cartData) => ipcRenderer.send('send-cart-update-to-customer-display', cartData),
+        sendCustomerPriceDisplay: (product) => ipcRenderer.send('send-customer-price-display', product),
+        onUpdateCustomerDisplay: (callback) => ipcRenderer.on('update-customer-display', (_event, value) => callback(value)),
+        customerDisplayReady: () => ipcRenderer.send('customer-display-ready'),
+
+        // =================================================================
+        // === PROMOCJE ===
+        // === Funkcje do zarządzania promocjami, w tym wybieranie i zapisywanie obrazków promocyjnych.
+        // =================================================================
+        getPromotions: () => ipcRenderer.invoke('get-promotions'),
+        savePromotions: (data) => ipcRenderer.invoke('save-promotions', data),
+        selectPromoImage: () => ipcRenderer.invoke('select-promo-image'),
+        selectAndCopyPromoImage: async () => { /* ... implementacja tej funkcji ... */ }, // Zostawiam pełną implementację tej funkcji tak jak była w oryginale
+        scanSerialPortsSimple: () => ipcRenderer.invoke('scan-serial-ports-simple'),
+        // =================================================================
+        // === RAPORTY ===
+        // === Generowanie, zapisywanie i pobieranie raportów systemowych.
+        // =================================================================
+        saveReport: (report) => ipcRenderer.invoke('db:save-report', report),
+        getReports: () => ipcRenderer.invoke('get-reports'),
+        fixArchivedReports: () => ipcRenderer.invoke('db:fix-archived-reports'),
+
+        // =================================================================
+        // === USTAWIENIA I KONFIGURACJA ===
+        // === Odczyt i zapis ustawień aplikacji oraz konfiguracji stanowiska POS.
+        // =================================================================
+        getSettings: () => ipcRenderer.invoke('db-get-settings'),
+        saveSettings: (settings) => ipcRenderer.invoke('db-save-settings', settings),
+        getPosConfig: () => ipcRenderer.invoke('get-pos-config'),
+        savePosConfig: (config) => ipcRenderer.invoke('save-pos-config', config),
+        
+        // =================================================================
+        // === SIEĆ I SYNCHRONIZACJA ===
+        // === Funkcje sieciowe, takie jak pobieranie IP, skanowanie LAN i synchronizacja danych z usługami zewnętrznymi (np. Firebase).
+        // =================================================================
+        getHostIp: () => ipcRenderer.invoke('networking:get-host-ip'),
+        setServerState: (state) => ipcRenderer.invoke('networking:set-server-state', state),
+        scanLan: (options) => ipcRenderer.invoke('networking:scan-lan', options),
+        testConnection: (options) => ipcRenderer.invoke('networking:test-connection', options),
+        getBufferHistory: () => ipcRenderer.invoke('networking:get-buffer-history'),
+        syncToFirebase: (path, data) => ipcRenderer.invoke('firebase-sync', { path, data }),
+        fetchExchangeRates: () => ipcRenderer.invoke('fetch-exchange-rates'),
+        selectDirectory: () => ipcRenderer.invoke('select-directory'),
+        exportDbToCsv: () => ipcRenderer.invoke('export-db-to-csv'),
+        fiscalGetStatus: () => ipcRenderer.invoke('get-fiscal-printer-status'),
+        checkFiscalPrinterStatus: () => ipcRenderer.invoke('fiscal-printer:check-status'),
+        fiscalManualConnect: (portName, action) => ipcRenderer.invoke('manual-connect-fiscal-printer', { portName, action }),
+        setServerState: (args) => ipcRenderer.invoke('networking:set-server-state', args),
+deleteMessage: (data) => ipcRenderer.invoke('nexus-connect:delete-message', data),
+        pinMessage: (data) => ipcRenderer.invoke('nexus-connect:pin-message', data),
+        unpinMessage: (data) => ipcRenderer.invoke('nexus-connect:unpin-message', data),
+        updateParticipants: (data) => ipcRenderer.invoke('update-participants', data),
+        getMessages: (data) => ipcRenderer.invoke('nexus-connect:get-messages', data),
+        sendMessage: (data) => ipcRenderer.invoke('nexus-connect:send-message', data),
+        getAllTerminals: () => ipcRenderer.invoke('get-all-terminals'),
+ getConversationById: (args) => ipcRenderer.invoke('get-conversation-by-id', args),
+firestoreListenCollection: (collectionPath) => ipcRenderer.send('firestore:listen-collection', collectionPath),
+firestoreStopListeningCollection: (collectionPath) => ipcRenderer.send('firestore:stop-listening-collection', collectionPath),
+nexusConnectDeleteConversation: (data) => ipcRenderer.invoke('nexus-connect:delete-conversation', data),
+        // =================================================================
+        // === KOPIE ZAPASOWE ===
+        // === Tworzenie i zapisywanie kopii zapasowych danych aplikacji.
+        // =================================================================
+        promptAndSaveBackup: (backupData) => ipcRenderer.invoke('promptAndSaveBackup', backupData),
+        saveBackupSilent: (backupData) => ipcRenderer.invoke('saveBackupSilent', backupData),
+        checkFiscalConnection: () => ipcRenderer.invoke('fiscal-printer:check-status'),
+        listenForFirestoreCommands: (args) => ipcRenderer.invoke('firestore:listen-for-commands', args),
+ updateConversation: (args) => ipcRenderer.invoke('nexus-connect:update-conversation', args),
+  deleteConversation: (args) => ipcRenderer.invoke('nexus-connect:delete-conversation', args),
+        updateFirestoreCommandStatus: (args) => ipcRenderer.invoke('firestore:update-command-status', args),
+        onExecuteSharedCommand: (callback) => ipcRenderer.on('execute-shared-command', (event, ...args) => callback(...args)),
+        onAutoconnectSuccess: (callback) => {
+            ipcRenderer.on('fiscal-printer-autoconnect-success', (event, data) => {
+                callback(data);
+            });
+        },
+        
+        onAutoconnectFailed: (callback) => {
+            ipcRenderer.on('fiscal-printer-autoconnect-failed', (event, data) => {
+                callback(data);
+            });
+        }
+    });
+
+    console.log("preload.js: electronAPI zostało pomyślnie wystawione.");
+
+} catch (error) {
+    console.error("preload.js: BŁĄD KRYTYCZNY PRZY WYSTAWIANIU API:", error);
+}

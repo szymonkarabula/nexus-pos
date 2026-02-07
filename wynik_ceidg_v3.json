@@ -1,0 +1,45 @@
+{
+    "firmy": [
+        {
+            "id": "34193C00-9ABD-40BB-8A20-12C3289BBF4A",
+            "nazwa": "WÓDKI GÓRALSKIE SZYMON KARABUŁA",
+            "adresDzialalnosci": {
+                "ulica": "ul. Babilon",
+                "budynek": "1",
+                "miasto": "Zielonki",
+                "wojewodztwo": "MAŁOPOLSKIE",
+                "powiat": "krakowski",
+                "gmina": "Zielonki",
+                "kraj": "PL",
+                "kod": "32-087",
+                "terc": "1206172",
+                "simc": "0344389",
+                "ulic": "32229"
+            },
+            "wlasciciel": {
+                "imie": "SZYMON",
+                "nazwisko": "KARABUŁA",
+                "nip": "5130257527",
+                "regon": "381815669"
+            },
+            "dataRozpoczecia": "2018-11-15",
+            "status": "AKTYWNY",
+            "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/34193C00-9ABD-40BB-8A20-12C3289BBF4A"
+        }
+    ],
+    "count": 1,
+    "links": {
+        "next": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?nip=5130257527&status=AKTYWNY&status=WYKRESLONY&status=ZAWIESZONY&status=OCZEKUJE_NA_ROZPOCZECIE_DZIALANOSCI&status=WYLACZNIE_W_FORMIE_SPOLKI&limit=25&page=0",
+        "prev": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?nip=5130257527&status=AKTYWNY&status=WYKRESLONY&status=ZAWIESZONY&status=OCZEKUJE_NA_ROZPOCZECIE_DZIALANOSCI&status=WYLACZNIE_W_FORMIE_SPOLKI&limit=25&page=0",
+        "self": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?nip=5130257527&status=AKTYWNY&status=WYKRESLONY&status=ZAWIESZONY&status=OCZEKUJE_NA_ROZPOCZECIE_DZIALANOSCI&status=WYLACZNIE_W_FORMIE_SPOLKI&limit=25&page=0",
+        "first": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?nip=5130257527&status=AKTYWNY&status=WYKRESLONY&status=ZAWIESZONY&status=OCZEKUJE_NA_ROZPOCZECIE_DZIALANOSCI&status=WYLACZNIE_W_FORMIE_SPOLKI&limit=25&page=0",
+        "last": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?nip=5130257527&status=AKTYWNY&status=WYKRESLONY&status=ZAWIESZONY&status=OCZEKUJE_NA_ROZPOCZECIE_DZIALANOSCI&status=WYLACZNIE_W_FORMIE_SPOLKI&limit=25&page=0"
+    },
+    "properties": {
+        "dc:title": "firmy",
+        "dc:description": "Zwraca listę firm",
+        "dc:language": "pl-PL",
+        "schema:provider": "Ministerstwo Rozwoju i Technologii",
+        "schema:datePublished": "2025-12-21 02:28:55"
+    }
+}

@@ -1,0 +1,300 @@
+/* === STYLE DLA SERWISU ZDALNEGO === */
+
+/* Główny kontener */
+#view-remote-service {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 100vh;
+}
+
+/* Widoki */
+#remote-service-clients-view,
+#remote-service-stores-view,
+#remote-service-terminals-view {
+    overflow-y: auto;
+    max-height: 100vh;
+}
+
+/* === BANER ZE WSKAŹNIKAMI UTARGU === */
+#client-revenue-summary,
+#store-revenue-summary {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.summary-main-view {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 3rem;
+    flex-wrap: nowrap;
+}
+
+.summary-data-cluster {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 2rem;
+}
+
+.summary-main-total {
+    flex-shrink: 0;
+    min-width: 200px;
+}
+
+.summary-main-total .label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.summary-main-total .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--primary-color);
+}
+
+.summary-main-total .value.blue {
+    color: var(--primary-color);
+}
+
+/* Siatka ze szczegółowymi wskaźnikami */
+.summary-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 2rem;
+    flex-grow: 1;
+}
+
+.breakdown-item {
+    display: flex;
+    align-items: center;
+}
+
+.breakdown-item i {
+    font-size: 1.2rem;
+    margin-right: 0.8em;
+    width: 24px;
+    text-align: center;
+}
+
+.breakdown-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.breakdown-text .label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.breakdown-text .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--text-primary);
+}
+
+.breakdown-text .value.green {
+    color: var(--success-color);
+}
+
+.breakdown-text .value.blue {
+    color: var(--primary-color);
+}
+
+.breakdown-vat-value {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* Kolory ikon */
+.breakdown-item i.fa-money-bill-wave {
+    color: var(--success-color);
+}
+
+.breakdown-item i.fa-credit-card {
+    color: var(--text-secondary);
+}
+
+.breakdown-item i.fa-receipt {
+    color: var(--primary-color);
+}
+
+.breakdown-item i.fa-file-alt {
+    color: var(--text-secondary);
+}
+
+.breakdown-item i.fa-balance-scale {
+    color: var(--text-secondary);
+}
+
+.breakdown-item i.fa-percentage {
+    color: var(--warning-color);
+}
+
+/* Przycisk zmiany okresu */
+.summary-button-container {
+    text-align: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#client-change-period-btn,
+#store-change-period-btn {
+    padding: 0.8rem 1.2rem;
+    font-weight: 600;
+    background: var(--bg-accent);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#client-change-period-btn:hover,
+#store-change-period-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Status VAT */
+#client-vat-balance.green,
+#store-vat-balance.green {
+    color: var(--success-color);
+}
+
+#client-vat-balance.danger,
+#store-vat-balance.danger {
+    color: var(--danger-color);
+}
+
+/* === STYLE DLA KAFELEK SKLEPÓW === */
+.shift-status {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.shift-status[style*="var(--success-color)"] {
+    color: var(--success-color) !important;
+}
+
+.shift-status[style*="var(--danger-color)"] {
+    color: var(--danger-color) !important;
+}
+
+/* === MODAL WYBORU DATY === */
+#date-range-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#date-range-modal-overlay .modal-dialog {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+#date-range-modal-overlay .modal-dialog h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+#close-date-range-modal {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+}
+
+#date-range-start,
+#date-range-end {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+#apply-date-range {
+    flex: 1;
+    padding: 0.75rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+#reset-date-range {
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-accent);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .summary-main-view {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    
+    .summary-details-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        width: 100%;
+    }
+    
+    .summary-button-container {
+        width: 100%;
+    }
+    
+    #client-change-period-btn,
+    #store-change-period-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+

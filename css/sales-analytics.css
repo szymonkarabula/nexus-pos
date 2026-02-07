@@ -1,0 +1,505 @@
+/**
+ * ================================================
+ * STYLE: Moduł Analizy Sprzedaży - ZWARTY
+ * ================================================
+ */
+
+/* === GŁÓWNY LAYOUT - ZWARTY === */
+.sa-container-compact {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    color: var(--text-primary);
+}
+
+/* === NAGŁÓWEK I FILTRY - KOMPAKTOWY === */
+.sa-header-compact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.sa-header-compact h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+}
+
+/* === KONTROLE DAT - CENTROWANE === */
+.sa-date-controls-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.sa-date-arrow {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.sa-date-input {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border-interactive);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.sa-date-input:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.sa-btn-compact {
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s;
+}
+
+.sa-btn-compact.primary {
+    background: var(--nexus-blue);
+    color: white;
+}
+
+.sa-btn-compact.primary:hover {
+    background: var(--nexus-blue-darker);
+    transform: translateY(-1px);
+}
+
+.sa-btn-compact.secondary {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.sa-btn-compact.secondary:hover {
+    background: var(--bg-hover);
+    color: var(--nexus-blue);
+}
+
+/* === GRID DASHBOARDU - ZWARTY === */
+.sa-dashboard-compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    padding-bottom: 1rem;
+}
+
+/* Grid dla wykresów - 2 kolumny */
+.sa-dashboard-compact > .sa-chart-side {
+    grid-column: span 1;
+}
+
+@media (min-width: 1200px) {
+    .sa-dashboard-compact {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sa-dashboard-compact > .sa-chart-side {
+        grid-column: span 1;
+    }
+}
+
+/* === KARTY KPI - KOMPAKTOWE === */
+.sa-kpi-compact {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+    min-height: 80px;
+}
+
+.sa-kpi-compact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sa-kpi-compact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.sa-kpi-compact-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.sa-kpi-compact-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.sa-kpi-compact-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sa-kpi-compact-sub {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.sa-kpi-compact-change {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    display: inline-block;
+    width: fit-content;
+}
+
+.sa-kpi-compact-change.positive {
+    background: rgba(72, 187, 120, 0.15);
+    color: var(--nexus-green);
+}
+
+.sa-kpi-compact-change.negative {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--nexus-red);
+}
+
+/* Kolory KPI */
+.sa-kpi-compact.revenue { border-left-color: var(--nexus-green); }
+.sa-kpi-compact.revenue .sa-kpi-compact-icon { background: rgba(72, 187, 120, 0.15); color: var(--nexus-green); }
+
+.sa-kpi-compact.orders { border-left-color: var(--nexus-blue); }
+.sa-kpi-compact.orders .sa-kpi-compact-icon { background: rgba(102, 126, 234, 0.15); color: var(--nexus-blue); }
+
+.sa-kpi-compact.avg { border-left-color: var(--nexus-purple); }
+.sa-kpi-compact.avg .sa-kpi-compact-icon { background: rgba(139, 92, 246, 0.15); color: var(--nexus-purple); }
+
+.sa-kpi-compact.forecast { border-left-color: var(--nexus-orange); }
+.sa-kpi-compact.forecast .sa-kpi-compact-icon { background: rgba(237, 137, 54, 0.15); color: var(--nexus-orange); }
+
+.sa-kpi-compact.vat { border-left-color: #667eea; }
+.sa-kpi-compact.vat .sa-kpi-compact-icon { background: rgba(102, 126, 234, 0.15); color: #667eea; }
+
+.sa-kpi-compact.time { border-left-color: #48bb78; }
+.sa-kpi-compact.time .sa-kpi-compact-icon { background: rgba(72, 187, 120, 0.15); color: #48bb78; }
+
+/* === SEKCJE WYKRESÓW - KOMPAKTOWE === */
+.sa-chart-compact {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.sa-chart-compact:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.sa-chart-full-compact {
+    grid-column: 1 / -1;
+    min-height: 250px;
+}
+
+.sa-chart-side {
+    grid-column: span 1;
+}
+
+.sa-section-title-compact {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+.sa-section-title-compact i {
+    color: var(--nexus-blue);
+    font-size: 0.85rem;
+}
+
+/* === WYKRES SŁUPKOWY - KOMPAKTOWY === */
+.sa-bar-chart-compact {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 100%;
+    gap: 4px;
+    padding-top: 10px;
+    padding-bottom: 15px;
+    min-height: 150px;
+}
+
+.sa-bar-group-compact {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.sa-bar-compact {
+    width: 100%;
+    background: linear-gradient(180deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    border-radius: 4px 4px 0 0;
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 3px;
+    max-width: 35px;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.sa-bar-compact.forecast-bar {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--nexus-orange),
+        var(--nexus-orange) 8px,
+        var(--nexus-orange-light) 8px,
+        var(--nexus-orange-light) 16px
+    );
+    opacity: 0.7;
+}
+
+.sa-bar-compact:hover {
+    background: var(--nexus-blue-darker);
+    transform: scaleY(1.05);
+}
+
+.sa-bar-compact.forecast-bar:hover {
+    opacity: 1;
+}
+
+.sa-bar-compact:hover::after {
+    content: attr(data-value);
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.sa-bar-label-compact {
+    margin-top: 6px;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-align: center;
+    transform: rotate(-45deg);
+    white-space: nowrap;
+    height: 25px;
+    width: 20px;
+}
+
+/* === LISTA RANKINGOWA - KOMPAKTOWA === */
+.sa-ranking-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sa-ranking-item-compact {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background: var(--bg-primary);
+    border-radius: 6px;
+    border: 1px solid var(--border-color-light);
+    transition: all 0.2s;
+    gap: 0.5rem;
+}
+
+.sa-ranking-item-compact:hover {
+    transform: translateX(3px);
+    border-color: var(--nexus-blue);
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.2);
+}
+
+.sa-ranking-item-compact.no-sales {
+    opacity: 0.6;
+}
+
+.sa-ranking-item-compact.no-sales:hover {
+    opacity: 0.8;
+}
+
+.sa-rank-number-compact {
+    width: 24px;
+    height: 24px;
+    background: var(--bg-accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--nexus-blue);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.sa-ranking-item-compact:nth-child(1) .sa-rank-number-compact { background: #ffd700; color: #b45f06; }
+.sa-ranking-item-compact:nth-child(2) .sa-rank-number-compact { background: #c0c0c0; color: #5b5b5b; }
+.sa-ranking-item-compact:nth-child(3) .sa-rank-number-compact { background: #cd7f32; color: #8b4513; }
+
+.sa-rank-info-compact {
+    flex: 1;
+    min-width: 0;
+}
+
+.sa-rank-name-compact {
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sa-rank-name-compact i {
+    margin-right: 0.3rem;
+    color: var(--nexus-blue);
+}
+
+.sa-rank-sub-compact {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 0.15rem;
+}
+
+.sa-rank-value-compact {
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: right;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.sa-rank-value-compact small {
+    font-weight: normal;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+}
+
+.sa-progress-bar-compact {
+    width: 100%; 
+    background: var(--bg-accent-light); 
+    height: 4px; 
+    border-radius: 2px; 
+    margin-top: 4px;
+}
+
+.sa-progress-fill-compact {
+    background: var(--nexus-blue); 
+    height: 100%; 
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+.sa-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 1rem;
+    font-style: italic;
+}
+
+/* === RESPONSYWNOŚĆ === */
+@media (max-width: 1200px) {
+    .sa-dashboard-compact {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sa-container-compact {
+        padding: 0.25rem;
+        gap: 0.5rem;
+    }
+    
+    .sa-header-compact {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .sa-controls-compact {
+        width: 100%;
+        justify-content: stretch;
+    }
+    
+    .sa-date-input {
+        flex: 1;
+    }
+    
+    .sa-dashboard-compact {
+        grid-template-columns: 1fr;
+    }
+    
+    .sa-chart-full-compact {
+        grid-column: 1;
+    }
+}

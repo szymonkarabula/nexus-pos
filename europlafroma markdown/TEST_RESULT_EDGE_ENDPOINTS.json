@@ -1,0 +1,147 @@
+{
+  "/v2/auth/registration": {
+    "status": 492,
+    "result": {
+      "message": "Registration has been blocked by inactive location"
+    }
+  },
+  "/v2/auth/confirm": {
+    "status": 405,
+    "result": {
+      "error": "405",
+      "message": ""
+    }
+  },
+  "/v2/auth/mcuidcheck": {
+    "status": 400,
+    "result": {
+      "error": "198",
+      "errorDescription": "{mcuid=[101:Missing mcuid]}"
+    }
+  },
+  "/v2/auth/mcuidclear": {
+    "status": 400,
+    "result": {
+      "error": "198",
+      "errorDescription": "{mcuid=[101:Missing mcuid], locationId=[102:Missing location_id]}"
+    }
+  },
+  "/v2/devices/get_events": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/devices/confirm_events": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/devices/result_events": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/mp/diagnostics": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/mp/status": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/mp/status"
+    }
+  },
+  "/v2/mp/loyalty": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/mp/loyalty"
+    }
+  },
+  "/v2/promos/get_promos": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/promos/promos_inactivated": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/pos/online/promo/calculate": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/pos/online/promo/calculate"
+    }
+  },
+  "/v2/pos/online/promo/calculate2": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/pos/online/promo/calculate2"
+    }
+  },
+  "/v2/pos/online/promo/confirm": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/pos/online/promo/confirm"
+    }
+  },
+  "/v2/pos/online/promo/cancel": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/pos/online/promo/cancel"
+    }
+  },
+  "/v2/pos/online/receipts/send_receipt": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/pos/online/receipts/send_receipt"
+    }
+  },
+  "/v2/receipts/send_receipt": {
+    "status": 499,
+    "result": {
+      "message": "Token is required"
+    }
+  },
+  "/v2/data_requests/ean_search": {
+    "status": 415,
+    "result": {
+      "error": "415",
+      "message": ""
+    }
+  },
+  "/v2/data_requests/rp_search": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/data_requests/rp_search"
+    }
+  },
+  "/v2/online/card": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/online/card"
+    }
+  }
+}

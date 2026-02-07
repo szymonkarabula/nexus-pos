@@ -1,0 +1,155 @@
+/* ==========================================================================
+   RECEIPT-ITEMS.CSS - Style pozycji w koszyku, rabaty, narzuty, kaucje
+   ========================================================================== */
+
+/* === Receipt Item Selected State === */
+.receipt-item.selected {
+    background: linear-gradient(to right, #fff0e0 0%, #ffffff 100%);
+    border-left: 4px solid var(--nexus-orange);
+    padding-left: calc(0.2rem - 4px);
+    box-shadow: 0 2px 8px rgba(255, 120, 0, 0.1);
+}
+
+.receipt-item.selected .nqc span:first-child {
+    font-weight: 700;
+    color: var(--nexus-orange-darker);
+}
+
+/* === Receipt Item Price Wrap === */
+.receipt-item-price-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 105px;
+    text-align: right;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+}
+
+.receipt-item-price-wrap .current-price-display {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.receipt-item-price-wrap .original-price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    line-height: 1;
+    margin-top: 0.2em;
+}
+
+.receipt-item-price-wrap .original-price {
+    font-size: 1.05em;
+    color: var(--text-placeholder);
+    text-decoration: line-through;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.receipt-item-price-wrap .modification-info {
+    font-size: 0.85em;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.receipt-item-price-wrap .modification-info.discount {
+    color: var(--nexus-green-darker);
+}
+
+.receipt-item-price-wrap .modification-info.surcharge {
+    color: var(--nexus-red-darker);
+}
+
+/* === Receipt Item Details and Qty === */
+.receipt-item-details-and-qty {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+}
+
+.receipt-item-details-and-qty .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+}
+
+.receipt-item-details-and-qty .item-name {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* === Deposit Tiles Grid === */
+.deposit-tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    background-color: var(--bg-panel);
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+/* === Deposit Tile Button === */
+.deposit-tile-button {
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-interactive);
+    background-color: var(--bg-numpad-keys);
+    color: var(--text-primary);
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    box-shadow: var(--shadow-btn);
+}
+
+.deposit-tile-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--nexus-blue);
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+}
+
+.deposit-tile-button.selected-deposit {
+    background-color: var(--nexus-green);
+    color: white;
+    border-color: var(--nexus-green-darker);
+    box-shadow: 0 4px 10px rgba(0, 179, 122, 0.25);
+    transform: none;
+    font-weight: 700;
+}
+
+.deposit-tile-button.selected-deposit:hover {
+    filter: brightness(1.1);
+}
+
+.deposit-tile-button .deposit-name {
+    font-weight: 700;
+    margin-bottom: 0.2em;
+}
+
+.deposit-tile-button .deposit-price {
+    font-size: 0.8em;
+    font-weight: 500;
+    font-family: var(--font-mono);
+}
+

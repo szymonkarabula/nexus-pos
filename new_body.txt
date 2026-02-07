@@ -1,0 +1,142 @@
+        const fs = require('fs');
+        const path = require('path');
+        
+        console.log('='.repeat(60));
+        console.log('[Europlatform] 🔍 DIAGNOSTYKA DANYCH REJESTRACJI (EXTERNAL SCRIPT)');
+        console.log('='.repeat(60));
+        console.log('[Europlatform] 📥 Otrzymane dane RAW:', JSON.stringify(data, null, 2));
+
+        // Destrukturyzacja z walidacją
+        const locationId = data?.locationId;
+        const pin = data?.pin;
+        const posNum = data?.posNum;
+
+        // === KROK 1: Przygotowanie danych i plików ===
+        const userDataPath = app.getPath('userData');
+        const requestFile = path.join(userDataPath, 'registration-request.json');
+        const resultFile = path.join(userDataPath, 'registration-result.json');
+        const scriptFile = path.join(userDataPath, 'temp-register-script.js');
+
+        // Generowanie MPUID (prefix INSFT + locationId + posNum)
+        const prefix = '737883797084000';
+        const locationPadded = locationId.toString().padStart(5, '0');
+        const posPadded = posNum.toString().padStart(4, '0');
+        const mpuid = `${prefix}${locationPadded}${posPadded}`;
+        
+        console.log(`[Europlatform] 📝 MPUID wygenerowany: ${mpuid}`);
+
+        // Zapisz dane żądania
+        const requestData = {
+            mpuid: mpuid,
+            locationId: locationId,
+            pin: pin,
+            posNum: posNum,
+            userDataPath: userDataPath
+        };
+        fs.writeFileSync(requestFile, JSON.stringify(requestData, null, 2));
+        console.log(`[Europlatform] 💾 Zapisano plik żądania: ${requestFile}`);
+
+        // === KROK 2: Przygotowanie zewnętrznego skryptu ===
+        try {
+            // W produkcji ścieżka może być wewnątrz ASAR lub w resources
+            let sourceScriptPath = path.join(__dirname, 'scripts', 'register-europlatform-external.js');
+            
+            // Fallback dla dev environment
+            if (!fs.existsSync(sourceScriptPath)) {
+                sourceScriptPath = path.join(process.cwd(), 'scripts', 'register-europlatform-external.js');
+            }
+
+            console.log(`[Europlatform] 📋 Kopiowanie skryptu z: ${sourceScriptPath}`);
+            // Używamy readFileSync bo to plik tekstowy (JS)
+            if (fs.existsSync(sourceScriptPath)) {
+                const scriptContent = fs.readFileSync(sourceScriptPath, 'utf8');
+                fs.writeFileSync(scriptFile, scriptContent);
+                console.log(`[Europlatform] 💾 Skrypt skopiowany do: ${scriptFile}`);
+            } else {
+                throw new Error(`Nie znaleziono pliku źródłowego skryptu: ${sourceScriptPath}`);
+            }
+        } catch (err) {
+            console.error(`[Europlatform] ❌ Błąd przygotowania skryptu: ${err.message}`);
+            throw new Error(`Nie udało się przygotować skryptu rejestracji: ${err.message}`);
+        }
+
+        // === KROK 3: Uruchomienie skryptu (izolowany proces) ===
+        console.log('[Europlatform] 🚀 Uruchamiam zewnętrzny proces rejestracji...');
+        const { fork } = require('child_process');
+        
+        try {
+            await new Promise((resolve, reject) => {
+                const child = fork(scriptFile, [requestFile], {
+                    silent: true,
+                    env: { ...process.env, ELECTRON_RUN_AS_NODE: 1 } // Wymuś tryb Node.js
+                });
+
+                child.stdout.on('data', (data) => {
+                    const msg = data.toString().trim();
+                    console.log(`[EXT-REG] ${msg}`);
+                });
+
+                child.stderr.on('data', (data) => {
+                    const msg = data.toString().trim();
+                    console.error(`[EXT-REG-ERR] ${msg}`);
+                });
+
+                child.on('exit', (code) => {
+                    console.log(`[Europlatform] Proces zakończony kodem: ${code}`);
+                    if (code === 0) resolve();
+                    else reject(new Error(`Skrypt rejestracji zakończył się błędem (kod ${code})`));
+                });
+                
+                child.on('error', (err) => {
+                    reject(err);
+                });
+            });
+
+            // === KROK 4: Odczyt wyników ===
+            if (fs.existsSync(resultFile)) {
+                const result = JSON.parse(fs.readFileSync(resultFile, 'utf8'));
+                
+                if (result.success) {
+                    console.log('[Europlatform] ✅ Rejestracja zakończona sukcesem (potwierdzone przez skrypt)');
+                    
+                    const token = result.token;
+                    const cryptoKey = result.cryptoKey;
+                    
+                    if (token && cryptoKey) {
+                        // Zapisz tokeny w folderze rad3 (tak jak robi to oryginalny kod)
+                        // WAŻNE: Używamy rad3/{posNum}/
+                        const rad3Path = path.join(userDataPath, 'rad3', posNum.toString());
+                        if (!fs.existsSync(rad3Path)) {
+                            fs.mkdirSync(rad3Path, { recursive: true });
+                        }
+                        
+                        const tokenPath = path.join(rad3Path, 'rad3_token.dat');
+                        const cryptoKeyPath = path.join(rad3Path, 'rad3_cryptokey.dat');
+                        
+                        fs.writeFileSync(tokenPath, token);
+                        fs.writeFileSync(cryptoKeyPath, cryptoKey);
+                        console.log(`[Europlatform] 💾 Tokeny zapisane w: ${rad3Path}`);
+                        
+                        return {
+                            success: true,
+                            mpuid: result.mpuid,
+                            tokenPath: tokenPath,
+                            cryptoKeyPath: cryptoKeyPath,
+                            message: 'Rejestracja zakończona sukcesem!'
+                        };
+                    } else {
+                        throw new Error('Skrypt zwrócił sukces, ale brak tokena/klucza.');
+                    }
+                } else {
+                    throw new Error(result.error || 'Nieznany błąd zwrócony przez skrypt');
+                }
+            } else {
+                throw new Error('Skrypt nie utworzył pliku wyników.');
+            }
+        } catch (error) {
+            console.error('[Europlatform] ❌ Błąd w procesie rejestracji:', error.message);
+            return {
+                success: false,
+                error: error.message
+            };
+        }

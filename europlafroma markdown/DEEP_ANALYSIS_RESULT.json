@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-01-22T18:48:32.985867",
+  "total_lines": 51553,
+  "sessions": 347,
+  "request_response_patterns": 39,
+  "endpoint_stats": {
+    "/v2/devices/get_events": {
+      "count": 35,
+      "statuses": {
+        "200": 35
+      }
+    },
+    "/v2/auth/registration": {
+      "count": 2,
+      "statuses": {
+        "500": 2
+      }
+    },
+    "/v2/auth/mcuidcheck": {
+      "count": 1,
+      "statuses": {
+        "400": 1
+      }
+    },
+    "/v2/auth/mcuidclear": {
+      "count": 1,
+      "statuses": {
+        "400": 1
+      }
+    }
+  },
+  "registrations_count": 639,
+  "receipts_count": 291,
+  "errors_by_category": {
+    "other": 18,
+    "token": 2
+  },
+  "content_types": {},
+  "headers": [
+    "ADMIN",
+    "C",
+    "DATA",
+    "DESTINATION",
+    "DOWNLOAD",
+    "FILES",
+    "HOST",
+    "LEVEL",
+    "MPUID",
+    "SERVER",
+    "SYSTEM",
+    "TIMEOUT",
+    "VERSION",
+    "active",
+    "address",
+    "body",
+    "code",
+    "configuration",
+    "count",
+    "directory",
+    "elements",
+    "enable",
+    "environment",
+    "error",
+    "event",
+    "failed",
+    "firmware",
+    "from",
+    "host",
+    "level",
+    "limit",
+    "loader",
+    "logbook",
+    "lua",
+    "messages",
+    "method",
+    "mpuid",
+    "noop",
+    "of",
+    "output",
+    "params",
+    "period",
+    "pl",
+    "port",
+    "prefixes",
+    "promotions",
+    "reason",
+    "receipts",
+    "registered",
+    "returned",
+    "script",
+    "scripts",
+    "source",
+    "split",
+    "startup",
+    "status",
+    "succeeded",
+    "system",
+    "threshold",
+    "time",
+    "timeout",
+    "token",
+    "usage",
+    "usages",
+    "value",
+    "version",
+    "window"
+  ]
+}

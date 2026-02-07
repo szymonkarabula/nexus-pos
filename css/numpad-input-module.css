@@ -1,0 +1,513 @@
+/* ==========================================================================
+   NUMPAD INPUT MODULE - Nowoczesny, ergonomiczny design
+   ========================================================================== */
+
+/* === Nowoczesne pole input === */
+.numpad-input-modern {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    border: 3px solid var(--border-interactive);
+    border-radius: var(--border-radius-base);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-accent-light) 100%);
+    color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    outline: none;
+    letter-spacing: 0.05em;
+}
+
+.numpad-input-modern:hover {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--bg-accent-light) 0%, var(--bg-primary) 100%);
+}
+
+.numpad-input-modern:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15), 0 8px 24px rgba(102, 126, 234, 0.25);
+    transform: translateY(-2px) scale(1.01);
+    background: linear-gradient(135deg, var(--bg-accent-light) 0%, var(--bg-primary) 100%);
+}
+
+.numpad-input-modern::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* === Kontener numpada === */
+.numpad-modern-container {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, var(--bg-numpad-panel) 0%, var(--bg-accent-light) 100%);
+    border-radius: var(--border-radius-xl);
+    border: 2px solid var(--border-color);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.1),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* === Siatka numpada === */
+.numpad-modern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    max-width: 100%;
+}
+
+.numpad-btn-comma {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+/* === Przyciski numpada === */
+.numpad-modern-btn {
+    aspect-ratio: 1;
+    min-height: 70px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    background: linear-gradient(135deg, var(--bg-numpad-keys) 0%, #ffffff 100%);
+    color: var(--text-primary);
+    font-size: 1.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.numpad-modern-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.numpad-modern-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: var(--nexus-blue);
+    background: linear-gradient(135deg, var(--nexus-blue-light) 0%, #ffffff 100%);
+    color: var(--nexus-blue-darker);
+}
+
+.numpad-modern-btn:hover::before {
+    opacity: 1;
+}
+
+.numpad-modern-btn:active,
+.numpad-modern-btn.numpad-btn-active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        inset 0 4px 8px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #e1e7f0 0%, var(--bg-numpad-keys) 100%);
+}
+
+.numpad-modern-btn i {
+    font-size: 1.5rem;
+    color: inherit;
+}
+
+/* === Specjalne przyciski === */
+.numpad-btn-clear {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border-color: #ee5a6f;
+    box-shadow: 
+        0 4px 8px rgba(238, 90, 111, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.numpad-btn-clear:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+    border-color: #ff6b6b;
+    box-shadow: 
+        0 8px 16px rgba(238, 90, 111, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.numpad-btn-clear:active,
+.numpad-btn-clear.numpad-btn-active {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+    box-shadow: 
+        inset 0 4px 8px rgba(0, 0, 0, 0.3),
+        0 2px 4px rgba(238, 90, 111, 0.2);
+}
+
+.numpad-btn-backspace {
+    background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    color: white;
+    border-color: var(--nexus-blue-darker);
+    box-shadow: 
+        0 4px 8px rgba(102, 126, 234, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.numpad-btn-backspace:hover {
+    background: linear-gradient(135deg, var(--nexus-blue-darker) 0%, var(--nexus-blue) 100%);
+    border-color: var(--nexus-blue);
+    box-shadow: 
+        0 8px 16px rgba(102, 126, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.numpad-btn-backspace:active,
+.numpad-btn-backspace.numpad-btn-active {
+    background: linear-gradient(135deg, var(--nexus-blue-darker) 0%, var(--nexus-blue) 100%);
+    box-shadow: 
+        inset 0 4px 8px rgba(0, 0, 0, 0.3),
+        0 2px 4px rgba(102, 126, 234, 0.2);
+}
+
+.numpad-btn-backspace i {
+    color: white;
+}
+
+/* === Animacje === */
+@keyframes numpadButtonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.numpad-modern-btn:active {
+    animation: numpadButtonPress 0.1s ease-out;
+}
+
+/* === Responsywność === */
+@media (max-width: 768px) {
+    .numpad-input-modern {
+        font-size: 1.75rem;
+        padding: 1rem 1.25rem;
+    }
+    
+    .numpad-modern-btn {
+        min-height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .numpad-modern-grid {
+        gap: 0.65rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .numpad-input-modern {
+        font-size: 1.5rem;
+        padding: 0.9rem 1rem;
+    }
+    
+    .numpad-modern-btn {
+        min-height: 55px;
+        font-size: 1.35rem;
+    }
+    
+    .numpad-modern-container {
+        padding: 1rem;
+    }
+    
+    .numpad-modern-grid {
+        gap: 0.5rem;
+    }
+}
+
+/* === Efekt fokusa dla całego modala === */
+.modal-base:has(.numpad-input-modern) .modal-content-area {
+    padding: 1.5rem 2rem;
+}
+
+/* === Wsparcie dla ciemnego motywu === */
+@media (prefers-color-scheme: dark) {
+    .numpad-modern-btn {
+        background: linear-gradient(135deg, var(--bg-numpad-keys) 0%, var(--bg-accent-light) 100%);
+        border-color: var(--border-color);
+    }
+    
+    .numpad-modern-btn:hover {
+        background: linear-gradient(135deg, var(--nexus-blue-light) 0%, var(--bg-accent-light) 100%);
+    }
+}
+
+/* === Nowoczesne pole input === */
+.numpad-input-modern {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    border: 3px solid var(--border-interactive);
+    border-radius: var(--border-radius-base);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-accent-light) 100%);
+    color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    outline: none;
+    letter-spacing: 0.05em;
+}
+
+.numpad-input-modern:hover {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--bg-accent-light) 0%, var(--bg-primary) 100%);
+}
+
+.numpad-input-modern:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15), 0 8px 24px rgba(102, 126, 234, 0.25);
+    transform: translateY(-2px) scale(1.01);
+    background: linear-gradient(135deg, var(--bg-accent-light) 0%, var(--bg-primary) 100%);
+}
+
+.numpad-input-modern::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* === Kontener numpada === */
+.numpad-modern-container {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, var(--bg-numpad-panel) 0%, var(--bg-accent-light) 100%);
+    border-radius: var(--border-radius-xl);
+    border: 2px solid var(--border-color);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.1),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* === Siatka numpada === */
+.numpad-modern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    max-width: 100%;
+}
+
+.numpad-btn-comma {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+/* === Przyciski numpada === */
+.numpad-modern-btn {
+    aspect-ratio: 1;
+    min-height: 70px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    background: linear-gradient(135deg, var(--bg-numpad-keys) 0%, #ffffff 100%);
+    color: var(--text-primary);
+    font-size: 1.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.numpad-modern-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.numpad-modern-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: var(--nexus-blue);
+    background: linear-gradient(135deg, var(--nexus-blue-light) 0%, #ffffff 100%);
+    color: var(--nexus-blue-darker);
+}
+
+.numpad-modern-btn:hover::before {
+    opacity: 1;
+}
+
+.numpad-modern-btn:active,
+.numpad-modern-btn.numpad-btn-active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        inset 0 4px 8px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #e1e7f0 0%, var(--bg-numpad-keys) 100%);
+}
+
+.numpad-modern-btn i {
+    font-size: 1.5rem;
+    color: inherit;
+}
+
+/* === Specjalne przyciski === */
+.numpad-btn-clear {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border-color: #ee5a6f;
+    box-shadow: 
+        0 4px 8px rgba(238, 90, 111, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.numpad-btn-clear:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+    border-color: #ff6b6b;
+    box-shadow: 
+        0 8px 16px rgba(238, 90, 111, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.numpad-btn-clear:active,
+.numpad-btn-clear.numpad-btn-active {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+    box-shadow: 
+        inset 0 4px 8px rgba(0, 0, 0, 0.3),
+        0 2px 4px rgba(238, 90, 111, 0.2);
+}
+
+.numpad-btn-backspace {
+    background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    color: white;
+    border-color: var(--nexus-blue-darker);
+    box-shadow: 
+        0 4px 8px rgba(102, 126, 234, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.numpad-btn-backspace:hover {
+    background: linear-gradient(135deg, var(--nexus-blue-darker) 0%, var(--nexus-blue) 100%);
+    border-color: var(--nexus-blue);
+    box-shadow: 
+        0 8px 16px rgba(102, 126, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.numpad-btn-backspace:active,
+.numpad-btn-backspace.numpad-btn-active {
+    background: linear-gradient(135deg, var(--nexus-blue-darker) 0%, var(--nexus-blue) 100%);
+    box-shadow: 
+        inset 0 4px 8px rgba(0, 0, 0, 0.3),
+        0 2px 4px rgba(102, 126, 234, 0.2);
+}
+
+.numpad-btn-backspace i {
+    color: white;
+}
+
+/* === Animacje === */
+@keyframes numpadButtonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.numpad-modern-btn:active {
+    animation: numpadButtonPress 0.1s ease-out;
+}
+
+/* === Responsywność === */
+@media (max-width: 768px) {
+    .numpad-input-modern {
+        font-size: 1.75rem;
+        padding: 1rem 1.25rem;
+    }
+    
+    .numpad-modern-btn {
+        min-height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .numpad-modern-grid {
+        gap: 0.65rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .numpad-input-modern {
+        font-size: 1.5rem;
+        padding: 0.9rem 1rem;
+    }
+    
+    .numpad-modern-btn {
+        min-height: 55px;
+        font-size: 1.35rem;
+    }
+    
+    .numpad-modern-container {
+        padding: 1rem;
+    }
+    
+    .numpad-modern-grid {
+        gap: 0.5rem;
+    }
+}
+
+/* === Efekt fokusa dla całego modala === */
+.modal-base:has(.numpad-input-modern) .modal-content-area {
+    padding: 1.5rem 2rem;
+}
+
+/* === Wsparcie dla ciemnego motywu === */
+@media (prefers-color-scheme: dark) {
+    .numpad-modern-btn {
+        background: linear-gradient(135deg, var(--bg-numpad-keys) 0%, var(--bg-accent-light) 100%);
+        border-color: var(--border-color);
+    }
+    
+    .numpad-modern-btn:hover {
+        background: linear-gradient(135deg, var(--nexus-blue-light) 0%, var(--bg-accent-light) 100%);
+    }
+}
+
+

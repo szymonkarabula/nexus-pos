@@ -1,0 +1,26 @@
+{
+  "no_token__v2_mp_status": {
+    "status": 200,
+    "result": {
+      "current_scripts_version": "3.0.1",
+      "embedded_scripts_version": "3.0.1",
+      "extended": "{\"radsrv\":{\"backup_version\":\"UNKNOWN\",\"version\":\"3.5.1\"},\"system_info\":{\"data_dir\":\"C:/rad\",\"data_dir_permissions\":\"<unknown>\",\"kernel_version\":\"<unknown>\",\"machine\":\"<unknown>\",\"system\":\"Windows\",\"user\":\"<unknown>\",\"version\":\"<unknown>\"},\"windows\":{\"admin\":true,\"bits\":64,\"version\":\"Windows 10 Home\\u0000\"}}",
+      "failed_logbook_entries_count": 0,
+      "last_edge_communication": "2026-01-22 18:44:09",
+      "last_pos_communication": "2026-01-22 18:45:00",
+      "number_of_pending_receipts": 0,
+      "number_of_pending_usages": 0,
+      "number_of_promotions": 0,
+      "platform": "i686-w64-mingw32",
+      "services_availability": [],
+      "uptime": "0d 5h 4min 51s",
+      "version": "3.5.1"
+    }
+  },
+  "no_token__v2_mp_version": {
+    "status": 200,
+    "result": {
+      "version": "3.5.1"
+    }
+  }
+}

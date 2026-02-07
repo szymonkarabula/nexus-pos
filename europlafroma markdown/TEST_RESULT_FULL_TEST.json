@@ -1,0 +1,98 @@
+{
+  "edge_api__v2_mp_version": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/mp/version"
+    }
+  },
+  "edge_api__v2_mp_status": {
+    "status": 404,
+    "result": {
+      "error": "404",
+      "message": "RESTEASY003210: Could not find resource for full path: http://edge-api-test.europlatform.pl:443/v2/mp/status"
+    }
+  },
+  "radsrv__v2_mp_status": {
+    "status": 200,
+    "result": {
+      "current_scripts_version": "3.0.1",
+      "embedded_scripts_version": "3.0.1",
+      "extended": "{\"radsrv\":{\"backup_version\":\"UNKNOWN\",\"version\":\"3.5.1\"},\"system_info\":{\"data_dir\":\"C:/rad\",\"data_dir_permissions\":\"<unknown>\",\"kernel_version\":\"<unknown>\",\"machine\":\"<unknown>\",\"system\":\"Windows\",\"user\":\"<unknown>\",\"version\":\"<unknown>\"},\"windows\":{\"admin\":true,\"bits\":64,\"version\":\"Windows 10 Home\\u0000\"}}",
+      "failed_logbook_entries_count": 0,
+      "last_edge_communication": "2026-01-22 18:43:09",
+      "last_pos_communication": "2026-01-22 18:43:17",
+      "number_of_pending_receipts": 0,
+      "number_of_pending_usages": 0,
+      "number_of_promotions": 0,
+      "platform": "i686-w64-mingw32",
+      "services_availability": [],
+      "uptime": "0d 5h 3min 7s",
+      "version": "3.5.1"
+    },
+    "encrypted": false
+  },
+  "radsrv__v2_mp_version": {
+    "status": 200,
+    "result": {
+      "version": "3.5.1"
+    },
+    "encrypted": false
+  },
+  "files": {
+    "Config": {
+      "exists": false
+    },
+    "Config2": {
+      "exists": true,
+      "size": 763,
+      "content": {
+        "edge_api": {
+          "environment": "EP/TEST",
+          "environment_selected": true,
+          "environments": {
+            "EP/PROD": {
+              "host": "edge-api.europlatform.pl",
+              "port": 443
+            },
+            "EP/TEST": {
+              "host": "edge-api-test.europlatform.pl",
+              "port": 443
+            },
+            "WL/PROD": {
+              "host": "edge-api.hswl1.pl",
+              "port": 443
+            },
+            "WL/TEST": {
+              "host": "edge-api-t.especjal.pl",
+              "port": 443
+            }
+          }
+        },
+        "server": {
+          "address": "0.0.0.0",
+          "port": 10443
+        },
+        "ui": {
+          "show-window": false
+        }
+      }
+    },
+    "Remote Config (zaszyfrowany)": {
+      "exists": true,
+      "size": 6192
+    },
+    "Registration Data (zaszyfrowany)": {
+      "exists": true,
+      "size": 1344
+    },
+    "Trace Log": {
+      "exists": true,
+      "size": 4690646
+    }
+  },
+  "environment": {
+    "env": "EP/TEST",
+    "host": "edge-api-test.europlatform.pl"
+  }
+}

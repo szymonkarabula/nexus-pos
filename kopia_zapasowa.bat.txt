@@ -1,0 +1,38 @@
+@echo off
+echo.
+echo =======================================================
+echo ==   Tworzenie kopii zapasowej kodu zrodlowego...    ==
+echo =======================================================
+echo.
+
+:: Tworzenie unikalnej nazwy pliku z data i godzina
+for /f "tokens=2 delims==" %%a in ('wmic OS Get localdatetime /value') do set "dt=%%a"
+set "YYYY=%dt:~0,4%"
+set "MM=%dt:~4,2%"
+set "DD=%dt:~6,2%"
+set "HH=%dt:~8,2%"
+set "MIN=%dt:~10,2%"
+set "SEC=%dt:~12,2%"
+
+set "FILENAME=NEXUS-POS-SRC-Backup-%YYYY%-%MM%-%DD%_%HH%-%MIN%-%SEC%.zip"
+
+echo Cel: %FILENAME%
+echo.
+echo Pakowanie plikow zrodlowych...
+echo (To moze potrwac chwile)
+echo.
+
+:: Uzycie wbudowanego w Windows narzedzia TAR do spakowania plikow
+:: Flaga -X wczytuje nasza liste ignorowanych plikow z .gitignore
+tar -a -c -f "%FILENAME%" --exclude-from=.gitignore "."
+
+echo.
+echo =======================================================
+echo ==    Kopia zapasowa zostala utworzona!            ==
+echo =======================================================
+echo.
+echo Plik: %FILENAME%
+echo.
+echo Mozesz teraz bezpiecznie wyslac ten plik do chmury.
+echo.
+pause

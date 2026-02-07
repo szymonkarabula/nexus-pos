@@ -1,0 +1,384 @@
+/**
+ * Style dla modułu zarządzania ekranem klienta
+ */
+
+.customer-display-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+/* === ZAKŁADKI === */
+.cd-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.cd-tab {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.cd-tab:hover {
+    color: var(--nexus-blue);
+    background: rgba(0, 110, 255, 0.05);
+}
+
+.cd-tab.active {
+    color: var(--nexus-blue);
+    border-bottom-color: var(--nexus-blue);
+    background: rgba(0, 110, 255, 0.1);
+}
+
+.cd-tab i {
+    font-size: 1rem;
+}
+
+/* === ZAWARTOŚĆ ZAKŁADEK === */
+.cd-tab-content {
+    position: relative;
+    min-height: 400px;
+}
+
+.cd-tab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.cd-tab-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === SEKCJE === */
+.cd-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+.cd-section:last-child {
+    margin-bottom: 0;
+}
+
+.cd-section h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cd-section h3 i {
+    color: var(--nexus-blue);
+    font-size: 1rem;
+}
+
+.cd-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.cd-section-header h3 {
+    margin: 0;
+}
+
+/* === INPUTY === */
+.cd-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cd-input-group label {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.cd-input,
+.cd-select {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.cd-input:focus,
+.cd-select:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.1);
+}
+
+.cd-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* === PRZYCISKI === */
+.cd-btn-primary {
+    padding: 0.75rem 1.5rem;
+    background: var(--nexus-blue);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cd-btn-primary:hover {
+    background: var(--nexus-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 110, 255, 0.2);
+}
+
+.cd-btn-primary:active {
+    transform: translateY(0);
+}
+
+.cd-btn-secondary {
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-accent-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cd-btn-secondary:hover {
+    background: var(--nexus-blue);
+    color: white;
+    border-color: var(--nexus-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 110, 255, 0.2);
+}
+
+.cd-btn-secondary.active {
+    background: var(--nexus-blue);
+    color: white;
+    border-color: var(--nexus-blue);
+}
+
+.cd-btn-secondary:active {
+    transform: translateY(0);
+}
+
+.cd-btn-icon {
+    padding: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+}
+
+.cd-btn-icon:hover {
+    background: var(--bg-accent-light);
+    border-color: var(--nexus-blue);
+    color: var(--nexus-blue);
+}
+
+.cd-btn-icon.danger:hover {
+    border-color: var(--nexus-red);
+    color: var(--nexus-red);
+}
+
+/* === LISTA ELEMENTÓW === */
+.cd-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+.cd-list-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+}
+
+.cd-list-item:hover {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 2px 4px rgba(0, 110, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.cd-list-item-icon {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius);
+    color: var(--nexus-blue);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.cd-list-item-icon.custom {
+    background: linear-gradient(135deg, var(--nexus-purple) 0%, var(--nexus-blue) 100%);
+    color: white;
+}
+
+.cd-list-item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.cd-list-item-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.cd-list-item-price {
+    font-weight: 700;
+    color: var(--nexus-green);
+    font-size: 0.95rem;
+}
+
+.cd-list-item-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.cd-list-item-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.cd-list-item-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.cd-placeholder {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* === KLAWIATURA WIRTUALNA === */
+.cd-keyboard-toggle-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+#cd-keyboard-container,
+#promo-keyboard-container {
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#cd-keyboard-container .virtual-keyboard-container,
+#promo-keyboard-container .virtual-keyboard-container {
+    width: 100%;
+}
+
+/* === RESPONSYWNOŚĆ === */
+@media (max-width: 768px) {
+    .cd-tabs {
+        flex-direction: column;
+    }
+
+    .cd-tab {
+        width: 100%;
+    }
+
+    .cd-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .cd-list-item {
+        flex-wrap: wrap;
+    }
+
+    .cd-list-item-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    #cd-keyboard-container,
+    #promo-keyboard-container {
+        max-height: 250px;
+    }
+}
+

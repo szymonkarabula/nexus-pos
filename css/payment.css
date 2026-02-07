@@ -1,0 +1,865 @@
+/* ==========================================================================
+   PAYMENT.CSS - Kafelki płatności, modal płatności
+   ========================================================================== */
+
+/* === Payment Tile Button === */
+.payment-tile-button {
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem;
+    border-radius: var(--border-radius-base);
+    border: none;
+    color: var(--text-white);
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.1), inset 0 -2px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3);
+    transform: perspective(1000px);
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+}
+
+.payment-tile-button.payment-tile-tall {
+    height: 150px;
+}
+
+.payment-tile-button:hover {
+    transform: translateY(-3px) scale(1.03) rotateX(3deg);
+    box-shadow: 0 6px 12px rgba(40, 60, 100, 0.15), inset 0 -2px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3);
+    filter: saturate(1.1) brightness(1.12);
+}
+
+.payment-tile-button:active {
+    transform: translateY(0px) scale(1) rotateX(0deg);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+    filter: brightness(0.9);
+}
+
+.payment-tile-button i {
+    font-size: 1.4em;
+    margin-bottom: 0.5em;
+}
+
+/* === Payment Modal Amount === */
+.payment-modal-amount-pln {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.6em;
+    margin-bottom: 0.1em;
+}
+
+.payment-modal-amount-eur {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* === Numpad Payment Button === */
+.numpad-payment-button {
+    flex: 3 1 0%;
+    padding: 1.1rem 1rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    background-color: var(--nexus-green);
+    border: 1px solid var(--nexus-green-darker);
+    color: white;
+    box-shadow: 0 6px 14px rgba(0, 179, 122, 0.3), inset 0 1px 1px rgba(255,255,255,0.3);
+}
+
+.numpad-payment-button:hover {
+    background-color: var(--nexus-green-darker);
+    box-shadow: 0 8px 18px rgba(0, 179, 122, 0.35), inset 0 1px 1px rgba(255,255,255,0.3);
+    transform: translateY(-1px);
+}
+
+.numpad-payment-button:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+    filter: saturate(0.9) brightness(0.95);
+}
+
+.numpad-payment-button-container > .btn-std-clear {
+    flex: 1 1 0%;
+    width: auto;
+    height: auto;
+    font-size: 1.5rem;
+}
+
+/* === Cash Denomination Buttons === */
+.cash-denomination-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1.2rem;
+    padding: 0.5rem;
+    background-color: var(--bg-accent-light);
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color-light);
+}
+
+.cash-denomination-button {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: var(--border-radius-base);
+    background-color: var(--bg-numpad-keys);
+    border: 1px solid #d1d9e6;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    box-shadow: var(--shadow-btn);
+}
+
+.cash-denomination-button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--nexus-green);
+    color: var(--nexus-green-darker);
+    background-color: var(--nexus-green-light);
+}
+
+.cash-denomination-button:active {
+    transform: translateY(0px);
+    box-shadow: var(--shadow-btn-active);
+    background-color: #f5f7fa;
+}
+
+/* === Payment Modal Overlay === */
+.payment-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeInModal 0.3s ease-out;
+}
+
+.payment-modal-dialog {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    width: auto;
+    min-width: 380px;
+    max-width: 550px;
+    animation: slideInModal 0.3s ease-out;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.payment-modal-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--nexus-blue);
+    font-weight: 700;
+}
+
+.payment-modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 0 0.3em;
+    line-height: 1;
+}
+
+.payment-modal-close:hover {
+    color: var(--text-primary);
+}
+
+.payment-modal-body {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.payment-modal-body p {
+    margin: 0 0 18px 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.payment-modal-body strong {
+    color: var(--text-primary);
+}
+
+.payment-modal-body label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.payment-modal-body input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-interactive);
+    border-radius: var(--border-radius-base);
+    font-size: 1.2rem;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.payment-modal-body button {
+    padding: 0.9rem 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: var(--border-radius-base);
+    background-color: var(--nexus-green);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.payment-modal-body button:hover {
+    background-color: var(--nexus-green-darker);
+}
+
+.payment-modal-body button:active {
+    transform: scale(0.98);
+}
+
+.payment-modal-body button:disabled {
+    background-color: var(--nexus-grey-light);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+}
+
+.payment-method-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-method-buttons button {
+    background-color: var(--nexus-blue);
+}
+
+.payment-method-buttons button:hover {
+    background-color: var(--nexus-blue-darker);
+}
+
+/* === Payment Terminal Modal - KOMPAKTOWA WERSJA === */
+.payment-terminal-modal-compact {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 700px;
+    max-width: 900px;
+}
+
+.modal-compact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.compact-status-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status-badge-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.status-badge-compact.connected {
+    background: rgba(0, 179, 122, 0.15);
+    color: var(--nexus-green);
+    border: 1px solid var(--nexus-green);
+}
+
+.status-badge-compact.connected i {
+    font-size: 0.7rem;
+    animation: pulse 2s infinite;
+}
+
+.status-type-compact {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.modal-compact-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.amount-display-compact {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0.05) 100%);
+    border-radius: 12px;
+    border: 2px dashed var(--nexus-blue);
+}
+
+.amount-label-compact {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.amount-value-compact {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--nexus-blue);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.cashback-amount-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.cashback-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.cashback-value {
+    font-size: 1.25rem;
+    color: var(--nexus-green);
+    font-weight: 700;
+}
+
+.total-amount-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--nexus-blue);
+}
+
+.total-label {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.total-value {
+    font-size: 2rem;
+    color: var(--nexus-blue);
+    font-weight: 900;
+}
+
+.transaction-status-compact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 10px;
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.transaction-status-compact .status-icon-compact {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.transaction-status-compact .status-text-compact {
+    flex: 1;
+}
+
+.transaction-status-compact .status-title-compact {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.transaction-status-compact .status-subtitle-compact {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+.transaction-status-compact.processing {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(102, 126, 234, 0.05) 100%);
+    border-color: var(--nexus-blue);
+    color: var(--nexus-blue);
+}
+
+.transaction-status-compact.waiting {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 193, 7, 0.05) 100%);
+    border-color: #FFC107;
+    color: #FFC107;
+}
+
+.transaction-status-compact.success {
+    background: linear-gradient(135deg, rgba(0, 179, 122, 0.15) 0%, rgba(0, 179, 122, 0.05) 100%);
+    border-color: var(--nexus-green);
+    color: var(--nexus-green);
+}
+
+.transaction-status-compact.error {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.15) 0%, rgba(220, 53, 69, 0.05) 100%);
+    border-color: var(--nexus-red);
+    color: var(--nexus-red);
+}
+
+.terminal-actions-compact {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.btn-action {
+    padding: 1rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    min-height: 80px;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btn-action:active {
+    transform: translateY(0);
+}
+
+.btn-blik-compact {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.btn-blik-compact:hover {
+    background: linear-gradient(135deg, #F7931E 0%, #FF6B35 100%);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+.btn-blik-compact .blik-logo-img {
+    width: 40px;
+    height: auto;
+    object-fit: contain;
+}
+
+.btn-cashback-compact {
+    background: linear-gradient(135deg, var(--nexus-green) 0%, var(--nexus-green-darker) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 179, 122, 0.3);
+}
+
+.btn-cashback-compact:hover {
+    box-shadow: 0 6px 16px rgba(0, 179, 122, 0.4);
+}
+
+.btn-retry-compact {
+    background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-retry-compact:hover {
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-cancel-compact {
+    background: linear-gradient(135deg, var(--nexus-red) 0%, var(--nexus-red-darker) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn-cancel-compact:hover {
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+.btn-action i {
+    font-size: 1.5rem;
+}
+
+.btn-action span {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    .payment-terminal-modal-compact {
+        min-width: 100%;
+    }
+    
+    .terminal-actions-compact {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* === Payment Terminal Modal - STARA WERSJA (dla kompatybilności) === */
+.payment-terminal-modal {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 500px;
+}
+
+.terminal-status-card,
+.transaction-status-card {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.terminal-status-card:hover,
+.transaction-status-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+}
+
+.card-header i {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.status-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.status-value {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.status-badge.connected {
+    background: rgba(0, 179, 122, 0.15);
+    color: var(--nexus-green);
+    border: 1px solid var(--nexus-green);
+}
+
+.status-badge.connected i {
+    font-size: 0.7rem;
+    animation: pulse 2s infinite;
+}
+
+.status-badge.disconnected {
+    background: rgba(220, 53, 69, 0.15);
+    color: var(--nexus-red);
+    border: 1px solid var(--nexus-red);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.amount-display {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0.05) 100%);
+    border-radius: 8px;
+    border: 2px dashed var(--nexus-blue);
+}
+
+.amount-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.amount-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--nexus-blue);
+    letter-spacing: -0.5px;
+}
+
+.transaction-status-wrapper {
+    margin-top: 1rem;
+}
+
+.transaction-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.transaction-status .status-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.transaction-status .status-text {
+    flex: 1;
+}
+
+.transaction-status .status-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.transaction-status .status-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.transaction-status.processing {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(102, 126, 234, 0.05) 100%);
+    border-color: var(--nexus-blue);
+    color: var(--nexus-blue);
+}
+
+.transaction-status.processing .status-icon {
+    color: var(--nexus-blue);
+}
+
+.transaction-status.success {
+    background: linear-gradient(135deg, rgba(0, 179, 122, 0.15) 0%, rgba(0, 179, 122, 0.05) 100%);
+    border-color: var(--nexus-green);
+    color: var(--nexus-green);
+}
+
+.transaction-status.success .status-icon {
+    color: var(--nexus-green);
+    animation: none;
+}
+
+.transaction-status.error {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.15) 0%, rgba(220, 53, 69, 0.05) 100%);
+    border-color: var(--nexus-red);
+    color: var(--nexus-red);
+}
+
+.transaction-status.error .status-icon {
+    color: var(--nexus-red);
+    animation: none;
+}
+
+.terminal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-cancel,
+.btn-close-error,
+.btn-blik,
+.btn-retry,
+.btn-cashback {
+    padding: 0.875rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    min-width: 140px;
+    justify-content: center;
+}
+
+.btn-cancel,
+.btn-close-error {
+    background: linear-gradient(135deg, var(--nexus-red) 0%, var(--nexus-red-darker) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn-cancel:hover,
+.btn-close-error:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+.btn-blik {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.btn-blik:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, #F7931E 0%, #FF6B35 100%);
+}
+
+.btn-blik .blik-logo {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.btn-retry {
+    background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-retry:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-cashback {
+    background: linear-gradient(135deg, var(--nexus-green) 0%, var(--nexus-green-darker) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 179, 122, 0.3);
+}
+
+.btn-cashback:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 179, 122, 0.4);
+}
+
+.btn-cancel:active,
+.btn-close-error:active,
+.btn-blik:active,
+.btn-retry:active,
+.btn-cashback:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .terminal-actions {
+        flex-direction: column;
+    }
+    
+    .btn-cancel,
+    .btn-close-error,
+    .btn-blik,
+    .btn-retry,
+    .btn-cashback {
+        width: 100%;
+    }
+}
+

@@ -1,0 +1,94 @@
+{
+    "firma": [
+        {
+            "id": "34193C00-9ABD-40BB-8A20-12C3289BBF4A",
+            "nazwa": "WÓDKI GÓRALSKIE SZYMON KARABUŁA",
+            "adresDzialalnosci": {
+                "ulica": "ul. Babilon",
+                "budynek": "1",
+                "miasto": "Zielonki",
+                "wojewodztwo": "MAŁOPOLSKIE",
+                "powiat": "krakowski",
+                "gmina": "Zielonki",
+                "kraj": "PL",
+                "kod": "32-087",
+                "terc": "1206172",
+                "simc": "0344389",
+                "ulic": "32229"
+            },
+            "adresKorespondencyjny": {
+                "ulica": "ul. Babilon",
+                "budynek": "1",
+                "miasto": "Zielonki",
+                "wojewodztwo": "MAŁOPOLSKIE",
+                "powiat": "krakowski",
+                "gmina": "Zielonki",
+                "kraj": "PL",
+                "kod": "32-087",
+                "adresat": "SZYMON KARABUŁA",
+                "terc": "1206172",
+                "simc": "0344389",
+                "ulic": "32229"
+            },
+            "wlasciciel": {
+                "imie": "SZYMON",
+                "nazwisko": "KARABUŁA",
+                "nip": "5130257527",
+                "regon": "381815669"
+            },
+            "obywatelstwa": [
+                {
+                    "symbol": "PL",
+                    "kraj": "Polska"
+                }
+            ],
+            "rokPkd": "2025",
+            "pkd": [
+                {
+                    "kod": "1101Z",
+                    "nazwa": "Destylowanie, rektyfikowanie i mieszanie alkoholi"
+                },
+                {
+                    "kod": "4634A",
+                    "nazwa": "Sprzedaż hurtowa napojów alkoholowych"
+                }
+            ],
+            "pkdGlowny": {
+                "kod": "1101Z",
+                "nazwa": "Destylowanie, rektyfikowanie i mieszanie alkoholi"
+            },
+            "dataRozpoczecia": "2018-11-15",
+            "status": "AKTYWNY",
+            "numerStatusu": 1,
+            "wspolnoscMajatkowa": 0,
+            "uprawnienia": [
+                {
+                    "dataOd": "2024-06-12",
+                    "nazwa": "Rejestr działalności w zakresie wyrobu lub rozlewu napojów spirytusowych.",
+                    "opis": "Rozlew napojów spirytusowych wyrobionych przez innego przedsiębiorcę, w ilości rocznej do 10.000 litrów 100% alkoholu.",
+                    "wprowadzonePrzez": "Krajowy Ośrodek Wsparcia Rolnictwa Warszawa"
+                },
+                {
+                    "dataOd": "2024-09-18",
+                    "nazwa": "Rejestr działalności w zakresie wyrobu lub rozlewu napojów spirytusowych.",
+                    "opis": "Wyrób napojów spirytusowych, w tym rozlew wyrobionych napojów spirytusowych w ilości rocznej do 10.000 litrów 100% alkoholu;\r\nRozlew napojów spirytusowych wyrobionych przez innego przedsiębiorcę, w ilości rocznej do 10.000 litrów 100% alkoholu.\r\nMiejsce wykonywania działalności gospodarczej: ul. Babilon 1, 32-087 Zielonki, małopolskie.",
+                    "wprowadzonePrzez": "Krajowy Ośrodek Wsparcia Rolnictwa Warszawa"
+                },
+                {
+                    "dataOd": "2025-03-05",
+                    "dataDo": "2026-03-04",
+                    "nazwa": "Zezwolenie na obrót hurtowy w kraju napojami alkoholowymi o zawartości powyżej 18% alkoholu",
+                    "wprowadzonePrzez": "Ministerstwo Rozwoju i Technologii Warszawa"
+                }
+            ],
+            "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/34193C00-9ABD-40BB-8A20-12C3289BBF4A"
+        }
+    ],
+    "properties": {
+        "dc:title": "firma",
+        "dc:description": "Zwraca szczegółowe dane firmy",
+        "dc:language": "pl-PL",
+        "schema:provider": "Ministerstwo Rozwoju i Technologii",
+        "schema:datePublished": "2025-12-21 02:33:57"
+    }
+}

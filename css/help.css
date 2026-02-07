@@ -1,0 +1,56 @@
+/* =============================================
+   HELP MODAL STYLES
+   Style dla modala pomocy
+   ============================================= */
+
+.help-content-container {
+    padding: 1.5rem 0.5rem;
+    max-height: 60vh;
+}
+.help-content-container h3 {
+    font-size: 1.5rem;
+    color: var(--nexus-blue);
+    margin-bottom: 1rem;
+}
+.help-content-container h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+.help-content-container p, 
+.help-content-container li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+.help-content-container ul {
+    list-style-position: inside;
+    padding-left: 0.5rem;
+}
+
+.help-table {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.help-table th, .help-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color-light);
+}
+.help-table th {
+    background-color: var(--bg-accent-light);
+    font-weight: 600;
+}
+.help-table code {
+    background-color: var(--bg-numpad-func-keys);
+    padding: 0.2em 0.5em;
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-mono);
+    color: var(--nexus-red-darker);
+}
+

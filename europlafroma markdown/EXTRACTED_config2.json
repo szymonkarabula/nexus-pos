@@ -1,0 +1,31 @@
+{
+    "edge_api": {
+        "environment": "EP/PROD",
+        "environment_selected": true,
+        "environments": {
+            "EP/PROD": {
+                "host": "edge-api.europlatform.pl",
+                "port": 443
+            },
+            "EP/TEST": {
+                "host": "edge-api-test.europlatform.pl",
+                "port": 443
+            },
+            "WL/PROD": {
+                "host": "edge-api.hswl1.pl",
+                "port": 443
+            },
+            "WL/TEST": {
+                "host": "edge-api-t.especjal.pl",
+                "port": 443
+            }
+        }
+    },
+    "server": {
+        "address": "0.0.0.0",
+        "port": 10443
+    },
+    "ui": {
+        "show-window": false
+    }
+}

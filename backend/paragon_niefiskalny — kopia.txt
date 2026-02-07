@@ -1,0 +1,117 @@
+const { BrowserWindow } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+
+async function print(printData, db, counters) {
+    return new Promise(async (resolve) => {
+        if (!printData || !printData.transaction || !printData.settings) {
+            return resolve({ success: false, error: 'Niekompletne dane do wydruku.' });
+        }
+        
+        const { transaction, settings } = printData;
+        const isFiscal = transaction.isFiscal || false;
+        const printerFont = settings.printerFont || "'Consolas', 'Menlo', 'Courier New', monospace";
+        const RECEIPT_WIDTH = settings.printWidth || 44;
+        const useBold = settings.useBoldText !== false;
+
+        let printWindow, tempFilePath;
+        try {
+            counters.receiptCounter++; 
+            if (isFiscal) counters.fiscalReceiptCounter++;
+            
+            let receiptNumberStr = !isFiscal ? `W${String(transaction.nonFiscalReceiptNumber).padStart(3, '0')}` : '';
+            const primaryReceiptIdentifier = isFiscal ? `F${String(counters.fiscalReceiptCounter).padStart(5, '0')}` : receiptNumberStr;
+
+            if (isFiscal && transaction.paymentDetails) transaction.paymentDetails.fiscalReceiptNumber = primaryReceiptIdentifier;
+            
+            // --- Cała logika generowania `receiptHtmlContent` pozostaje bez zmian ---
+            const logoConfig = { base64: 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDIwMDEwOTA0Ly9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9UUi8yMDAxL1JFQy1TVkctMjAwMTA5MDQvRFREL3N2ZzEwLmR0ZCI+CjxzdmcgdmVyc2lvbj0iMS4wIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiB3aWR0aD0iMjM5LjAwMDAwMHB0IiBoZWlnaHQ9IjE0OC4wMDAwMDBwdCIgdmlld0JveD0iMCAwIDIzOS4wMDAwMDAgMTQ4LjAwMDAwMCIKIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiPgoKPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMDAwMDAsMTQ4LjAwMDAwMCkgc2NhbGUoMC4xMDAwMDAsLTAuMTAwMDAwKSIKZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIj4KPHBhdGggZD0iTTMxNiAxNDU4IGMtMTkgLTExIC0yMSAtNjkgLTQgLTg2IDkgLTkgNzMgLTEyIDIyNSAtMTIgMTE3IDAgMjEzIC0yCjIxMyAtNSAwIC0zIC01MyAtOTYgLTExOSAtMjA4IC02NSAtMTExIC0xMzAgLTIyNSAtMTQ0IC0yNTMgLTE0IC0yOCAtMzcgLTY1Ci01MSAtODIgLTE1IC0xNiAtMjYgLTMzIC0yNiAtMzYgMCAtNiAtMzM0IC01ODAgLTM5MiAtNjc0IC05IC0xNSAtMTcgLTM0IC0xNwotNDMgLTEgLTIzIDMxIC00OSA2MCAtNDkgMjEgMCA0OSA0MiAyMjIgMzM5IDExMCAxODcgMjA0IDM0NyAyMTAgMzU2IDEwIDEzCjM4IDE1IDE5OCAxMyBsMTg1IC0zIC0xNzcgLTMyNSBjLTk4IC0xNzkgLTE3OCAtMzMwIC0xNzggLTMzNyAtMSAtNiAxMSAtMjEKMjUgLTMyIDI2IC0yMSAzNCAtMjEgNjY1IC0yMSA2MjYgMCA2MzkgMCA2NTkgMjAgMjQgMjQgMjYgNTMgNCA3NCAtMTQgMTQgLTgzCjE2IC02MTAgMTYgLTMyNyAwIC01OTQgMyAtNTk0IDYgMCAzIDczIDE0MCAxNjMgMzA0IGwxNjIgMjk5IDUyNSAzIGM1NjMgMwo1NTcgMyA2MDEgNTQgMjAgMjQgMjU2IDUxOSAyNjQgNTU2IDQgMTUgMCA0MCAtOCA2MCAtOSAxOCAtMTcgNDEgLTE5IDUwIC0zCjE1IC03OCAxNyAtMTAxNSAyMSAtNTcwIDIgLTEwMTkgMCAtMTAyNyAtNXogbTc2OSAtMzYwIGwtMTQzIC0yNjMgLTE4NyAtMwpjLTExNCAtMSAtMTg1IDEgLTE4MyA3IDEgNSA3MCAxMjUgMTUzIDI2NSBsMTQ5IDI1NiAxNzcgMCAxNzcgMCAtMTQzIC0yNjJ6Cm0xMTk1IDI1MCBjMCAtMTggLTIzMiAtNTAxIC0yNDUgLTUxMCAtMTEgLTggLTk3NSAtMTEgLTk3NSAtMyAwIDIgNjQgMTIyIDE0MQoyNjUgbDE0MSAyNjAgNDY5IDAgYzM2OSAwIDQ2OSAtMyA0NjkgLTEyeiIvPgo8L2c+Cjwvc3ZnPgo=', height: '9.5px' };
+            const companyData = settings.companyData || { name: 'DOMYŚLNA NAZWA FIRMY', owner: 'Domyślny Właściciel', address: 'Domyślny Adres 123, 00-000 Miasto', nip: '000-000-00-00', bdo: '000000000', bgoNumber: 'EAH 000000000' };
+            const formatDate = (date) => new Date(date).toLocaleDateString('pl-PL', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\./g, '-');
+            const formatTime = (date) => new Date(date).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+            const padLine = (left, right) => (String(left) + ' '.repeat(Math.max(0, RECEIPT_WIDTH - String(left).length - String(right).length)) + String(right));
+            const formatProductLine = (name, qty, price, total, vatLetter) => { const nMax = 20, qpMax = 12; let n = name.toUpperCase(); if (n.length > nMax) n = n.substring(0, nMax - 1) + '.'; const qp = `${qty}∗${price.toFixed(2)}`; const t = `${total.toFixed(2)}${vatLetter}`; const np = n.padEnd(nMax, ' '); const qpp = qp.padEnd(qpMax, ' '); const ls = np + '  ' + qpp; return ls + ' '.repeat(Math.max(0, RECEIPT_WIDTH - ls.length - t.length)) + t; };
+            const isCorrection = !!transaction.originalTxId; const finalTitleText = isCorrection ? `KOREKTA DO PARAGONU` : (isFiscal ? 'PARAGON FISKALNY' : 'PARAGON NIEOFISKALNY'); const originalReceiptInfo = isCorrection ? `<div class="center bold">ORYGINAŁ: ${transaction.originalTxId}</div>` : '';
+            let receiptHtmlContent = `<!DOCTYPE html><html><head><title>Paragon</title><style>body { font-family: ${printerFont}; font-size: 11px; line-height: 0.9; margin: 0; padding: 0; width: 78mm; color: #000; } .center { text-align: center; } .bold { font-weight: ${useBold ? 'bold' : 'normal'}; } pre { margin: 0; padding: 0; font-family: inherit; font-size: inherit; white-space: pre-wrap; word-break: break-all; }</style></head><body><div class="center">${companyData.name}<br>${companyData.owner}<br>${companyData.address}<br>Nr. BDO: ${companyData.bdo}</div><pre>${padLine(`NIP: ${companyData.nip}`, '')}</pre><pre>${padLine(formatDate(transaction.timestamp), receiptNumberStr)}</pre><pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><div class="center bold" style="font-size: 1.4em; margin: 0px 0;">${finalTitleText}</div>${originalReceiptInfo}<pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><pre>`;
+            const vatSummary = {}; const vatLetters = { '23.00': 'A', '8.00': 'B', '5.00': 'C', '0.00': 'D' }; let totalDiscountValue = 0; let totalSurchargeValue = 0;
+            transaction.items.forEach(item => { const p = item.product; const pGF = p.Cena_Brutto_Calculated; const iTGF = item.quantity * pGF; if (!p.is_deposit_item && !item.is_return_item) { const vrk = parseFloat(p.Stawka_VAT).toFixed(2); const vl = vatLetters[vrk] || 'E'; if (item.original_brutto_price != null) { const oTG = item.original_brutto_price * item.quantity; receiptHtmlContent += formatProductLine(p.Nazwa, item.quantity, item.original_brutto_price, oTG, vl) + '\n'; const mA = iTGF - oTG; const mTS = item.modification_type === 'discount' ? 'RABAT' : 'NARZUT'; const mLL = `  ${mTS} (${item.modification_value}) ${mA.toFixed(2)}`; receiptHtmlContent += padLine(mLL, iTGF.toFixed(2)) + '\n'; if (item.modification_type === 'discount') totalDiscountValue += Math.abs(mA); else if (item.modification_type === 'surcharge') totalSurchargeValue += mA; } else { receiptHtmlContent += formatProductLine(p.Nazwa, item.quantity, pGF, iTGF, vl) + '\n'; } const vr = parseFloat(vrk); const va = iTGF * (vr / 100); if (!vatSummary[vrk]) vatSummary[vrk] = { gross: 0, vat: 0, letter: vl, rate: vrk }; vatSummary[vrk].gross += iTGF; vatSummary[vrk].vat += va; } else { receiptHtmlContent += padLine(p.Nazwa.toUpperCase(), iTGF.toFixed(2)) + '\n'; } });
+            receiptHtmlContent += `</pre><pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><div class="bold"><pre>${padLine('RAZEM', `PLN ${transaction.totalAmount.toFixed(2)}`)}</pre></div>`;
+            if (totalDiscountValue > 0.005) receiptHtmlContent += `<pre>${padLine('W TYM RABATY', `-${totalDiscountValue.toFixed(2)}`)}</pre>`; if (totalSurchargeValue > 0.005) receiptHtmlContent += `<pre>${padLine('W TYM NARZUTY', `+${totalSurchargeValue.toFixed(2)}`)}</pre>`;
+            receiptHtmlContent += `<pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><pre>`;
+            Object.values(vatSummary).sort((a,b) => a.letter.localeCompare(b.letter)).forEach(s => { const lp = `SP.OP. ${s.letter}`.padEnd(12, ' '); const mp = `${s.gross.toFixed(2)} PTU ${s.rate}%`; receiptHtmlContent += padLine(lp + mp, s.vat.toFixed(2)) + '\n'; });
+            const totalVatAmount = Object.values(vatSummary).reduce((sum, s) => sum + s.vat, 0); receiptHtmlContent += padLine('SUMA PTU', totalVatAmount.toFixed(2)) + '\n';
+            const generateRandomHash = () => ([...Array(32)].map(() => '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random() * 36)]).join('') + ' ' + 'A' + Math.floor(Math.random() * 10)); const randomHash = generateRandomHash(); const cashierFirstName = transaction.cashierName ? transaction.cashierName.split(' ')[0] : 'Kasjer';
+            receiptHtmlContent += `</pre><pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><div class="bold" style="transform: scaleY(3); margin: 6px 0;"><pre>${padLine('SUMA PLN', `${transaction.totalAmount.toFixed(2)}`)}</pre></div><pre>${'-'.repeat(RECEIPT_WIDTH)}</pre>`;
+            if (transaction.nip) receiptHtmlContent += `<div class="center" style="font-weight: bold; margin: 2px 0;">NIP NABYWCY:<br>${transaction.nip}</div>`;
+            receiptHtmlContent += `<pre>${padLine(`${primaryReceiptIdentifier} #${cashierFirstName}`, formatTime(transaction.timestamp))}</pre>`;
+            if (transaction.paymentDetails.paymentType === 'mix') { receiptHtmlContent += `\n<pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><pre>PŁATNOŚCI CZĘŚCIOWE:\n`; transaction.paymentDetails.methods.forEach(m => { let l = ''; if (m.type === 'cash') l = 'Gotówka:'; else if (m.type === 'card') l = 'Karta:'; else if (m.type === 'eur') l = 'EURO:'; else if (m.type === 'usd') l = 'USD:'; receiptHtmlContent += padLine(`  ${l}`, m.amount.toFixed(2)) + '\n'; }); receiptHtmlContent += `</pre>`; } else { let mpl = 'Gotówka:'; switch (transaction.paymentDetails.paymentType) { case 'card': mpl = 'Karta:'; break; case 'eur': mpl = 'EURO:'; break; case 'usd': mpl = 'USD:'; break; } receiptHtmlContent += `<pre>${padLine(mpl, transaction.paymentDetails.amountReceived.toFixed(2))}</pre>`; }
+            if (transaction.paymentDetails.changeGiven > 0.005) receiptHtmlContent += `<pre>${padLine('Reszta:', transaction.paymentDetails.changeGiven.toFixed(2))}</pre>`;
+            receiptHtmlContent += `<pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><div class="center" style="font-size: 11.5px; margin: 0;">${randomHash}</div><div class="center" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px;"><img src="${logoConfig.base64}" style="height: ${logoConfig.height}; width: auto;" alt="Logo"><span style="font-size: 11.5px;">${companyData.bgoNumber}</span></div><pre>${'-'.repeat(RECEIPT_WIDTH)}</pre><div class="center" style="margin-top: 5px;">dziękujemy i zapraszamy ponownie</div></body></html>`;
+            
+            tempFilePath = path.join(os.tmpdir(), `receipt-${Date.now()}.html`);
+            fs.writeFileSync(tempFilePath, receiptHtmlContent);
+
+            printWindow = new BrowserWindow({ 
+                show: false, 
+                webPreferences: { 
+                    offscreen: true,
+                    nodeIntegration: false, 
+                    contextIsolation: true 
+                } 
+            });
+
+            await new Promise(resolve => printWindow.webContents.once('did-finish-load', resolve));
+
+            // === POCZĄTEK OSTATECZNEJ ZMIANY: Dynamiczne mierzenie wysokości ===
+            
+            // KROK 1: Pobierz rzeczywistą wysokość wyrenderowanej treści w pikselach
+            const contentHeightInPixels = await printWindow.webContents.executeJavaScript('document.body.scrollHeight');
+
+            // KROK 2: Przelicz piksele na mikrony (1 cal = 25400 mikronów; standardowa gęstość to 96 DPI)
+            const MICRONS_PER_PIXEL = 25400 / 96;
+            const contentHeightInMicrons = Math.ceil(contentHeightInPixels * MICRONS_PER_PIXEL);
+
+            console.log(`[PDF] Obliczono dynamiczną wysokość paragonu: ${contentHeightInPixels}px -> ${contentHeightInMicrons} mikronów.`);
+
+            // KROK 3: Użyj dynamicznej wysokości w opcjach generowania PDF
+            const pdfData = await printWindow.webContents.printToPDF({
+                printBackground: true,
+                pageSize: {
+                    width: 78000, // Szerokość pozostaje stała (78mm)
+                    height: contentHeightInMicrons // Używamy precyzyjnie obliczonej wysokości
+                },
+                margins: { top: 0, bottom: 0, left: 0, right: 0 },
+                scale: 1
+            });
+            // === KONIEC OSTATECZNEJ ZMIANY ===
+            
+            const pdfPath = path.join(os.homedir(), 'Desktop', `paragon-${primaryReceiptIdentifier}.pdf`);
+            fs.writeFileSync(pdfPath, pdfData);
+
+            console.log(`[PDF] Pomyślnie zapisano paragon jako plik PDF: ${pdfPath}`);
+            
+            if (printWindow && !printWindow.isDestroyed()) printWindow.close();
+            if (tempFilePath && fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath);
+            
+            try {
+                const stmt = db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
+                db.transaction(() => { stmt.run('receiptCounter', counters.receiptCounter); stmt.run('fiscalReceiptCounter', counters.fiscalReceiptCounter); })();
+            } catch (error) { console.error("[LICZNIKI] Błąd podczas zapisu liczników:", error.message); }
+
+            resolve({ success: true, newCounters: counters, pdfPath: pdfPath });
+
+        } catch (error) {
+            counters.receiptCounter--;
+            if (isFiscal) counters.fiscalReceiptCounter--;
+            console.error(`[LICZNIKI] Krytyczny błąd. Przywrócono wartości. Błąd:`, error);
+            if (printWindow && !printWindow.isDestroyed()) printWindow.close();
+            if (tempFilePath && fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath);
+            resolve({ success: false, error: error.message, newCounters: counters });
+        }
+    });
+}
+
+module.exports = {
+    print
+};

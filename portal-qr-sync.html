@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Portal - Synchronizacja QR</title>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .qr-scanner-section {
+            margin-bottom: 30px;
+        }
+
+        .qr-scanner-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .qr-scanner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .qr-scanner-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #qr-reader {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .sync-info {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3182ce;
+        }
+
+        .sync-info p {
+            margin: 5px 0;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .sync-status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .sync-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .sync-status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .sync-status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Synchronizacja Nexus</h1>
+            <p>Zeskanuj kod QR z terminala POS</p>
+        </div>
+
+        <div id="sync-info-section" class="sync-info hidden">
+            <p><strong>Terminal:</strong> <span id="terminal-id">-</span></p>
+            <p><strong>Sklep:</strong> <span id="store-id">-</span></p>
+            <p><strong>Klient:</strong> <span id="client-id">-</span></p>
+        </div>
+
+        <div id="sync-status" class="sync-status hidden"></div>
+
+        <div class="qr-scanner-section">
+            <button class="qr-scanner-btn" id="start-scanner-btn" onclick="startQRScanner()">
+                📷 Rozpocznij skanowanie QR
+            </button>
+            <div id="qr-reader"></div>
+        </div>
+
+        <div id="loading" class="loading hidden"></div>
+    </div>
+
+    <script>
+        // Konfiguracja Firebase (zastąp własnymi danymi)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Inicjalizacja Firebase
+        if (typeof firebase !== 'undefined' && firebase.apps.length === 0) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+
+        let qrScanner = null;
+        let currentSyncData = null;
+
+        // Rozpocznij skanowanie QR
+        function startQRScanner() {
+            const btn = document.getElementById('start-scanner-btn');
+            const readerDiv = document.getElementById('qr-reader');
+            
+            btn.disabled = true;
+            btn.textContent = 'Skanowanie...';
+
+            // Użyj biblioteki html5-qrcode do skanowania
+            if (typeof Html5Qrcode !== 'undefined') {
+                qrScanner = new Html5Qrcode("qr-reader");
+                
+                qrScanner.start(
+                    { facingMode: "environment" }, // Użyj tylnej kamery
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 250 }
+                    },
+                    onQRCodeScanned,
+                    (errorMessage) => {
+                        // Błędy są ignorowane (np. ciągłe skanowanie)
+                    }
+                ).catch((err) => {
+                    console.error('Błąd uruchamiania skanera:', err);
+                    showError('Nie można uruchomić kamery. Sprawdź uprawnienia.');
+                    btn.disabled = false;
+                    btn.textContent = '📷 Rozpocznij skanowanie QR';
+                });
+            } else {
+                // Fallback: użyj input file do wyboru zdjęcia z QR
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        QRCode.decodeFromImage(file).then(result => {
+                            processQRCode(result);
+                        }).catch(err => {
+                            showError('Nie można odczytać kodu QR z obrazu.');
+                        });
+                    }
+                };
+                input.click();
+            }
+        }
+
+        // Obsługa zeskanowanego kodu QR
+        function onQRCodeScanned(decodedText, decodedResult) {
+            if (qrScanner) {
+                qrScanner.stop().then(() => {
+                    qrScanner = null;
+                }).catch(err => {
+                    console.error('Błąd zatrzymywania skanera:', err);
+                });
+            }
+            
+            processQRCode(decodedText);
+        }
+
+        // Przetwórz kod QR
+        function processQRCode(qrData) {
+            try {
+                const syncData = JSON.parse(qrData);
+                
+                if (syncData.type !== 'nexus-sync') {
+                    showError('Nieprawidłowy kod QR. Upewnij się, że skanujesz kod z terminala Nexus POS.');
+                    return;
+                }
+
+                currentSyncData = syncData;
+                
+                // Wyświetl informacje o synchronizacji
+                document.getElementById('terminal-id').textContent = syncData.terminalId || '-';
+                document.getElementById('store-id').textContent = syncData.storeId || '-';
+                document.getElementById('client-id').textContent = syncData.clientId || '-';
+                document.getElementById('sync-info-section').classList.remove('hidden');
+
+                // Potwierdź synchronizację w Firestore
+                confirmSync(syncData);
+            } catch (error) {
+                console.error('Błąd parsowania kodu QR:', error);
+                showError('Nieprawidłowy format kodu QR.');
+            }
+        }
+
+        // Potwierdź synchronizację w Firestore
+        async function confirmSync(syncData) {
+            try {
+                showLoading();
+                showStatus('pending', 'Potwierdzanie synchronizacji...');
+
+                const syncPath = `clients/${syncData.clientId}/stores/${syncData.storeId}/terminals/${syncData.terminalId}/sync/qr_token`;
+                
+                // Zaktualizuj status synchronizacji w Firestore
+                await db.doc(syncPath).update({
+                    status: 'confirmed',
+                    confirmedAt: Date.now(),
+                    confirmedBy: getCurrentUserId(), // Funkcja do pobrania ID zalogowanego użytkownika
+                    confirmedFrom: 'portal'
+                });
+
+                showStatus('success', '✅ Synchronizacja potwierdzona pomyślnie!');
+                
+                // Ukryj przycisk skanowania
+                document.getElementById('start-scanner-btn').style.display = 'none';
+                
+                // Po 3 sekundach zresetuj
+                setTimeout(() => {
+                    resetScanner();
+                }, 3000);
+            } catch (error) {
+                console.error('Błąd potwierdzania synchronizacji:', error);
+                showError('Nie udało się potwierdzić synchronizacji. Spróbuj ponownie.');
+            }
+        }
+
+        // Pobierz ID zalogowanego użytkownika (zastąp własną logiką)
+        function getCurrentUserId() {
+            // Przykład: pobierz z localStorage, sessionStorage, lub z Firebase Auth
+            return firebase.auth().currentUser?.uid || 'anonymous';
+        }
+
+        // Pokaż status
+        function showStatus(type, message) {
+            const statusEl = document.getElementById('sync-status');
+            statusEl.className = `sync-status ${type}`;
+            statusEl.textContent = message;
+            statusEl.classList.remove('hidden');
+        }
+
+        // Pokaż błąd
+        function showError(message) {
+            showStatus('error', `❌ ${message}`);
+            hideLoading();
+            
+            const btn = document.getElementById('start-scanner-btn');
+            btn.disabled = false;
+            btn.textContent = '📷 Rozpocznij skanowanie QR';
+        }
+
+        // Pokaż loading
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+        }
+
+        // Ukryj loading
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+        }
+
+        // Resetuj skaner
+        function resetScanner() {
+            currentSyncData = null;
+            document.getElementById('sync-info-section').classList.add('hidden');
+            document.getElementById('sync-status').classList.add('hidden');
+            document.getElementById('start-scanner-btn').style.display = 'block';
+            document.getElementById('start-scanner-btn').disabled = false;
+            document.getElementById('start-scanner-btn').textContent = '📷 Rozpocznij skanowanie QR';
+            document.getElementById('qr-reader').innerHTML = '';
+            hideLoading();
+        }
+
+        // Inicjalizacja Firebase Auth (jeśli potrzebna)
+        // firebase.auth().onAuthStateChanged((user) => {
+        //     if (user) {
+        //         console.log('Użytkownik zalogowany:', user.uid);
+        //     } else {
+        //         console.log('Użytkownik wylogowany');
+        //         // Przekieruj do logowania jeśli potrzeba
+        //     }
+        // });
+    </script>
+</body>
+</html>

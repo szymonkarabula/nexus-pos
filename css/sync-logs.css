@@ -1,0 +1,570 @@
+/* === STYLE DLA MODALA SYNCHRONIZACJI Z LOGAMI === */
+
+.sync-logs-modal-content {
+    padding: 1.5rem;
+}
+
+.sync-progress-section {
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 24px;
+    background-color: var(--bg-accent-light);
+    border-radius: var(--border-radius-base);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--nexus-blue) 0%, var(--nexus-teal) 100%);
+    transition: width 0.3s ease-out;
+    border-radius: var(--border-radius-base);
+}
+
+.progress-text {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    min-width: 50px;
+    text-align: right;
+    font-family: var(--font-mono);
+}
+
+.sync-logs-section {
+    margin-top: 1.5rem;
+}
+
+.sync-logs-header {
+    margin-bottom: 1rem;
+}
+
+.sync-logs-header h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.sync-logs-container {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.sync-log-entry {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid var(--nexus-blue);
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.sync-log-entry.log-success {
+    border-left-color: var(--nexus-green);
+}
+
+.sync-log-entry.log-error {
+    border-left-color: var(--nexus-red);
+}
+
+.sync-log-entry.log-warning {
+    border-left-color: var(--nexus-orange);
+}
+
+.sync-log-entry.log-info {
+    border-left-color: var(--nexus-blue);
+}
+
+.sync-log-entry.log-progress {
+    border-left-color: var(--nexus-teal);
+}
+
+.sync-log-entry .log-time {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.sync-log-entry .log-level {
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.sync-log-entry .log-message {
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* === STYLE DLA WIDOKU LOGÓW === */
+
+#view-logs .logs-container {
+    padding: 1.5rem;
+}
+
+.logs-list {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    padding: 1rem;
+}
+
+.log-entry {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid var(--nexus-blue);
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius-sm);
+    transition: all 0.15s ease-out;
+}
+
+.log-entry:hover {
+    background: var(--bg-panel);
+    box-shadow: var(--shadow-soft);
+}
+
+.log-entry.log-success {
+    border-left-color: var(--nexus-green);
+}
+
+.log-entry.log-error {
+    border-left-color: var(--nexus-red);
+}
+
+.log-entry.log-warning {
+    border-left-color: var(--nexus-orange);
+}
+
+.log-entry.log-info {
+    border-left-color: var(--nexus-blue);
+}
+
+.log-entry.log-progress {
+    border-left-color: var(--nexus-teal);
+}
+
+/* === DODATKOWE STYLE DLA WIDOKU LOGÓW === */
+
+#view-logs .reports-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#view-logs .reports-main-header .header-title-group h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+#view-logs .reports-main-header .header-title-group p {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+#view-logs .logs-list {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#view-logs .log-entry {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+#view-logs .log-entry .log-time {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+#view-logs .log-entry .log-level {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#view-logs .log-entry .log-source {
+    background: var(--bg-panel);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+#view-logs .log-entry .log-message {
+    color: var(--text-primary);
+    word-break: break-word;
+    white-space: pre-wrap;
+    margin-top: 0.5rem;
+}
+
+#view-logs .log-entry .log-stack {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#view-logs .log-entry .log-data {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#view-logs .placeholder-content {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+}
+
+#view-logs .placeholder-content i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--nexus-grey);
+}
+
+#view-logs .placeholder-content h3 {
+    margin: 0.5rem 0;
+    color: var(--text-primary);
+}
+
+#view-logs .placeholder-content p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+#view-logs .error-msg {
+    padding: 1rem;
+    background: var(--nexus-red-light);
+    border: 1px solid var(--nexus-red);
+    border-radius: var(--border-radius-base);
+    color: var(--nexus-red-darker);
+    font-weight: 600;
+}
+
+#view-logs #logs-filter-buttons {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* === STYLE DLA PRZYCISKÓW FILTROWANIA LOGÓW === */
+#view-logs #logs-filter-buttons button,
+#view-logs .quick-items-settings-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    min-width: auto;
+    width: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#view-logs #logs-filter-buttons button:hover,
+#view-logs .quick-items-settings-btn:hover {
+    background: var(--bg-accent-light);
+    color: var(--text-primary);
+    border-color: var(--nexus-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#view-logs #logs-filter-buttons button.active,
+#view-logs .quick-items-settings-btn.active {
+    background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    color: white;
+    border-color: var(--nexus-blue-darker);
+    box-shadow: 0 4px 16px rgba(0, 110, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+#view-logs #logs-filter-buttons button.active:hover,
+#view-logs .quick-items-settings-btn.active:hover {
+    background: linear-gradient(135deg, var(--nexus-blue-darker) 0%, var(--nexus-blue) 100%);
+    box-shadow: 0 6px 20px rgba(0, 110, 255, 0.5);
+}
+
+#view-logs #logs-filter-buttons button i,
+#view-logs .quick-items-settings-btn i {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+#view-logs #logs-filter-buttons button.active i,
+#view-logs .quick-items-settings-btn.active i {
+    opacity: 1;
+}
+
+/* === ULEPSZONE STYLE DLA WIDOKU LOGÓW === */
+
+#view-logs {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#view-logs .reports-main-header {
+    background: var(--bg-panel);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+}
+
+#view-logs .reports-main-header .header-title-group {
+    flex: 1;
+}
+
+#view-logs .reports-main-header .header-title-group h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+#view-logs .reports-main-header .header-title-group p {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+#view-logs .logs-container {
+    background: var(--bg-panel);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-soft);
+    padding: 0;
+    overflow: visible;
+}
+
+#view-logs .logs-list {
+    padding: 1.5rem;
+    max-height: calc(100vh - 350px);
+    min-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#view-logs .log-entry {
+    background: var(--bg-accent-light);
+    border-left: 4px solid var(--nexus-blue);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    border-radius: var(--border-radius-base);
+    transition: all 0.2s ease-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#view-logs .log-entry:hover {
+    background: var(--bg-panel);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-left-width: 6px;
+}
+
+#view-logs .log-entry.log-success {
+    border-left-color: var(--nexus-green);
+    background: rgba(0, 184, 148, 0.05);
+}
+
+#view-logs .log-entry.log-error {
+    border-left-color: var(--nexus-red);
+    background: rgba(214, 44, 77, 0.05);
+}
+
+#view-logs .log-entry.log-warning {
+    border-left-color: var(--nexus-orange);
+    background: rgba(255, 152, 0, 0.05);
+}
+
+#view-logs .log-entry.log-info {
+    border-left-color: var(--nexus-blue);
+    background: rgba(0, 110, 255, 0.05);
+}
+
+#view-logs .log-entry .log-time {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-right: 0.5rem;
+}
+
+#view-logs .log-entry .log-level {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 0.75rem;
+}
+
+#view-logs .log-entry.log-success .log-level {
+    background: rgba(0, 184, 148, 0.2);
+    color: var(--nexus-green);
+}
+
+#view-logs .log-entry.log-error .log-level {
+    background: rgba(214, 44, 77, 0.2);
+    color: var(--nexus-red);
+}
+
+#view-logs .log-entry.log-warning .log-level {
+    background: rgba(255, 152, 0, 0.2);
+    color: var(--nexus-orange);
+}
+
+#view-logs .log-entry.log-info .log-level {
+    background: rgba(0, 110, 255, 0.2);
+    color: var(--nexus-blue);
+}
+
+#view-logs .log-entry .log-source {
+    background: var(--bg-main);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+}
+
+#view-logs .log-entry .log-message {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+#view-logs .log-entry .log-data,
+#view-logs .log-entry .log-stack {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    line-height: 1.5;
+}
+
+#view-logs .placeholder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+#view-logs .placeholder-content i {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.3;
+}
+
+#view-logs .placeholder-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#view-logs .placeholder-content p {
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+/* === STYLE DLA PRZYCISKÓW AKCJI (WYCZYŚĆ, ODŚWIEŻ) === */
+#view-logs #clear-logs-btn,
+#view-logs #refresh-logs-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#view-logs #clear-logs-btn:hover {
+    background: linear-gradient(135deg, var(--nexus-red) 0%, #d62c4d 100%);
+    color: white;
+    border-color: var(--nexus-red-darker);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(214, 44, 77, 0.3);
+}
+
+#view-logs #refresh-logs-btn:hover {
+    background: linear-gradient(135deg, var(--nexus-green) 0%, #00b894 100%);
+    color: white;
+    border-color: var(--nexus-green-darker);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3);
+}
+
+#view-logs #clear-logs-btn:active,
+#view-logs #refresh-logs-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+

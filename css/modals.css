@@ -1,0 +1,1851 @@
+/* ==========================================================================
+   MODALS.CSS - Style dla okien modalnych
+   ========================================================================== */
+
+/* === Modal Overlay === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(30, 40, 60, 0.85);
+    z-index: 1000;
+    /* backdrop-filter: blur(4px); - disabled for performance */
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* === Modal Base === */
+.modal-base {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    background-color: var(--bg-panel);
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2), 0 10px 20px rgba(0,0,0,0.1);
+    z-index: 1001;
+    min-width: 600px;
+    max-width: 90%;
+    text-align: center;
+    gap: 1rem;
+    border: 1px solid var(--border-color);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s var(--transition-bezier), transform 0.25s var(--transition-bezier), visibility 0.25s var(--transition-bezier);
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+/* === Modal EuroPlatform - Usuń zewnętrzną ramkę i ukryj standardowy nagłówek === */
+.modal-base:has(.ep-header) {
+    border: none;
+    padding: 0;
+    gap: 0;
+}
+
+.modal-base:has(.ep-header) .modal-header {
+    display: none !important;
+}
+
+.modal-base:has(.ep-header) .modal-content-area {
+    padding: 0;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.modal-base:has(.price-modal-wrapper) {
+    overflow: hidden;
+}
+
+.modal-base.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* === Modal Header === */
+.modal-base .modal-header {
+    padding: 1.5rem 2.5rem 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-shrink: 0;
+}
+
+.modal-base:has(.price-modal-wrapper) .modal-icon {
+    font-size: 2rem;
+    color: var(--nexus-blue);
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background-color: var(--nexus-blue-light);
+    border-radius: 50%;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+}
+
+.modal-base:has(.price-modal-wrapper) h2 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+}
+
+.modal-base .modal-message {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    padding: 0 2.5rem;
+}
+
+/* === Modal Content Area === */
+.modal-base .modal-content-area {
+    padding: 0 2.5rem;
+    overflow-y: auto;
+}
+
+/* === Modal Actions === */
+.modal-base .modal-actions {
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    margin-top: 0rem;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-accent-light);
+}
+
+
+
+.modal-content-section h3 {
+    font-size: 1.1rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* === Modal Keyboard Button === */
+/* Przyciski w prawym górnym rogu modala - spójny wygląd */
+.modal-button-keyboard,
+.modal-header-action-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.15);
+    z-index: 1000;
+}
+
+.modal-button-keyboard:hover,
+.modal-header-action-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.25);
+}
+
+.modal-button-keyboard:active,
+.modal-header-action-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.2);
+}
+
+.modal-button-keyboard.active {
+    background-color: var(--nexus-blue);
+    color: white;
+}
+
+/* Jeśli są dwa przyciski, przesuń pierwszy bardziej w lewo */
+.modal-header:has(.modal-button-keyboard) .modal-header-action-btn,
+.modal-header:has(.modal-header-action-btn) .modal-button-keyboard {
+    right: auto;
+}
+
+.modal-header:has(.modal-button-keyboard) .modal-header-action-btn {
+    right: 3.5rem;
+}
+
+.modal-header:has(.modal-header-action-btn) .modal-button-keyboard {
+    right: 3.5rem;
+}
+
+/* === Modal Button === */
+.modal-button {
+    padding: 0.85rem 1.5rem;
+    background-color: var(--nexus-blue);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-base);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+}
+
+.modal-button:hover {
+    background-color: var(--nexus-blue-darker);
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.modal-button:active {
+    transform: translateY(0px);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.modal-button.secondary {
+    background-color: var(--bg-numpad-func-keys);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-interactive);
+}
+
+.modal-button.secondary:hover {
+    background-color: #e1e7f0;
+    border-color: var(--border-interactive-hover);
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(60, 80, 130, 0.1);
+}
+
+/* === Modal Numpad === */
+.modal-numpad-container {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background-color: var(--bg-numpad-panel);
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color-light);
+    box-shadow: var(--shadow-soft);
+}
+
+.modal-numpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.modal-numpad-btn {
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--bg-numpad-keys);
+    border: 1px solid #d1d9e6;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    padding: 0.7rem 0;
+    box-shadow: var(--shadow-btn);
+    min-height: 50px;
+}
+
+.modal-numpad-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.modal-numpad-btn:active {
+    transform: translateY(0px);
+    box-shadow: var(--shadow-btn-active);
+    background-color: #f5f7fa;
+}
+
+.modal-numpad-btn.btn-action {
+    background-color: var(--bg-numpad-func-keys);
+    font-size: 1rem;
+}
+
+.modal-numpad-btn.btn-action i {
+    font-size: 1.1rem;
+}
+
+/* === Label styling === */
+label {
+    display: block;
+    margin-top: 0.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+/* === Price Change Modal Styles - Szeroki Layout z Klawiaturą === */
+/* Modal pełnej szerokości */
+/* Modal - stała szerokość (klawiatura jest na dole ekranu, nie zmienia szerokości modala) */
+.modal-base:has(.price-modal-wrapper) {
+    width: 45%;
+    max-width: 45%;
+    min-width: 400px;
+    transition: all 0.3s ease-in-out;
+    height: 90vh;
+    max-height: 90vh;
+}
+
+.modal-base:has(.price-modal-wrapper) .modal-content-area {
+    padding: 0.5rem 1rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.modal-base:has(.price-modal-wrapper) .modal-actions {
+    display: none !important;
+}
+
+.modal-base:has(.price-modal-wrapper) .modal-header {
+    padding: 0.75rem 1.5rem 0 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.price-modal-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    align-items: stretch;
+    height: 100%;
+    flex: 1;
+}
+
+.price-modal-main {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: 0.25rem 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+.price-modal-keyboard-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 50vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    background: var(--bg-numpad-panel);
+    border-radius: 20px 20px 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10000;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.price-modal-keyboard-bottom.active {
+    transform: translateY(0);
+}
+
+.price-modal-wrapper.has-keyboard .price-modal-keyboard-bottom {
+    transform: translateY(0);
+}
+
+.price-modal-keyboard-toggle {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+    background: var(--nexus-blue) !important;
+    color: white !important;
+    border: none !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    z-index: 10000 !important;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.4) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.price-modal-keyboard-toggle:hover {
+    background: var(--nexus-blue-darker) !important;
+    transform: scale(1.1) !important;
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.5) !important;
+}
+
+.price-modal-keyboard-toggle:active {
+    transform: scale(0.95) !important;
+}
+
+.price-modal-keyboard-bottom .virtual-keyboard-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* === Przyciski akcji w modalu === */
+.price-modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-panel);
+    z-index: 10;
+}
+
+.price-modal-btn {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+}
+
+.price-modal-btn-cancel {
+    background: var(--bg-accent-light);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-color);
+}
+
+.price-modal-btn-cancel:hover {
+    background: var(--bg-numpad-panel);
+    border-color: var(--nexus-blue);
+}
+
+.price-modal-btn-save {
+    background: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 110, 255, 0.3);
+}
+
+.price-modal-btn-save:hover {
+    background: var(--nexus-blue-darker);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 110, 255, 0.4);
+}
+
+.price-modal-btn:active {
+    transform: translateY(0);
+}
+
+/* Przycisk w prawym górnym rogu modala */
+.modal-base:has(.price-modal-wrapper) .modal-header {
+    position: relative;
+}
+
+.price-keyboard-toggle-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-out;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.15);
+}
+
+.price-keyboard-toggle-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.25);
+}
+
+.price-keyboard-toggle-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.2);
+}
+
+.price-keyboard-toggle-btn.active {
+    background-color: var(--nexus-blue);
+    color: white;
+}
+
+#change-price-form-content input[type="text"],
+#change-price-form-content select {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    border: 2px solid var(--border-color);
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    min-height: 2rem;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#change-price-form-content input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#change-price-form-content select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1em 1.1em;
+    padding-right: 2rem;
+}
+
+#change-price-form-content select option {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    padding: 0.5rem;
+}
+
+#change-price-form-content input[type="text"]:focus,
+#change-price-form-content select:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+#change-price-form-content #change-price-sell-gross {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    background: rgba(0, 110, 255, 0.1);
+    color: white;
+    border: 2.5px solid var(--nexus-blue);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    min-height: 2.5rem;
+    box-shadow: 0 0 0 2px rgba(0, 110, 255, 0.1);
+}
+
+#change-price-form-content #change-price-sell-gross:focus {
+    box-shadow: 0 0 0 4px rgba(0, 110, 255, 0.2);
+    transform: translateY(-1px);
+    background: rgba(0, 110, 255, 0.15);
+}
+
+#change-price-form-content label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.75rem;
+}
+
+#change-price-form-content label i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+.change-price-btn {
+    background: var(--nexus-blue) !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.4rem 0.8rem !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    transition: all 0.2s !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.2) !important;
+}
+
+.change-price-btn:hover {
+    background: var(--nexus-blue-darker) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.3) !important;
+}
+
+.change-price-btn:active {
+    transform: translateY(0) scale(1) !important;
+}
+
+/* === Zwarty Modal do Zmiany Ceny === */
+.price-modal-header-compact {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: linear-gradient(135deg, rgba(0, 110, 255, 0.15) 0%, rgba(112, 51, 240, 0.15) 100%);
+    border: 1.5px solid var(--nexus-blue);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+    flex-shrink: 0;
+}
+
+.price-modal-wrapper.has-keyboard .price-modal-header-compact {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ================================================================
+   CASHIER MODAL - OBSŁUGA WIRTUALNEJ KLAWIATURY
+   ================================================================ */
+
+/* Cashier Modal - stała szerokość (klawiatura jest na dole ekranu) */
+.modal-base:has(.cashier-modal-wrapper) {
+    width: 35%;
+    max-width: 500px;
+    min-width: 400px;
+    transition: all 0.3s ease-in-out;
+}
+
+.modal-base:has(.cashier-modal-wrapper) .modal-content-area {
+    padding: 0.5rem 1rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.modal-base:has(.cashier-modal-wrapper) .modal-actions {
+    display: flex !important;
+}
+
+.cashier-modal-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: stretch;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.cashier-modal-main {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    transition: flex-basis 0.3s ease-in-out;
+}
+
+.cashier-modal-keyboard-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 50vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    background: var(--bg-numpad-panel);
+    border-radius: 20px 20px 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10000;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.cashier-modal-wrapper.has-keyboard .cashier-modal-keyboard-bottom {
+    transform: translateY(0);
+}
+
+.cashier-modal-keyboard-bottom .virtual-keyboard-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Przycisk toggle klawiatury dla Cashier Modal */
+.cashier-keyboard-toggle-btn {
+    transition: all 0.3s ease;
+}
+
+.cashier-keyboard-toggle-btn:hover {
+    background: rgba(37, 99, 235, 0.6) !important;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.cashier-keyboard-toggle-btn.active {
+    background: rgba(37, 99, 235, 0.8) !important;
+}
+
+.cashier-keyboard-toggle-btn i {
+    font-size: 1.2rem;
+}
+
+/* ================================================================
+   CASHIERS MANAGEMENT MODAL - KAFELKI KASJERÓW W MODALU
+   ================================================================ */
+
+/* DOPASUJ SZEROKOŚĆ DO ILOŚCI KAFELKÓW (2-3 kolumny) */
+.modal-base:has(.cashiers-modal-wrapper) {
+    width: fit-content;
+    max-width: 95vw;
+    min-width: min(600px, 90vw);
+}
+
+.modal-base:has(.cashiers-modal-wrapper) .modal-content-area {
+    padding: 1rem 1.5rem;
+    overflow-y: auto;
+}
+
+.cashiers-modal-wrapper .cashier-view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cashiers-modal-wrapper .header-title-group {
+    flex: 1;
+}
+
+/* Ukryj przycisk toggle edit mode w modalu - przyciski są zawsze widoczne */
+.cashiers-modal-wrapper #toggle-cashier-edit-mode-modal-btn {
+    display: none !important;
+}
+
+/* Grid kasjerów w modalu - maksymalnie 3 kolumny dla lepszej czytelności */
+.cashiers-modal-wrapper .cashier-tiles-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    max-width: 750px; /* 3 kafelki × 220px + gap */
+    width: 100%;
+}
+
+/* Zapewnij minimalną szerokość dla grida (nawet z 1-2 kasjerami) */
+.cashiers-modal-wrapper .cashier-tiles-grid {
+    min-width: 500px;
+}
+
+/* W MODALU PRZYCISKI SĄ ZAWSZE WIDOCZNE (bez potrzeby trybu edycji) */
+.cashiers-modal-wrapper .cashier-tile-actions {
+    position: static !important;
+    right: auto !important;
+    display: flex !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+}
+
+.cashiers-modal-wrapper .cashier-tile-actions .modal-button {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--nexus-blue);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.cashiers-modal-wrapper .cashier-tile-actions .modal-button:hover {
+    background: var(--nexus-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    border-color: var(--nexus-blue);
+}
+
+.cashiers-modal-wrapper .cashier-tile-actions .modal-button.secondary {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.3);
+}
+
+.cashiers-modal-wrapper .cashier-tile-actions .modal-button.secondary:hover {
+    background: #ef4444;
+    color: white;
+    border-color: #dc2626;
+}
+
+.cashiers-modal-wrapper .cashier-tile {
+    padding-bottom: 3.5rem !important;
+}
+
+/* Tryb edycji w głównym widoku (view-cashiers) - pokazuje przyciski akcji */
+.modal-base.cashier-edit-mode-active .cashier-tile-actions {
+    display: flex !important;
+    opacity: 1 !important;
+}
+
+.modal-base.cashier-edit-mode-active .cashier-tile {
+    padding-bottom: 3.5rem !important;
+}
+
+.price-modal-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--nexus-blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.3);
+}
+
+.price-modal-product-name-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.price-modal-product-name-field label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.price-modal-product-name-field label i {
+    font-size: 0.75rem;
+    color: var(--nexus-blue);
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.price-modal-product-name-field input {
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    border: 2px solid var(--border-color);
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    transition: all 0.2s ease;
+    min-height: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.price-modal-product-name-field input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.price-modal-product-name-field input:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 110, 255, 0.5);
+}
+
+.price-modal-product-name-field input:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.price-modal-header-compact h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.price-modal-header-compact small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 0.1rem;
+    font-weight: 500;
+}
+
+.price-modal-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
+    gap: 0.5rem 0.6rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    flex: 0 1 auto;
+    align-content: start;
+    min-height: 0;
+}
+
+.price-modal-field {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: linear-gradient(135deg, rgba(0, 110, 255, 0.15) 0%, rgba(112, 51, 240, 0.15) 100%);
+    border: 1.5px solid var(--nexus-blue);
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.price-modal-field-full-width {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.price-modal-field .price-field-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--nexus-blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.3);
+    align-self: flex-end;
+    margin-bottom: 0.1rem;
+}
+
+/* Różne kolory tylko dla kwadracików z ikonami */
+.price-modal-grid-compact .price-modal-field:nth-child(1) .price-field-icon {
+    /* Nazwa na kasie - niebieski */
+    background: var(--nexus-blue);
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(2) .price-field-icon {
+    /* Kod EAN - turkusowy */
+    background: #14b8a6;
+    box-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(3) .price-field-icon {
+    /* Cena Zakupu Netto - zielony */
+    background: #22c55e;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(4) .price-field-icon {
+    /* Stawka VAT - fioletowy */
+    background: #a855f7;
+    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(5) .price-field-icon {
+    /* Marża Kwotowa - pomarańczowy */
+    background: #f97316;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(6) .price-field-icon {
+    /* Marża % - żółty */
+    background: #fbbf24;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(7) .price-field-icon {
+    /* Asortyment - różowy */
+    background: #ec4899;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+}
+
+.price-modal-grid-compact .price-modal-field:nth-child(8) .price-field-icon {
+    /* Jednostka - indigo */
+    background: #6366f1;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.price-modal-field .price-field-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.price-modal-field .price-field-content input,
+.price-modal-field .price-field-content select {
+    width: 100%;
+}
+
+.price-modal-field .price-field-content label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 0 0 0.3rem 0;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.price-modal-field label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.price-modal-field label i {
+    font-size: 0.75rem;
+    color: var(--nexus-blue);
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.price-modal-field input,
+.price-modal-field select {
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    border: 2px solid var(--border-color);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    transition: all 0.2s ease;
+    min-height: 2rem;
+    width: 65%;
+    box-sizing: border-box;
+    border-color: var(--border-color);
+}
+
+.price-modal-field input:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 110, 255, 0.5);
+}
+
+.price-modal-field input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.price-modal-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1em 1.1em;
+    padding-right: 2rem;
+}
+
+.price-modal-field select option {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    padding: 0.5rem;
+}
+
+body.dark-mode .price-modal-field input,
+body.dark-mode .price-modal-field select {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-color);
+    color: white;
+}
+
+body.dark-mode .price-modal-field input:focus,
+body.dark-mode .price-modal-field select:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--nexus-blue);
+}
+
+.price-modal-field input:focus,
+.price-modal-field select:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Dodaj efekt świecenia dla całego kontenera przy focus */
+.price-modal-field:has(input:focus),
+.price-modal-field:has(select:focus) {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 2px rgba(0, 110, 255, 0.2), 0 2px 8px rgba(0, 110, 255, 0.3);
+    background: linear-gradient(135deg, rgba(0, 110, 255, 0.2) 0%, rgba(112, 51, 240, 0.2) 100%);
+}
+
+.price-modal-field-highlight {
+    grid-column: span 1;
+    margin-top: 0;
+    /* Zachowaj gradient i obramowanie z .price-modal-field */
+}
+
+.price-modal-field-highlight.price-modal-field-full-width {
+    grid-column: 1 / -1 !important;
+}
+
+
+.price-modal-field-highlight label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--nexus-blue);
+}
+
+.price-modal-field-highlight input {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    border-color: var(--nexus-blue);
+    border-width: 2.5px;
+    background: rgba(0, 110, 255, 0.1);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    min-height: 2.5rem;
+    box-shadow: 0 0 0 2px rgba(0, 110, 255, 0.1);
+}
+
+.price-input-numpad {
+    cursor: pointer;
+}
+
+.price-input-main {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+}
+
+.price-modal-field-highlight input.price-input-main {
+    font-size: 1.2rem !important;
+}
+
+/* === Kontener z walidacją === */
+.price-input-with-validation {
+    position: relative;
+    width: 65%;
+    display: flex;
+    align-items: center;
+}
+
+.price-input-with-validation input {
+    padding-right: 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.validation-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 5;
+}
+
+.validation-icon.validation-invalid {
+    pointer-events: auto;
+    cursor: help;
+}
+
+.validation-icon.show {
+    opacity: 1;
+}
+
+.validation-icon.validation-valid {
+    color: #10b981;
+}
+
+.validation-icon.validation-valid i {
+    color: #10b981;
+}
+
+.validation-icon.validation-invalid {
+    color: #ef4444;
+}
+
+.validation-icon.validation-invalid i {
+    color: #ef4444;
+}
+
+/* Dla pola nazwy produktu w headerze */
+.price-modal-product-name-field .price-input-with-validation {
+    width: 100%;
+}
+
+.price-modal-product-name-field input {
+    padding-right: 2.5rem;
+}
+
+/* Dla pola walidacji wewnątrz price-field-content */
+.price-field-content .price-input-with-validation {
+    width: 100%;
+}
+
+/* === Tooltip dla walidacji === */
+.price-input-with-validation {
+    position: relative;
+}
+
+.validation-tooltip {
+    position: absolute;
+    bottom: calc(100% + 0.4rem);
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    line-height: 1.3;
+    max-width: 200px;
+    white-space: normal;
+    word-wrap: break-word;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    opacity: 1;
+    transform: translateY(0);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Strzałka tooltipa */
+.validation-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    border: 6px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.95);
+}
+
+/* === Numpad Rozsuwany w Modalu === */
+.price-modal-numpad-container {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.75rem;
+}
+
+.price-modal-numpad-toggle {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: var(--bg-numpad-panel);
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.price-modal-numpad-toggle:hover {
+    background: var(--bg-accent-light);
+    border-color: var(--nexus-blue);
+}
+
+.price-modal-numpad-toggle i:first-child {
+    margin-right: 0.5rem;
+    color: var(--nexus-blue);
+}
+
+.price-modal-numpad-toggle i:last-child {
+    transition: transform 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.price-modal-numpad-container.active .price-modal-numpad-toggle i:last-child {
+    transform: rotate(180deg);
+}
+
+.price-modal-numpad-content {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-numpad-panel);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.price-modal-numpad-container.active .price-modal-numpad-content {
+    max-height: 500px;
+    padding: 0.75rem;
+}
+
+.price-modal-numpad {
+    display: none;
+}
+
+.price-modal-numpad-container.active .price-modal-numpad {
+    display: block;
+}
+
+/* ==========================================================================
+   NOWOCZESNE MODALE POWIADOMIEŃ - STYLE Z KOLORAMI ZALEŻNYMI OD TYPU
+   ========================================================================== */
+
+/* === Podstawowe style dla modali powiadomień === */
+.modal-base.notification-error,
+.modal-base.notification-success,
+.modal-base.notification-warning,
+.modal-base.notification-info,
+.modal-base.notification-confirm,
+.modal-base.notification-prompt {
+    min-width: 450px;
+    max-width: 550px;
+    border-width: 2px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* === Modal Błędu (Error) - Czerwony === */
+.modal-base.notification-error {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a1a1a 100%);
+    box-shadow: 0 25px 50px rgba(239, 68, 68, 0.25), 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-base.notification-error .modal-header {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+    border-bottom: 2px solid rgba(239, 68, 68, 0.3);
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-error .modal-icon {
+    color: #ef4444;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    animation: pulse-error 2s ease-in-out infinite;
+}
+
+@keyframes pulse-error {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.modal-base.notification-error h2 {
+    color: #fca5a5;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 10px rgba(239, 68, 68, 0.3);
+}
+
+.modal-base.notification-error .modal-message {
+    color: #fee2e2;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-error .modal-actions {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+    border-top: 2px solid rgba(239, 68, 68, 0.3);
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-error .modal-button {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+}
+
+.modal-base.notification-error .modal-button:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    transform: translateY(-2px);
+}
+
+/* === Modal Sukcesu (Success) - Zielony === */
+.modal-base.notification-success {
+    border-color: #22c55e;
+    background: linear-gradient(135deg, #1a1a1a 0%, #1a2a1a 100%);
+    box-shadow: 0 25px 50px rgba(34, 197, 94, 0.25), 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-base.notification-success .modal-header {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+    border-bottom: 2px solid rgba(34, 197, 94, 0.3);
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-success .modal-icon {
+    color: #22c55e;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+    animation: pulse-success 2s ease-in-out infinite;
+}
+
+@keyframes pulse-success {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.modal-base.notification-success h2 {
+    color: #86efac;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 10px rgba(34, 197, 94, 0.3);
+}
+
+.modal-base.notification-success .modal-message {
+    color: #d1fae5;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-success .modal-actions {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-top: 2px solid rgba(34, 197, 94, 0.3);
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-success .modal-button {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+}
+
+.modal-base.notification-success .modal-button:hover {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+    transform: translateY(-2px);
+}
+
+/* === Modal Ostrzeżenia (Warning) - Pomarańczowy/Żółty === */
+.modal-base.notification-warning {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a1a 100%);
+    box-shadow: 0 25px 50px rgba(245, 158, 11, 0.25), 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-base.notification-warning .modal-header {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.1) 100%);
+    border-bottom: 2px solid rgba(245, 158, 11, 0.3);
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-warning .modal-icon {
+    color: #f59e0b;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+    animation: pulse-warning 2s ease-in-out infinite;
+}
+
+@keyframes pulse-warning {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    25% { transform: scale(1.05) rotate(-5deg); opacity: 0.9; }
+    75% { transform: scale(1.05) rotate(5deg); opacity: 0.9; }
+}
+
+.modal-base.notification-warning h2 {
+    color: #fcd34d;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+}
+
+.modal-base.notification-warning .modal-message {
+    color: #fef3c7;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-warning .modal-actions {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+    border-top: 2px solid rgba(245, 158, 11, 0.3);
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-warning .modal-button {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+}
+
+.modal-base.notification-warning .modal-button:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+    transform: translateY(-2px);
+}
+
+/* === Modal Informacji (Info) - Niebieski === */
+.modal-base.notification-info {
+    border-color: #3b82f6;
+    background: linear-gradient(135deg, #1a1a1a 0%, #1a1a2a 100%);
+    box-shadow: 0 25px 50px rgba(59, 130, 246, 0.25), 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-base.notification-info .modal-header {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%);
+    border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-info .modal-icon {
+    color: #3b82f6;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    animation: pulse-info 2s ease-in-out infinite;
+}
+
+@keyframes pulse-info {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.modal-base.notification-info h2 {
+    color: #93c5fd;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.modal-base.notification-info .modal-message {
+    color: #dbeafe;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-info .modal-actions {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+    border-top: 2px solid rgba(59, 130, 246, 0.3);
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-info .modal-button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+}
+
+.modal-base.notification-info .modal-button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+/* === Modal Potwierdzenia (Confirm) - Fioletowy/Niebieski === */
+.modal-base.notification-confirm {
+    border-color: #8b5cf6;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a1a2a 100%);
+    box-shadow: 0 25px 50px rgba(139, 92, 246, 0.25), 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-base.notification-confirm .modal-header {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(124, 58, 237, 0.1) 100%);
+    border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-confirm .modal-icon {
+    color: #8b5cf6;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+    animation: pulse-confirm 2s ease-in-out infinite;
+}
+
+@keyframes pulse-confirm {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.modal-base.notification-confirm h2 {
+    color: #c4b5fd;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+}
+
+.modal-base.notification-confirm .modal-message {
+    color: #ede9fe;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-confirm .modal-actions {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+    border-top: 2px solid rgba(139, 92, 246, 0.3);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.modal-base.notification-confirm .modal-button {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    flex: 0 1 auto;
+    min-width: 120px;
+}
+
+.modal-base.notification-confirm .modal-button:hover {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+.modal-base.notification-confirm .modal-button.secondary {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(124, 58, 237, 0.15) 100%);
+    color: #c4b5fd;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+}
+
+.modal-base.notification-confirm .modal-button.secondary:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(124, 58, 237, 0.25) 100%);
+    border-color: rgba(139, 92, 246, 0.6);
+    color: #ddd6fe;
+}
+
+/* === Modal Prompt - Turkusowy === */
+.modal-base.notification-prompt {
+    border-color: #14b8a6;
+    background: linear-gradient(135deg, #1a1a1a 0%, #1a2a2a 100%);
+    box-shadow: 0 25px 50px rgba(20, 184, 166, 0.25), 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal prompt z klawiaturą QWERTY - szerszy i wyższy */
+.modal-base.notification-prompt.has-keyboard:has(.virtual-keyboard-container:not(.keyboard-hidden)) {
+    min-width: 1200px;
+    max-width: 95%;
+    width: auto;
+    max-height: 95vh;
+    height: auto;
+    transition: min-width 0.3s ease-in-out, max-height 0.3s ease-in-out;
+}
+
+/* Modal prompt bez klawiatury - normalna szerokość */
+.modal-base.notification-prompt:not(.has-keyboard),
+.modal-base.notification-prompt.has-keyboard:has(.virtual-keyboard-container.keyboard-hidden),
+.modal-base.notification-prompt.has-keyboard:not(:has(.virtual-keyboard-container)) {
+    min-width: 600px;
+    max-width: 90%;
+    width: auto;
+    transition: min-width 0.3s ease-in-out;
+}
+
+/* Zmniejsz padding w headerze i message gdy jest klawiatura - kompaktowy layout */
+.modal-base.notification-prompt:has(.virtual-keyboard-container) .modal-header {
+    padding: 0.75rem 1.5rem 0 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.modal-base.notification-prompt:has(.virtual-keyboard-container) .modal-icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.modal-base.notification-prompt:has(.virtual-keyboard-container) h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-prompt:has(.virtual-keyboard-container) .modal-message {
+    padding: 0;
+    font-size: 0;
+    margin-bottom: 0;
+    display: none;
+}
+
+.modal-base.notification-prompt:has(.virtual-keyboard-container) .modal-content-area {
+    padding: 0 1.5rem;
+    overflow-y: visible;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-base.notification-prompt:has(.virtual-keyboard-container) .modal-actions {
+    padding: 0.75rem 1.5rem;
+    margin-top: 0;
+}
+
+.modal-base.notification-prompt .modal-header {
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.15) 0%, rgba(13, 148, 136, 0.1) 100%);
+    border-bottom: 2px solid rgba(20, 184, 166, 0.3);
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 0;
+}
+
+.modal-base.notification-prompt .modal-icon {
+    color: #14b8a6;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(20, 184, 166, 0.5);
+}
+
+.modal-base.notification-prompt h2 {
+    color: #5eead4;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 10px rgba(20, 184, 166, 0.3);
+}
+
+.modal-base.notification-prompt .modal-message {
+    color: #ccfbf1;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-prompt .modal-actions {
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(13, 148, 136, 0.05) 100%);
+    border-top: 2px solid rgba(20, 184, 166, 0.3);
+    padding: 1.5rem 2.5rem;
+}
+
+.modal-base.notification-prompt .modal-button {
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(20, 184, 166, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+}
+
+.modal-base.notification-prompt .modal-button:hover {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.5);
+    transform: translateY(-2px);
+}
+
+/* === Animacja wejścia dla wszystkich modali powiadomień === */
+.modal-base.notification-error.active,
+.modal-base.notification-success.active,
+.modal-base.notification-warning.active,
+.modal-base.notification-info.active,
+.modal-base.notification-confirm.active,
+.modal-base.notification-prompt.active {
+    animation: notificationSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes notificationSlideIn {
+    0% {
+        transform: translate(-50%, -60%) scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+

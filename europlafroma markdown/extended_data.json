@@ -1,0 +1,20 @@
+{
+  "radsrv": {
+    "backup_version": "UNKNOWN",
+    "version": "3.5.1"
+  },
+  "system_info": {
+    "data_dir": "C:/rad",
+    "data_dir_permissions": "<unknown>",
+    "kernel_version": "<unknown>",
+    "machine": "<unknown>",
+    "system": "Windows",
+    "user": "<unknown>",
+    "version": "<unknown>"
+  },
+  "windows": {
+    "admin": true,
+    "bits": 64,
+    "version": "Windows 10 Enterprise\u0000"
+  }
+}

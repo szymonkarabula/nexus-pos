@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS POS Updater</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #333;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 0;
+            padding: 0;
+            max-width: 900px;
+            width: 100%;
+            height: 100vh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            max-width: 100%;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #718096;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .status-box {
+            background: #f7fafc;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-box.success {
+            border-left-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .status-box.error {
+            border-left-color: #f56565;
+            background: #fff5f5;
+        }
+
+        .status-box.warning {
+            border-left-color: #ed8936;
+            background: #fffaf0;
+        }
+
+        .status-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #1a202c;
+        }
+
+        .status-text {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .progress-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .progress-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        .progress-label {
+            font-size: 15px;
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-info {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .versions-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .version-item {
+            padding: 18px 20px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .version-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .version-item.latest {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .version-item.current {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+
+        .version-info {
+            flex: 1;
+        }
+
+        .version-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 5px;
+        }
+
+        .version-date {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .version-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-latest {
+            background: #48bb78;
+            color: white;
+        }
+
+        .badge-current {
+            background: #667eea;
+            color: white;
+        }
+
+        .log-container {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            height: 250px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .log-entry.info {
+            color: #90cdf4;
+        }
+
+        .log-entry.success {
+            color: #68d391;
+        }
+
+        .log-entry.error {
+            color: #fc8181;
+        }
+
+        .log-entry.warning {
+            color: #fbbf24;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footer {
+            background: #f7fafc;
+            padding: 15px;
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Modal z błędem krytycznym */
+        .error-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-modal-overlay:not(.hidden) {
+            display: flex !important;
+        }
+
+        .error-modal {
+            background: white;
+            border-radius: 16px;
+            padding: 0;
+            max-width: 650px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .error-modal-header {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .error-modal-header-icon {
+            font-size: 36px;
+        }
+
+        .error-modal-header-text h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+
+        .error-modal-header-text p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .error-modal-body {
+            padding: 30px;
+        }
+
+        .error-modal-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+            margin: 0 0 15px 0;
+        }
+
+        .error-modal-body p {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.7;
+            margin: 0 0 15px 0;
+        }
+
+        .error-modal-info-box {
+            background: #eef2ff;
+            border-left: 4px solid #667eea;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .error-modal-info-box h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-modal-info-box ul {
+            margin: 0;
+            padding-left: 25px;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .error-modal-info-box li {
+            margin: 5px 0;
+        }
+
+        .error-modal-footer {
+            padding: 20px 30px;
+            background: #f7fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .error-modal-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .error-modal-btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .error-modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 NEXUS POS Updater</h1>
+            <p>Automatyczna aktualizacja systemu</p>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('latest')">Najnowsza wersja</button>
+                <button class="tab" onclick="switchTab('history')">Historia wersji</button>
+            </div>
+
+            <div id="tabLatest" class="tab-content active">
+                <div id="statusBox" class="status-box">
+                    <div id="statusTitle" class="status-title">Status</div>
+                    <div id="statusText" class="status-text">Gotowy do sprawdzenia aktualizacji</div>
+                </div>
+
+                <div id="downloadProgressSection" class="progress-section hidden">
+                    <div class="progress-section-title">📥 Pobieranie</div>
+                    <div class="progress-label">
+                        <span id="downloadProgressLabel">Pobieranie...</span>
+                        <span class="progress-info" id="downloadProgressInfo">0 MB / 0 MB</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="downloadProgressFill" class="progress-fill">0%</div>
+                    </div>
+                </div>
+
+                <div id="installProgressSection" class="progress-section hidden">
+                    <div class="progress-section-title">⚙️ Instalacja</div>
+                    <div class="progress-label">
+                        <span id="installProgressLabel">Instalowanie...</span>
+                        <span class="progress-info" id="installProgressInfo">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="installProgressFill" class="progress-fill">0%</div>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <button id="btnCheck" class="btn-primary" onclick="checkForUpdates()">🔍 Sprawdź
+                        aktualizacje</button>
+                    <button id="btnDownload" class="btn-primary hidden" onclick="downloadAndInstall()">⬇️ Pobierz i
+                        zainstaluj</button>
+                    <button id="btnClose" class="btn-secondary" onclick="window.close()">✕ Zamknij</button>
+                </div>
+            </div>
+
+            <div id="tabHistory" class="tab-content">
+                <div class="status-box">
+                    <div class="status-title">Historia wersji</div>
+                    <div class="status-text">Wybierz wersję do pobrania</div>
+                </div>
+
+                <div id="versionsList" class="versions-list">
+                    <div style="text-align: center; padding: 40px; color: #718096;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">⏳</div>
+                        <div>Ładowanie listy wersji...</div>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <button class="btn-outline" onclick="loadVersionsHistory()">🔄 Odśwież listę</button>
+                    <button class="btn-secondary" onclick="switchTab('latest')">← Powrót</button>
+                </div>
+            </div>
+
+            <div class="log-container" id="logContainer">
+                <div class="log-entry info">[System] NEXUS POS Updater v3.0 uruchomiony</div>
+                <div class="log-entry info">[System] Oczekiwanie na akcję użytkownika...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Updater v3.0 | NEXUS POS
+        </div>
+    </div>
+
+    <!-- Modal z błędem krytycznym -->
+    <div id="errorModal" class="error-modal-overlay hidden"
+        onclick="if(event.target.id === 'errorModal') closeErrorModal()">
+        <div class="error-modal" onclick="event.stopPropagation()">
+            <div class="error-modal-header">
+                <div class="error-modal-header-icon">⚠️</div>
+                <div class="error-modal-header-text">
+                    <h2>Błąd Krytyczny Aplikacji</h2>
+                    <p>Nie można uruchomić NEXUS POS</p>
+                </div>
+                <button onclick="closeErrorModal()"
+                    style="background: transparent; border: none; color: white; font-size: 24px; cursor: pointer; margin-left: auto; padding: 0 10px; opacity: 0.8;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">✕</button>
+            </div>
+            <div class="error-modal-body">
+                <h3>Co się stało?</h3>
+                <p>
+                    Aplikacja NEXUS POS napotkała błąd krytyczny podczas uruchamiania i nie może zostać uruchomiona.
+                    Może to być spowodowane uszkodzeniem plików aplikacji lub konfliktem w aktualnej wersji.
+                </p>
+
+                <div class="error-modal-info-box">
+                    <h4>💡 Rozwiązanie</h4>
+                    <p style="margin-bottom: 10px;">
+                        <strong>Konieczne jest pobranie stabilnej wersji</strong> (innej niż obecna) z listy poniżej.
+                        Wybierz poprzednią wersję, która działała poprawnie.
+                    </p>
+                </div>
+
+                <div class="error-modal-info-box" style="background: #f0fff4; border-left-color: #48bb78;">
+                    <h4 style="color: #48bb78;">✅ Ważne: Baza danych jest bezpieczna</h4>
+                    <p style="margin-bottom: 10px;">
+                        <strong>Wgranie nowej lub poprzedniej wersji NEXUS POS nie wpłynie na Twoją bazę
+                            danych.</strong>
+                    </p>
+                    <ul>
+                        <li>Baza danych jest przechowywana w osobnym katalogu systemowym (AppData)</li>
+                        <li>Wszystkie dane (produkty, transakcje, ustawienia) pozostają nienaruszone</li>
+                        <li>Instalacja nowej wersji aktualizuje tylko pliki aplikacji w folderze Program Files</li>
+                        <li>Po instalacji aplikacja automatycznie połączy się z istniejącą bazą danych</li>
+                        <li>Twoje dane są bezpieczne i nie zostaną utracone</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="error-modal-footer">
+                <button class="error-modal-btn error-modal-btn-primary" onclick="closeErrorModal()">OK,
+                    rozumiem</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === WERYFIKACJA TRYBU DEMO - BLOKUJ UPDATER W WERSJI DEMONSTRACYJNEJ ===
+        (function checkDemoMode() {
+            try {
+                // Sprawdź czy plik konfiguracyjny istnieje w ukrytej lokalizacji
+                // W przeglądarce nie możemy bezpośrednio odczytać plików systemowych,
+                // ale możemy sprawdzić czy updater został uruchomiony w kontekście demo
+                const urlParams = new URLSearchParams(window.location.search);
+                const isDemo = urlParams.get('demo') === 'true';
+
+                // Sprawdź localStorage (może być ustawione przez aplikację)
+                const demoModeFromStorage = localStorage.getItem('nexus-pos-demo-mode');
+
+                // Spróbuj odczytać plik konfiguracyjny przez fetch (w ukrytej lokalizacji)
+                // Najpierw spróbuj nową lokalizację, potem starą dla kompatybilności
+                Promise.race([
+                    fetch('../app/config/app_config_v2.dat').catch(() => null),
+                    fetch('./demo-mode.json').catch(() => null)
+                ]).then(response => {
+                    if (!response || !response.ok) {
+                        // Jeśli oba fetch się nie powiodły, sprawdź inne metody
+                        if (isDemo || demoModeFromStorage === 'true') {
+                            blockUpdaterInDemoMode();
+                        }
+                        return null;
+                    }
+                    return response.json();
+                })
+                    .then(data => {
+                        if (data && data.isDemo === true) {
+                            blockUpdaterInDemoMode();
+                        } else if (isDemo || demoModeFromStorage === 'true') {
+                            // Sprawdź też inne metody jeśli fetch nie zwrócił danych
+                            blockUpdaterInDemoMode();
+                        }
+                    })
+                    .catch(() => {
+                        // Plik nie istnieje lub nie można go odczytać - to OK, kontynuuj normalnie
+                        // Ale sprawdź inne metody
+                        if (isDemo || demoModeFromStorage === 'true') {
+                            blockUpdaterInDemoMode();
+                        }
+                    });
+
+                // Sprawdź również inne metody
+                if (isDemo || demoModeFromStorage === 'true') {
+                    blockUpdaterInDemoMode();
+                }
+            } catch (error) {
+                console.warn('[Updater] Błąd podczas sprawdzania trybu demo:', error);
+            }
+        })();
+
+        function blockUpdaterInDemoMode() {
+            // Zablokuj cały interfejs updatera
+            document.body.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                    <div style="background: white; padding: 40px; border-radius: 12px; max-width: 600px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+                        <h1 style="color: #e53e3e; font-size: 32px; margin-bottom: 20px;">⚠️ Wersja Demonstracyjna</h1>
+                        <p style="font-size: 18px; color: #4a5568; margin-bottom: 30px; line-height: 1.6;">
+                            Aktualizacje są wyłączone w wersji demonstracyjnej NEXUS POS.
+                        </p>
+                        <p style="font-size: 16px; color: #718096; line-height: 1.6;">
+                            Wersja demonstracyjna nie obsługuje automatycznych aktualizacji. 
+                            Aby korzystać z pełnej funkcjonalności, w tym aktualizacji, 
+                            skontaktuj się z producentem w celu zakupu pełnej wersji.
+                        </p>
+                        <div style="margin-top: 30px; padding: 20px; background: #f7fafc; border-radius: 8px; border-left: 4px solid #667eea;">
+                            <p style="font-size: 14px; color: #2d3748; margin: 0;">
+                                <strong>Wersja demonstracyjna:</strong> Ograniczenia funkcjonalności są celowe i nie mogą być obejdzione.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            console.error('[Updater] ⚠️ BLOKADA: Updater został zablokowany - wykryto tryb demo');
+        }
+        // === KONIEC WERYFIKACJI TRYBU DEMO ===
+
+        const updateUrl = "https://pobieranie-88ff1.web.app/updates/";
+        let installerFile = null;
+        let currentVersion = null; // Będzie wykryte automatycznie
+        let latestVersion = null;
+        let allVersions = [];
+        let downloadSize = 0;
+
+        // Funkcja do wykrywania aktualnej wersji zainstalowanej aplikacji
+        async function detectInstalledVersion() {
+            // Metoda 1: Sprawdź czy jest parametr URL z wersją (przekazany przez wrapper)
+            const urlParams = new URLSearchParams(window.location.search);
+            const versionParam = urlParams.get('version');
+            if (versionParam) {
+                addLog("Wykryto wersję z parametru URL: " + versionParam, "info");
+                localStorage.setItem('nexus-pos-installed-version', versionParam);
+                return versionParam;
+            }
+
+            // Metoda 2: Spróbuj odczytać z localStorage (jeśli była zapisana wcześniej)
+            const savedVersion = localStorage.getItem('nexus-pos-installed-version');
+            if (savedVersion) {
+                addLog("Wykryto wersję z localStorage: " + savedVersion, "info");
+                return savedVersion;
+            }
+
+            // Metoda 3: Spróbuj odczytać z pliku version.txt (jeśli istnieje w tym samym katalogu)
+            // To może działać jeśli updater jest w katalogu instalacji
+            try {
+                // Spróbuj różne ścieżki do version.txt
+                const versionPaths = [
+                    './version.txt',
+                    '../version.txt',
+                    '../resources/version.txt',
+                    'version.txt'
+                ];
+
+                for (const versionPath of versionPaths) {
+                    try {
+                        const versionFileResponse = await fetch(versionPath);
+                        if (versionFileResponse.ok) {
+                            const versionText = await versionFileResponse.text();
+                            const versionMatch = versionText.match(/version[=:\s]+([\d.]+)/i);
+                            if (versionMatch) {
+                                const detectedVersion = versionMatch[1].trim();
+                                addLog("Wykryto wersję z pliku version.txt: " + detectedVersion, "info");
+                                localStorage.setItem('nexus-pos-installed-version', detectedVersion);
+                                return detectedVersion;
+                            }
+                        }
+                    } catch (e) {
+                        // Kontynuuj sprawdzanie innych ścieżek
+                    }
+                }
+            } catch (e) {
+                // Plik version.txt nie istnieje - to normalne
+            }
+
+            // Jeśli nie wykryto wersji, zwróć null
+            addLog("Nie wykryto zainstalowanej wersji - użyj historii wersji aby wybrać ręcznie", "warning");
+            return null;
+        }
+
+        // Funkcja do porównywania wersji (semver)
+        function compareVersions(v1, v2) {
+            if (!v1 || !v2) return 0;
+            const parts1 = v1.split('.').map(Number);
+            const parts2 = v2.split('.').map(Number);
+
+            for (let i = 0; i < Math.max(parts1.length, parts2.length); i++) {
+                const part1 = parts1[i] || 0;
+                const part2 = parts2[i] || 0;
+
+                if (part1 > part2) return 1;
+                if (part1 < part2) return -1;
+            }
+            return 0;
+        }
+
+        // Funkcja sprawdzająca czy wersja jest już zainstalowana
+        function isVersionInstalled(version) {
+            if (!currentVersion || !version) return false;
+            return compareVersions(currentVersion, version) === 0;
+        }
+
+        function addLog(message, type) {
+            type = type || "info";
+            const logContainer = document.getElementById("logContainer");
+            const entry = document.createElement("div");
+            entry.className = "log-entry " + type;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = "[" + timestamp + "] " + message;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        function setStatus(title, text, type) {
+            type = type || "";
+            const statusBox = document.getElementById("statusBox");
+            const statusTitle = document.getElementById("statusTitle");
+            const statusText = document.getElementById("statusText");
+
+            if (statusBox) {
+                statusBox.className = "status-box " + type;
+            }
+            if (statusTitle) statusTitle.textContent = title;
+            if (statusText) statusText.textContent = text;
+        }
+
+        function showDownloadProgress(show) {
+            const section = document.getElementById("downloadProgressSection");
+            if (section) section.style.display = show ? "block" : "none";
+        }
+
+        function showInstallProgress(show) {
+            const section = document.getElementById("installProgressSection");
+            if (section) section.style.display = show ? "block" : "none";
+        }
+
+        function setDownloadProgress(percent, label, info) {
+            const fill = document.getElementById("downloadProgressFill");
+            const labelEl = document.getElementById("downloadProgressLabel");
+            const infoEl = document.getElementById("downloadProgressInfo");
+
+            if (fill) {
+                fill.style.width = percent + "%";
+                fill.textContent = percent + "%";
+            }
+            if (labelEl && label) labelEl.textContent = label;
+            if (infoEl && info) infoEl.textContent = info;
+        }
+
+        function setInstallProgress(percent, label) {
+            const fill = document.getElementById("installProgressFill");
+            const labelEl = document.getElementById("installProgressLabel");
+            const infoEl = document.getElementById("installProgressInfo");
+
+            if (fill) {
+                fill.style.width = percent + "%";
+                fill.textContent = percent + "%";
+            }
+            if (labelEl && label) labelEl.textContent = label;
+            if (infoEl) infoEl.textContent = percent + "%";
+        }
+
+        function switchTab(tabName) {
+            const tabs = document.getElementsByClassName("tab");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+
+            if (tabName === "latest") {
+                tabs[0].classList.add("active");
+                document.getElementById("tabLatest").classList.add("active");
+            } else if (tabName === "history") {
+                tabs[1].classList.add("active");
+                document.getElementById("tabHistory").classList.add("active");
+                loadVersionsHistory();
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return "0 B";
+            const k = 1024;
+            const sizes = ["B", "KB", "MB", "GB"];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + " " + sizes[i];
+        }
+
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString("pl-PL", { year: "numeric", month: "long", day: "numeric" });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        async function loadVersionsHistory() {
+            addLog("Pobieranie listy dostępnych wersji...", "info");
+            const versionsList = document.getElementById("versionsList");
+            versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #718096;"><div style="font-size: 48px; margin-bottom: 15px;">⏳</div><div>Ładowanie...</div></div>';
+
+            try {
+                const response = await fetch(updateUrl + 'versions.json');
+                const data = await response.json();
+
+                if (data && data.versions) {
+                    allVersions = data.versions
+                        .filter(v => v.filename && (v.filename.includes('Setup') || v.filename.toLowerCase().endsWith('.exe')))
+                        .sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate));
+
+                    renderVersionsList();
+                } else {
+                    versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #f56565;"><div style="font-size: 48px; margin-bottom: 15px;">❌</div><div>Błąd podczas pobierania listy wersji</div></div>';
+                    addLog("Błąd: Nieprawidłowy format danych", "error");
+                }
+            } catch (error) {
+                versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #f56565;"><div style="font-size: 48px; margin-bottom: 15px;">❌</div><div>Błąd: ' + error.message + '</div></div>';
+                addLog("Błąd: " + error.message, "error");
+            }
+        }
+
+        function renderVersionsList() {
+            const versionsList = document.getElementById("versionsList");
+
+            if (allVersions.length === 0) {
+                versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #718096;"><div style="font-size: 48px; margin-bottom: 15px;">📦</div><div>Brak dostępnych wersji</div></div>';
+                return;
+            }
+
+            let html = "";
+            for (let i = 0; i < allVersions.length; i++) {
+                const v = allVersions[i];
+                const isLatest = i === 0;
+                const isCurrent = currentVersion && isVersionInstalled(v.version);
+                let itemClass = "version-item";
+                if (isLatest) itemClass += " latest";
+                if (isCurrent) itemClass += " current";
+
+                html += '<div class="' + itemClass + '" onclick="downloadVersion(\'' + v.version + '\', \'' + v.filename + '\')">';
+                html += '<div class="version-info">';
+                html += '<div class="version-number">v' + v.version + '</div>';
+                html += '<div class="version-date">📅 ' + formatDate(v.releaseDate) + '</div>';
+                if (v.sizeBytes > 0) {
+                    html += '<div class="version-date">💾 ' + formatBytes(v.sizeBytes) + '</div>';
+                }
+                html += '</div>';
+                html += '<div>';
+                if (isLatest) html += '<span class="version-badge badge-latest">Najnowsza</span>';
+                if (isCurrent) html += '<span class="version-badge badge-current">Obecna</span>';
+                html += '</div>';
+                html += '</div>';
+            }
+
+            versionsList.innerHTML = html;
+            addLog("Załadowano " + allVersions.length + " wersji", "success");
+        }
+
+        function downloadVersion(version, filename) {
+            // Sprawdź czy ta wersja jest już zainstalowana
+            if (currentVersion && isVersionInstalled(version)) {
+                alert("⚠️ Ta wersja (" + version + ") jest już zainstalowana!\n\nObecna wersja: " + currentVersion + "\n\nNie ma potrzeby pobierania tej samej wersji.");
+                return;
+            }
+
+            // Sprawdź czy próbujesz pobrać starszą wersję
+            if (currentVersion && compareVersions(version, currentVersion) < 0) {
+                if (!confirm("⚠️ Uwaga: Próbujesz pobrać starszą wersję (" + version + ") niż obecnie zainstalowana (" + currentVersion + ").\n\nCzy na pewno chcesz kontynuować?")) {
+                    return;
+                }
+            }
+
+            if (confirm("Czy na pewno chcesz pobrać i zainstalować wersję " + version + "?")) {
+                latestVersion = version;
+                installerFile = filename;
+                switchTab("latest");
+                setTimeout(() => {
+                    downloadAndInstall();
+                }, 300);
+            }
+        }
+
+        async function checkForUpdates() {
+            addLog("Sprawdzanie dostępnych aktualizacji...", "info");
+            setStatus("Sprawdzanie...", "Wykrywanie zainstalowanej wersji...", "");
+            const btnCheck = document.getElementById("btnCheck");
+            btnCheck.disabled = true;
+            showDownloadProgress(false);
+            showInstallProgress(false);
+
+            // Najpierw wykryj zainstalowaną wersję
+            if (!currentVersion) {
+                currentVersion = await detectInstalledVersion();
+                if (currentVersion) {
+                    addLog("Zainstalowana wersja: " + currentVersion, "info");
+                } else {
+                    addLog("Nie wykryto zainstalowanej wersji - możesz wybrać wersję ręcznie w zakładce 'Historia wersji'", "warning");
+                }
+            }
+
+            try {
+                setStatus("Sprawdzanie...", "Łączenie z serwerem aktualizacji...", "");
+                const response = await fetch(updateUrl + 'latest.yml');
+                const text = await response.text();
+
+                const versionMatch = text.match(/version:\s*([\d.]+)/);
+                const pathMatch = text.match(/path:\s*([^\r\n]+)/);
+
+                if (versionMatch && pathMatch) {
+                    latestVersion = versionMatch[1];
+                    installerFile = pathMatch[1].trim();
+
+                    addLog("Znaleziona wersja: " + latestVersion, "success");
+                    addLog("Plik instalatora: " + installerFile, "info");
+
+                    // Sprawdź czy wersja jest już zainstalowana
+                    if (currentVersion && isVersionInstalled(latestVersion)) {
+                        setStatus("Aplikacja jest aktualna", "Masz już zainstalowaną wersję " + latestVersion + ". Nie ma potrzeby pobierania.", "success");
+                        document.getElementById("btnDownload").classList.add("hidden");
+                        document.getElementById("btnCheck").style.display = "block";
+                        addLog("⚠️ Ta wersja jest już zainstalowana - pobieranie zablokowane", "warning");
+                    } else if (currentVersion && compareVersions(latestVersion, currentVersion) <= 0) {
+                        setStatus("Aplikacja jest aktualna", "Masz już najnowszą wersję " + currentVersion + " (dostępna: " + latestVersion + ")", "success");
+                        document.getElementById("btnDownload").classList.add("hidden");
+                        document.getElementById("btnCheck").style.display = "block";
+                    } else if (!currentVersion) {
+                        setStatus("Dostępna wersja: " + latestVersion, "Nie wykryto zainstalowanej wersji. Możesz pobrać najnowszą wersję.", "warning");
+                        document.getElementById("btnDownload").classList.remove("hidden");
+                        document.getElementById("btnCheck").style.display = "none";
+                    } else {
+                        setStatus("Dostępna aktualizacja!", "Znaleziono nową wersję " + latestVersion + " (obecna: " + currentVersion + ")", "warning");
+                        document.getElementById("btnDownload").classList.remove("hidden");
+                        document.getElementById("btnCheck").style.display = "none";
+                    }
+                } else {
+                    addLog("Błąd podczas sprawdzania aktualizacji", "error");
+                    setStatus("Błąd", "Nie udało się sprawdzić aktualizacji", "error");
+                }
+            } catch (error) {
+                addLog("Błąd: " + error.message, "error");
+                setStatus("Błąd", "Nie udało się sprawdzić aktualizacji", "error");
+            } finally {
+                btnCheck.disabled = false;
+            }
+        }
+
+        async function downloadAndInstall() {
+            if (!installerFile) {
+                addLog("Błąd: Brak informacji o pliku do pobrania", "error");
+                return;
+            }
+
+            // Sprawdź czy wersja nie jest już zainstalowana (dodatkowe zabezpieczenie)
+            if (latestVersion && currentVersion && isVersionInstalled(latestVersion)) {
+                addLog("⚠️ Błąd: Ta wersja (" + latestVersion + ") jest już zainstalowana!", "error");
+                setStatus("Błąd", "Ta wersja jest już zainstalowana. Nie ma potrzeby pobierania.", "error");
+                document.getElementById("btnDownload").classList.add("hidden");
+                document.getElementById("btnCheck").style.display = "block";
+                return;
+            }
+
+            addLog("Rozpoczynam pobieranie instalatora...", "info");
+            setStatus("Pobieranie...", "Pobieranie " + installerFile, "");
+            const btnDownload = document.getElementById("btnDownload");
+            btnDownload.disabled = true;
+            showDownloadProgress(true);
+            showInstallProgress(false);
+            setDownloadProgress(0, "Pobieranie...", "0 MB / 0 MB");
+
+            try {
+                const downloadUrl = updateUrl + encodeURIComponent(installerFile);
+                const response = await fetch(downloadUrl);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const contentLength = response.headers.get('content-length');
+                if (contentLength) {
+                    downloadSize = parseInt(contentLength, 10);
+                }
+
+                const reader = response.body.getReader();
+                const chunks = [];
+                let receivedLength = 0;
+
+                while (true) {
+                    const { done, value } = await reader.read();
+
+                    if (done) break;
+
+                    chunks.push(value);
+                    receivedLength += value.length;
+
+                    if (downloadSize > 0) {
+                        const percent = Math.round((receivedLength / downloadSize) * 100);
+                        const downloadedMB = (receivedLength / (1024 * 1024)).toFixed(1);
+                        const totalMB = (downloadSize / (1024 * 1024)).toFixed(1);
+                        setDownloadProgress(percent, "Pobieranie...", downloadedMB + " MB / " + totalMB + " MB");
+                    }
+                }
+
+                // Zapisz plik
+                const blob = new Blob(chunks);
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = installerFile;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                setDownloadProgress(100, "Pobrano pomyślnie!", formatBytes(downloadSize));
+                addLog("Plik pobrany pomyślnie: " + formatBytes(downloadSize), "success");
+
+                showDownloadProgress(false);
+                showInstallProgress(true);
+                addLog("Uruchamianie instalatora...", "info");
+                setStatus("Instalowanie...", "Instalowanie NEXUS POS " + latestVersion, "");
+                setInstallProgress(0, "Instalowanie...");
+
+                // Uruchom instalator (w przeglądarce nie można bezpośrednio uruchomić, więc pokaż instrukcję)
+                setInstallProgress(100, "Instalacja zakończona!");
+                setStatus("Instalacja zakończona!", "NEXUS POS " + latestVersion + " został pobrany. Uruchom plik instalatora ręcznie.", "success");
+                addLog("Plik został pobrany. Uruchom instalator ręcznie.", "success");
+                showInstallProgress(false);
+                btnDownload.style.display = "none";
+                document.getElementById("btnCheck").style.display = "block";
+
+            } catch (error) {
+                setDownloadProgress(0, "", "");
+                setStatus("Błąd pobierania", "Nie udało się pobrać instalatora: " + error.message, "error");
+                addLog("Błąd podczas pobierania pliku: " + error.message, "error");
+                showDownloadProgress(false);
+                btnDownload.disabled = false;
+            }
+        }
+
+        function showErrorModal() {
+            const modal = document.getElementById("errorModal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.style.display = "flex"; // Upewnij się że modal jest widoczny
+                addLog("Wyświetlono modal z informacją o błędzie krytycznym", "warning");
+                console.log('[Updater] Modal z błędem wyświetlony');
+            } else {
+                console.error('[Updater] Nie znaleziono elementu errorModal');
+            }
+        }
+
+        function closeErrorModal() {
+            const modal = document.getElementById("errorModal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.style.display = "none"; // Upewnij się że modal jest ukryty
+                addLog("Modal z błędem został zamknięty", "info");
+                console.log('[Updater] Modal z błędem zamknięty przez użytkownika');
+                // Przełącz na zakładkę historii wersji tylko jeśli nie jest już otwarta
+                const historyTab = document.getElementById("tabHistory");
+                if (historyTab && !historyTab.classList.contains("active")) {
+                    switchTab("history");
+                    loadVersionsHistory();
+                }
+            }
+        }
+
+        // Zamknij modal przy naciśnięciu Escape
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById("errorModal");
+                if (modal && !modal.classList.contains("hidden")) {
+                    closeErrorModal();
+                }
+            }
+        });
+
+        // Zamknij modal przy kliknięciu poza nim (już jest w HTML onclick)
+
+        // Sprawdź czy jesteśmy w trybie rollback (błąd krytyczny)
+        // Modal wyświetla się TYLKO gdy aplikacja nie mogła się uruchomić i odpaliła updater
+        function checkForRollbackMode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const rollback = urlParams.get('rollback');
+            const error = urlParams.get('error');
+
+            console.log('[Updater] Sprawdzam tryb rollback:', { rollback, error, url: window.location.href });
+
+            // Wyświetl modal TYLKO jeśli jesteśmy w trybie rollback (błąd krytyczny)
+            if (rollback === 'true' || error === 'critical') {
+                console.log('[Updater] ✅ Tryb rollback wykryty - wyświetlam modal z błędem');
+                addLog("Wykryto tryb rollback - wyświetlam modal z informacją o błędzie", "warning");
+                setTimeout(() => {
+                    showErrorModal();
+                }, 500);
+            } else {
+                console.log('[Updater] ℹ️ Normalny tryb - modal nie będzie wyświetlony');
+                // Upewnij się że modal jest ukryty
+                const modal = document.getElementById("errorModal");
+                if (modal) {
+                    modal.classList.add("hidden");
+                    modal.style.display = "none";
+                }
+            }
+        }
+
+        window.onload = async function () {
+            checkForRollbackMode();
+
+            // Najpierw wykryj zainstalowaną wersję
+            if (!currentVersion) {
+                currentVersion = await detectInstalledVersion();
+                if (currentVersion) {
+                    addLog("Wykryto zainstalowaną wersję: " + currentVersion, "success");
+                }
+            }
+
+            setTimeout(() => {
+                addLog("Automatyczne sprawdzanie aktualizacji...", "info");
+                checkForUpdates();
+            }, 1000);
+        };
+    </script>
+</body>
+
+</html>

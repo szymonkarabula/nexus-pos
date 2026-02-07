@@ -1,0 +1,55 @@
+# Logi i zależności
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Foldery wynikowe z budowania aplikacji
+/build
+/release
+/dist
+
+# Pliki binarne i instalatory
+# Odkomentuj jeśli chcesz ignorować wszystkie exe, ale w tym projekcie niektóre są częścią backendu
+# *.exe
+*.msi
+*.dmg
+*.pkg
+
+# Pliki tymczasowe i systemowe
+.DS_Store
+Thumbs.db
+
+# Pliki kopii zapasowej
+*.zip
+*.rar
+*.7z
+
+# Pliki bazy danych i konfiguracji lokalnej (wrażliwe dane)
+*.db
+*.db-journal
+pos-config.json
+promotions.json
+*token.json
+*token.txt
+*cryptokey.dat
+*token.dat
+firebase-admin-key.json
+cookies.txt
+service_cookies.txt
+switch_cookies.txt
+
+# Inne pliki generowane przez narzędzia
+.vscode
+.idea
+.cursor
+
+# Pliki portów COM (Windows)
+COM*
+
+# Pliki tymczasowe i błędy
+*.log
+*.tmp
+python_error_log.txt
+__pycache__/
+*.obj

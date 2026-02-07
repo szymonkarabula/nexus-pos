@@ -1,0 +1,502 @@
+/* ==========================================================================
+   SPLIT PAYMENT MODAL - Nowoczesny, ergonomiczny design
+   ========================================================================== */
+
+/* Specjalna szerokość tylko dla split payment modal */
+.modal-base.modal-large:has(.split-payment-modal) {
+    min-width: 550px;
+    max-width: 95%;
+    width: auto;
+    transition: min-width 0.3s ease-in-out;
+}
+
+.modal-base.modal-large:has(.split-payment-modal.has-numpad) {
+    min-width: 1200px;
+    max-width: 95%;
+    width: auto;
+}
+
+/* Zmniejszony padding dla split payment modal */
+.modal-base.modal-large:has(.split-payment-modal) .modal-content-area {
+    padding: 0.75rem 1rem;
+}
+
+.modal-base.modal-large:has(.split-payment-modal) .modal-header {
+    padding: 0.5rem 1rem 0 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.modal-base.modal-large:has(.split-payment-modal) .modal-actions {
+    padding: 1rem 1.5rem;
+}
+
+/* Całkowite ukrycie domyślnego paska akcji w modalu podzielonych płatności */
+.modal-base:has(.split-payment-modal) .modal-actions {
+    display: none;
+}
+
+.split-payment-modal {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: stretch;
+    min-height: auto;
+}
+
+/* Główna treść - lewa strona */
+.split-payment-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+    align-self: stretch;
+}
+
+/* Boczny panel z numpadem */
+.split-payment-numpad-sidebar {
+    flex: 0 0 auto;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    justify-content: flex-start;
+}
+
+.split-payment-modal:not(.has-numpad) .split-payment-numpad-sidebar {
+    display: none;
+}
+
+/* Przycisk toggle numpada */
+.split-numpad-toggle-btn {
+    position: absolute;
+    top: 4rem;
+    right: 1.5rem;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 8px;
+    border: 2px solid var(--border-interactive);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.split-numpad-toggle-btn:hover {
+    background: var(--bg-accent-light);
+    border-color: var(--nexus-blue);
+    transform: translateY(-2px);
+}
+
+.split-numpad-toggle-btn.active {
+    background: var(--nexus-blue);
+    color: white;
+    border-color: var(--nexus-blue);
+}
+
+.split-numpad-toggle-btn i {
+    font-size: 1.2rem;
+}
+
+/* Style numpada w split payment */
+.split-payment-numpad-sidebar .numpad-modern-container {
+    background: var(--bg-numpad-panel, linear-gradient(135deg, #2b3a4a 0%, #3a4a5a 100%));
+    border-color: var(--border-color, #4a5a6a);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.2),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.split-payment-numpad-sidebar .numpad-modern-btn {
+    background: var(--bg-numpad-keys, linear-gradient(135deg, #3a4a5a 0%, #4a5a6a 100%));
+    color: var(--text-primary, #e0e0e0);
+    border-color: var(--border-color-light, #5a6a7a);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.split-payment-numpad-sidebar .numpad-modern-btn:hover {
+    background: var(--bg-numpad-keys-hover, linear-gradient(135deg, #4a5a6a 0%, #5a6a7a 100%));
+    border-color: var(--nexus-blue, #667eea);
+    color: var(--text-primary, #ffffff);
+}
+
+.split-payment-numpad-sidebar .numpad-modern-btn:active {
+    background: var(--bg-numpad-keys-active, linear-gradient(135deg, #2b3a4a 0%, #3a4a5a 100%));
+    transform: translateY(1px);
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.split-payment-numpad-sidebar .numpad-btn-clear {
+    background: var(--nexus-red, linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%));
+    color: white;
+    border-color: transparent;
+}
+
+.split-payment-numpad-sidebar .numpad-btn-clear:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+}
+
+.split-payment-numpad-sidebar .numpad-modern-grid {
+    gap: 0.75rem;
+}
+
+/* Header z kwotą do podziału */
+.split-payment-header {
+    text-align: center;
+    padding: 0.6rem 1rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0.05) 100%);
+    border-radius: var(--border-radius-base);
+    border: 2px solid var(--nexus-blue);
+}
+
+.split-remaining-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.split-remaining-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.split-remaining-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--nexus-blue);
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.split-remaining-value.split-complete {
+    color: var(--nexus-green);
+}
+
+.split-remaining-value.split-overpaid {
+    color: var(--nexus-red);
+}
+
+/* Quick action buttons */
+.split-payment-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.split-quick-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.4rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    background: var(--bg-accent-light);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 50px;
+}
+
+.split-quick-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: var(--nexus-blue);
+    background: var(--bg-accent-light);
+}
+
+.split-quick-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.split-quick-btn i {
+    font-size: 1.2rem;
+    color: var(--nexus-blue);
+}
+
+/* Payment methods grid */
+.split-payment-methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+}
+
+.split-method-card {
+    background: var(--bg-accent-light);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.split-method-card:hover {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.split-method-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.split-method-icon {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-base);
+    background: var(--bg-primary);
+    color: var(--nexus-blue);
+    font-size: 1rem;
+}
+
+.split-method-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+}
+
+.split-method-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.split-method-currency {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.split-input-container {
+    width: 100%;
+}
+
+.split-amount-input.numpad-input-modern {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid var(--border-interactive);
+    border-radius: var(--border-radius-base);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.split-amount-input.numpad-input-modern:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.split-method-total {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 0.35rem;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-base);
+}
+
+/* Summary section */
+.split-payment-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius-base);
+    border: 2px solid var(--border-color);
+}
+
+.split-summary-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+}
+
+.split-summary-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.split-summary-value {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.split-summary-value.split-complete {
+    color: var(--nexus-green);
+}
+
+.split-summary-value.split-overpaid {
+    color: var(--nexus-red);
+}
+
+.split-summary-remaining {
+    border-left: 2px solid var(--border-color);
+    padding-left: 1rem;
+}
+
+.split-summary-remaining .split-summary-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Responsywność */
+@media (max-width: 1200px) {
+    .split-payment-modal {
+        flex-direction: column;
+    }
+    
+    .split-payment-numpad-sidebar {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .modal-base.modal-large:has(.split-payment-modal.has-numpad) {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 992px) {
+    .split-payment-quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .split-payment-methods {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .split-payment-summary {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .split-summary-row:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color-light);
+        padding-right: 0;
+        padding-bottom: 0.75rem;
+    }
+    
+    .split-summary-remaining {
+        border-left: none;
+        border-top: 2px solid var(--border-color);
+        padding-left: 0;
+        padding-top: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .split-payment-quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .split-payment-methods {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== KAFELKI AKCJI - KOLOROWE ===== */
+.split-payment-actions {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.split-action-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 0.8rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-height: 70px;
+}
+
+.split-action-tile i {
+    font-size: 1.5rem;
+    margin-bottom: 0.15rem;
+}
+
+.split-action-tile span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Anuluj - stonowany czerwony */
+.split-action-cancel {
+    background: var(--nexus-red-dark, #c0392b);
+}
+
+.split-action-cancel:hover {
+    background: var(--nexus-red-darker, #a93226);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.split-action-cancel:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Zatwierdź - stonowany zielony */
+.split-action-confirm {
+    background: var(--nexus-green, #27ae60);
+}
+
+.split-action-confirm:hover {
+    background: var(--nexus-green-darker, #229954);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.split-action-confirm:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}

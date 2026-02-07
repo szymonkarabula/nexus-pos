@@ -1,0 +1,202 @@
+/* ==========================================================================
+   DIAGNOSTIC PANEL - Panel diagnostyczny dla x32
+   ========================================================================== */
+
+/* Przyciski akcji */
+.diagnostic-action-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.diagnostic-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.diagnostic-action-btn:active {
+    transform: translateY(0);
+}
+
+/* Karty testów */
+.diagnostic-test-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.diagnostic-test-card h4 {
+    margin: 0 0 8px 0;
+    color: var(--text-primary);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.diagnostic-test-card h4 i {
+    color: #667eea;
+}
+
+.diagnostic-test-card p {
+    margin: 0 0 16px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Przyciski testów */
+.diagnostic-test-btn {
+    background: var(--nexus-green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    margin-right: 8px;
+}
+
+.diagnostic-test-btn:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+/* Przycisk naprawy */
+.diagnostic-fix-btn {
+    background: var(--nexus-orange);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    margin-right: 8px;
+}
+
+.diagnostic-fix-btn:hover {
+    background: #ea580c;
+    transform: translateY(-1px);
+}
+
+/* Przycisk kopiowania */
+.diagnostic-copy-btn {
+    background: var(--nexus-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+.diagnostic-copy-btn:hover {
+    background: #0056d6;
+    transform: translateY(-1px);
+}
+
+/* Wyniki testów */
+.diagnostic-result {
+    margin-top: 16px;
+    padding: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.diagnostic-loading {
+    color: var(--text-secondary);
+    padding: 12px;
+    background: var(--bg-accent-light);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.diagnostic-result-success {
+    color: var(--nexus-green);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid var(--nexus-green);
+}
+
+.diagnostic-result-error {
+    color: var(--nexus-red);
+    background: rgba(239, 68, 68, 0.1);
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid var(--nexus-red);
+}
+
+.diagnostic-result-warning {
+    color: var(--nexus-orange);
+    background: rgba(249, 115, 22, 0.1);
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid var(--nexus-orange);
+}
+
+.diagnostic-result-info {
+    color: var(--nexus-blue);
+    background: rgba(59, 130, 246, 0.1);
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid var(--nexus-blue);
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    #diagnostic-panel {
+        width: 95% !important;
+    }
+    
+    .diagnostic-action-btn {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+/* Animacja floating button */
+@keyframes diagnostic-pulse {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.6);
+    }
+}
+
+#diagnostic-floating-btn {
+    animation: diagnostic-pulse 2s ease-in-out infinite;
+}

@@ -1,0 +1,181 @@
+/* === MODUŁ SYNCHRONIZACJI PRZEZ QR CODE === */
+
+/* Przełącznik trybów synchronizacji */
+.sync-mode-toggle {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.sync-mode-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    background: var(--bg-secondary, #f7fafc);
+    color: var(--text-primary, #2d3748);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sync-mode-btn:hover {
+    background: var(--bg-tertiary, #edf2f7);
+    border-color: var(--primary-color, #3182ce);
+}
+
+.sync-mode-btn.active {
+    background: linear-gradient(135deg, var(--primary-color, #667eea) 0%, var(--primary-hover, #764ba2) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.sync-mode-content {
+    transition: opacity 0.3s ease;
+}
+
+.qr-sync-container {
+    padding: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.qr-sync-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.qr-sync-header h2 {
+    color: #2d3748;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.qr-sync-header p {
+    color: #718096;
+    font-size: 12px;
+}
+
+.qr-code-display {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+}
+
+.qr-code-display img {
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.qr-sync-info {
+    background: #f7fafc;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-left: 3px solid #3182ce;
+}
+
+.qr-sync-info p {
+    margin: 3px 0;
+    color: #4a5568;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.qr-sync-status {
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.qr-sync-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.qr-sync-status.confirmed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.qr-sync-status.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.qr-sync-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.qr-sync-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.qr-sync-btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.qr-sync-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.qr-sync-btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.qr-sync-btn-secondary:hover {
+    background: #cbd5e0;
+}
+
+.qr-sync-expires {
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.qr-sync-loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.qr-sync-loading::after {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

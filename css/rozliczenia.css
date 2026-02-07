@@ -1,0 +1,493 @@
+/* =================================================================== */
+/* ===         NOWE, KOMPLETNE STYLE DLA MODUŁU FAKTUR v4          === */
+/* =================================================================== */
+
+/* === EKRAN WYBORU SKLEPU === */
+.selection-step {
+    text-align: center;
+    padding: 2rem;
+}
+.selection-step h3 {
+    font-size: 1.5rem;
+    color: var(--nexus-blue);
+    margin-bottom: 2.5rem;
+}
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.tile {
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    background-color: var(--bg-panel);
+    transition: all 0.2s ease-out;
+    box-shadow: var(--shadow-soft);
+}
+.tile:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--nexus-blue);
+}
+.tile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2.5rem 1rem;
+}
+.tile-content i {
+    font-size: 2.5rem;
+    color: var(--nexus-blue);
+}
+.tile-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* === GŁÓWNY WIDOK FAKTUR === */
+.settlements-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.settlements-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+}
+.settlements-header h3 strong {
+    color: var(--nexus-blue);
+}
+.settlements-header .preview-button {
+    background-color: var(--bg-numpad-func-keys);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-interactive);
+    padding: 0.6rem 1.2rem;
+}
+.settlements-header .preview-button:hover {
+    background-color: var(--border-color);
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+.tab-button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.tab-button:hover {
+    color: var(--nexus-blue-darker);
+}
+.tab-button.active {
+    color: var(--nexus-blue);
+    border-bottom-color: var(--nexus-blue);
+    font-weight: 700;
+}
+
+.settlements-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+}
+.filter-group {
+    position: relative;
+}
+.filter-group.supplier-filter {
+    flex-grow: 1;
+}
+.filter-group i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-placeholder);
+}
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-interactive);
+    border-radius: var(--border-radius-base);
+    font-size: 0.9rem;
+    background-color: var(--bg-panel);
+    transition: all 0.2s;
+}
+.filter-group input {
+    padding-left: 2.8rem;
+}
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: var(--shadow-focus);
+    outline: none;
+}
+.filter-group select {
+    cursor: pointer;
+    min-width: 200px;
+}
+
+#invoice-list-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-grow: 1;
+    min-height: 0; /* Ważne dla flexbox - pozwala na przewijanie */
+}
+#invoice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.invoice-item-container {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+.invoice-item-container:hover {
+    box-shadow: var(--shadow-soft);
+    border-color: var(--border-interactive-hover);
+}
+.invoice-item-container.expanded {
+    box-shadow: var(--shadow-medium);
+    border-color: var(--nexus-blue);
+}
+
+.invoice-summary-view {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    position: relative;
+}
+.invoice-summary-view::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background-color: transparent;
+    transition: background-color 0.3s;
+}
+.invoice-item-container[data-status="unpaid"] .invoice-summary-view::before {
+    background-color: var(--nexus-orange);
+}
+.invoice-item-container[data-status="paid"] .invoice-summary-view::before {
+    background-color: var(--nexus-green);
+}
+.invoice-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    color: var(--nexus-blue);
+    font-size: 1.3rem;
+}
+.invoice-main-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+.invoice-main-info .supplier-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.invoice-main-info .invoice-number {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.invoice-main-info .invoice-number span {
+    color: #94a3b8;
+    margin-left: 1em;
+}
+.invoice-main-info .invoice-number i {
+    margin-right: 0.3em;
+}
+.invoice-key-stats {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: right;
+    flex-shrink: 0;
+}
+.stat-item .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+.stat-item .value {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.stat-item .value.amount-due {
+    color: var(--nexus-orange-darker);
+}
+.stat-item .value.overdue {
+    color: var(--nexus-red-darker);
+    font-weight: bold;
+}
+.invoice-key-stats.paid-status .value {
+    color: var(--nexus-green-darker);
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+.invoice-details-toggle i {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.invoice-item-container.expanded .invoice-details-toggle i {
+    transform: rotate(180deg);
+}
+
+.invoice-details-pane {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+    background-color: var(--bg-accent-light);
+}
+.invoice-details-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--border-color);
+}
+.invoice-details-left {}
+.invoice-details-right {
+    padding-left: 2rem;
+    border-left: 1px solid var(--border-color);
+}
+.invoice-details-right h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+.invoice-details-right p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.action-btn {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius-base);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+.action-btn.pay-btn {
+    background-color: var(--nexus-green);
+    color: white;
+}
+.action-btn.pay-btn:hover {
+    background-color: var(--nexus-green-darker);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 179, 122, 0.2);
+}
+
+.invoice-details-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.invoice-details-table td {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border-color-light);
+    vertical-align: top;
+}
+.invoice-details-table tr:last-child td { border-bottom: none; }
+.invoice-details-table .label-cell {
+    width: 150px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.invoice-details-table .value-cell {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.invoice-details-table .value-cell .sub-value {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-left: 0.5em;
+}
+
+.invoice-items-section {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--border-color);
+}
+.invoice-items-section h4 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+.invoice-items-table-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+.invoice-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+.invoice-items-table th,
+.invoice-items-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color-light);
+}
+.invoice-items-table th {
+    font-weight: 600;
+    background-color: var(--bg-accent-light);
+    position: sticky;
+    top: 0;
+}
+.invoice-items-table .align-right {
+    text-align: right;
+    font-family: var(--font-mono);
+}
+
+.invoice-payment-history { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+.payment-history-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; font-size: 0.9rem; border-bottom: 1px solid var(--border-color-light); }
+.payment-history-item:last-child { border-bottom: none; }
+.payment-history-item .details { color: var(--text-secondary); }
+.payment-history-item .details strong { color: var(--text-primary); font-weight: 600; }
+.payment-history-item .amount { font-weight: 700; font-size: 1rem; color: var(--nexus-green-darker); }
+.delete-payment-btn { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.9rem; padding: 0.5rem; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; margin-left: 0.5rem; }
+.delete-payment-btn:hover { background-color: var(--nexus-red-light); color: var(--nexus-red-darker); }
+
+/* Modal z pozycjami */
+.details-modal-btn { display: none; }
+.invoice-items-modal .items-table { width: 100%; border-collapse: collapse; }
+.invoice-items-modal .items-table th, .invoice-items-modal .items-table td { padding: 1rem 1.25rem; font-size: 0.95rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.invoice-items-modal .items-table th { font-size: 0.85rem; background-color: var(--bg-main); position: sticky; top: 0; }
+.invoice-items-modal .items-table .align-right { text-align: right; font-family: var(--font-mono); }
+.invoice-items-modal .items-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 768px) {
+    .invoice-summary-view { flex-wrap: wrap; }
+    .invoice-main-info { flex-basis: 100%; order: -1; }
+    .invoice-key-stats { flex-grow: 1; justify-content: space-between; }
+    .invoice-details-content { grid-template-columns: 1fr; }
+    .invoice-details-right { padding-left: 0; border-left: none; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1rem; }
+    .invoice-details-right .action-btn { width: 100%; justify-content: center; }
+    .details-modal-btn { display: inline-flex; background-color: var(--nexus-blue); color: white; border: none; }
+    .details-modal-btn:hover { background-color: var(--nexus-blue-darker); }
+    .invoice-items-section { display: none; }
+    .settlements-filters { flex-direction: column; align-items: stretch; }
+
+
+}/* Plik: Nexus-Pos.html */
+
+/* === NOWY STYL DLA PRZYCISKU DRUGORZĘDNEGO W ROZLICZENIACH === */
+.action-btn.secondary-btn {
+    background-color: var(--bg-numpad-func-keys);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-interactive);
+}
+.action-btn.secondary-btn:hover {
+    background-color: var(--border-color);
+    border-color: var(--border-interactive-hover);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}/* Plik: Nexus-Pos.html, na końcu sekcji <style> */
+
+/* === NOWE, ULEPSZONE STYLE DLA TABELI POZYCJI FAKTURY === */
+
+/* Główny kontener na tabelę z pozycjami */
+.invoice-items-section {
+    margin-top: 1.5rem; /* Odstęp od sekcji ze szczegółami powyżej */
+}
+.invoice-items-section h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+}
+
+/* Kontener z ramką i zaokrągleniem, który obsłuży scrollowanie */
+.invoice-items-table-container {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    background-color: var(--bg-panel);
+    overflow: hidden; /* Ważne, aby zaokrąglenie objęło tabelę */
+    max-height: 40vh; /* Ograniczenie wysokości, aby nie rozciągać widoku */
+    overflow-y: auto; /* Włączenie paska przewijania, gdy jest za dużo pozycji */
+}
+
+/* Podstawowe style tabeli */
+.invoice-items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Nagłówki kolumn */
+.invoice-items-table th {
+    background-color: var(--bg-accent-light);
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    position: sticky; /* Przyklejony nagłówek podczas scrollowania */
+    top: 0;
+    z-index: 1;
+}
+
+/* Komórki z danymi */
+.invoice-items-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* Usuwamy linię pod ostatnim wierszem */
+.invoice-items-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efekt podświetlenia wiersza po najechaniu myszką */
+.invoice-items-table tbody tr:hover {
+    background-color: var(--nexus-blue-light);
+}
+
+/* Klasa pomocnicza do wyrównywania liczb do prawej */
+.invoice-items-table .align-right {
+    text-align: right;
+    font-family: var(--font-mono); /* Lepsza czytelność liczb */
+}

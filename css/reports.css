@@ -1,0 +1,692 @@
+/* ==========================================================================
+   REPORTS.CSS - Style dla raportów i finansów
+   ========================================================================== */
+
+/* === Pasek zakładek Raportów === */
+.reports-tabs-nav {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    padding-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+    margin: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Ogranicz sticky tylko do aktywnego widoku */
+.view-container:not(.active-view) .reports-tabs-nav {
+    position: static;
+}
+
+.reports-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--border-radius-base);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.reports-tab-btn:hover {
+    background-color: var(--bg-accent-light);
+    color: var(--text-primary);
+}
+
+.reports-tab-btn.active {
+    background-color: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 110, 255, 0.2);
+}
+
+.reports-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 3px;
+    background-color: var(--nexus-blue);
+    border-radius: 2px 2px 0 0;
+}
+
+.reports-tab-btn i {
+    font-size: 1rem;
+}
+
+/* === View Reports Finance === */
+#view-reports-finance h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--nexus-blue);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+#view-reports-finance h2 i {
+    font-size: 1.5rem;
+}
+
+/* === Report Section === */
+.report-section {
+    background-color: var(--bg-accent-light);
+    padding: 1rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color-light);
+    margin-bottom: 1rem;
+}
+
+.report-section h3 {
+    font-size: 1.1rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 0.5rem;
+}
+
+.report-section p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.report-section p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.report-section .value-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--nexus-green-darker);
+    font-family: var(--font-mono);
+}
+
+.report-section .value-display.negative {
+    color: var(--nexus-red-darker);
+}
+
+.report-section .actions-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.report-section .actions-row button {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    border: none;
+    border-radius: var(--border-radius-base);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.report-section .actions-row button:hover {
+    opacity: 0.9;
+}
+
+.report-section .actions-row .btn-green {
+    background-color: var(--nexus-green);
+    color: white;
+}
+
+.report-section .actions-row .btn-green:hover {
+    background-color: var(--nexus-green-darker);
+}
+
+.report-section .actions-row .btn-red {
+    background-color: var(--nexus-red);
+    color: white;
+}
+
+.report-section .actions-row .btn-red:hover {
+    background-color: var(--nexus-red-darker);
+}
+
+.report-section .actions-row .btn-orange {
+    background-color: var(--nexus-orange);
+    color: white;
+}
+
+.report-section .actions-row .btn-orange:hover {
+    background-color: var(--nexus-orange-darker);
+}
+
+.report-section .actions-row .btn-blue {
+    background-color: var(--nexus-blue);
+    color: white;
+}
+
+.report-section .actions-row .btn-blue:hover {
+    background-color: var(--nexus-blue-darker);
+}
+
+.report-section .info-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+}
+
+.report-section .info-grid dt {
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.report-section .info-grid dd {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.report-section .section-placeholder {
+    font-style: italic;
+    color: var(--text-placeholder);
+    text-align: center;
+    padding: 1rem;
+}
+
+/* === Cash Movements List === */
+.cash-movements-list {
+    list-style: none;
+    padding-left: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-sm);
+    padding: 0.5rem;
+    background-color: var(--bg-panel);
+}
+
+.cash-movements-list li {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px dashed var(--border-color-light);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cash-movements-list li:last-child {
+    border-bottom: none;
+}
+
+.cash-movements-list .movement-in {
+    color: var(--nexus-green);
+}
+
+.cash-movements-list .movement-out {
+    color: var(--nexus-red);
+}
+
+/* === View Reports Main === */
+#view-reports-main {
+    padding: 1.5rem;
+}
+
+.reports-main-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+.reports-main-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--nexus-blue);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.reports-main-header h2 i {
+    font-size: 1.5rem;
+}
+
+/* === Reports Subnav === */
+.reports-subnav {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: -2px;
+}
+
+.reports-subnav-btn {
+    padding: 0.75rem 1.1rem;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: -2px;
+    border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+    cursor: pointer;
+    transition: color 0.09s, border-color 0.09s, background-color 0.09s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.reports-subnav-btn:hover {
+    color: var(--nexus-blue-darker);
+    background-color: var(--bg-accent-light);
+}
+
+.reports-subnav-btn.active {
+    color: var(--nexus-blue);
+    border-bottom-color: var(--nexus-blue);
+    font-weight: 700;
+}
+
+/* === Reports Subview === */
+#reports-views-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.reports-subview-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-top: 1rem;
+}
+
+.reports-subview {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+}
+
+.reports-subview.active-subview {
+    display: flex;
+}
+
+.reports-subview h3 {
+    font-size: 1.5rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+/* === Report Action Group === */
+.report-action-group {
+    background-color: var(--bg-accent-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color-light);
+}
+
+.report-action-group h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+/* === Report Buttons === */
+.report-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-bottom: 0.5rem;
+    border: 1px solid transparent;
+}
+
+.report-btn:hover {
+    opacity: 0.9;
+}
+
+.report-btn-blue {
+    background-color: var(--nexus-blue);
+    color: white;
+    border-color: var(--nexus-blue-darker);
+}
+
+.report-btn-blue:hover {
+    background-color: var(--nexus-blue-darker);
+}
+
+.report-btn-red {
+    background-color: var(--nexus-red);
+    color: white;
+    border-color: var(--nexus-red-darker);
+}
+
+.report-btn-red:hover {
+    background-color: var(--nexus-red-darker);
+}
+
+.report-btn-green {
+    background-color: var(--nexus-green);
+    color: white;
+    border-color: var(--nexus-green-darker);
+}
+
+.report-btn-green:hover {
+    background-color: var(--nexus-green-darker);
+}
+
+.report-btn-orange {
+    background-color: var(--nexus-orange);
+    color: white;
+    border-color: var(--nexus-orange-darker);
+}
+
+.report-btn-orange:hover {
+    background-color: var(--nexus-orange-darker);
+}
+
+/* === Report Note === */
+.report-note {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+/* === Report Output Area === */
+.report-output-area {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 1rem;
+    min-height: 200px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.report-output-area .placeholder,
+.receipt-archive-list .placeholder,
+.info-grid-reports .placeholder,
+.report-output-area .error-msg {
+    color: var(--text-placeholder);
+    text-align: center;
+    font-style: italic;
+    padding: 2rem 0;
+    font-family: var(--font-main);
+}
+
+.report-output-area .error-msg {
+    color: var(--nexus-red-darker);
+    font-weight: 600;
+}
+
+/* === Date Range Selector === */
+.date-range-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.date-range-selector label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.date-range-selector input[type="date"] {
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--border-radius-sm);
+}
+
+/* === Sales Stats Summary === */
+.sales-stats-summary {
+    margin-top: 1.5rem;
+}
+
+.info-grid-reports {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    background-color: var(--bg-accent-light);
+    padding: 1rem;
+    border-radius: var(--border-radius-base);
+}
+
+.info-grid-reports p {
+    margin-bottom: 0.5rem;
+}
+
+.info-grid-reports strong {
+    color: var(--nexus-blue);
+}
+
+/* === Receipt Archive === */
+.receipt-archive-controls {
+    margin-bottom: 1rem;
+}
+
+#receipt-archive-search {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+}
+
+.receipt-archive-list {
+    max-height: 400px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+}
+
+.receipt-archive-item {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+    cursor: pointer;
+    transition: background-color 0.1s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.receipt-archive-item:last-child {
+    border-bottom: none;
+}
+
+.receipt-archive-item:hover {
+    background-color: var(--bg-accent-light);
+}
+
+.receipt-archive-item .tx-id {
+    font-weight: 600;
+    color: var(--nexus-blue);
+}
+
+.receipt-archive-item .tx-datetime {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.receipt-archive-item .tx-total {
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+/* === Receipt Detail View === */
+.receipt-detail-view {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--bg-accent-light);
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+}
+
+.receipt-detail-view h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.receipt-detail-view pre {
+    background-color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    max-height: 400px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* === Numpad Suggestion Text === */
+.numpad-suggestion-text {
+    font-size: 0.7rem;
+    color: var(--text-placeholder);
+    opacity: 0.6;
+    font-weight: 500;
+    margin-left: auto;
+    padding-left: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%;
+    text-align: right;
+}
+
+/* === Sales Analytics Section === */
+.sales-analytics-section {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-soft);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.sales-analytics-section h3 {
+    font-size: 1.5rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 0.75rem;
+}
+
+/* === Sales Stats Grid === */
+.sales-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* === Stat Card === */
+.stat-card {
+    background-color: var(--bg-accent-light);
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    padding: 1rem 1.2rem;
+    text-align: center;
+}
+
+.stat-card .label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.stat-card .value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--nexus-blue);
+    font-family: var(--font-mono);
+}
+
+.stat-card .value.green { color: var(--nexus-green-darker); }
+.stat-card .value.red { color: var(--nexus-red-darker); }
+
+/* === VAT Summary Table === */
+.vat-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background-color: white;
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    overflow: hidden;
+}
+
+.vat-summary-table th,
+.vat-summary-table td {
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid var(--border-color-light);
+    text-align: left;
+}
+
+.vat-summary-table th {
+    background-color: var(--bg-accent-light);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.vat-summary-table td {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+.vat-summary-table td.vat-rate {
+    font-weight: 600;
+    color: var(--nexus-blue);
+}
+
+.vat-summary-table tr:last-child td {
+    border-bottom: none;
+}
+
+.vat-summary-table .total-row td {
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-top: 2px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+/* === Filters and Generate Row === */
+.filters-and-generate-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filters-and-generate-row .date-range-selector {
+    margin-bottom: 0;
+}
+

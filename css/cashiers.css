@@ -1,0 +1,139 @@
+/* ==========================================================================
+   CASHIERS.CSS - Style dla widoku kasjerów
+   ========================================================================== */
+
+/* === View Cashiers Header === */
+#view-cashiers h2,
+#view-settings h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--nexus-blue);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+#view-cashiers h2 i,
+#view-settings h2 i {
+    font-size: 1.5rem;
+}
+
+/* === Cashier Form Container === */
+.cashier-form-container {
+    background-color: var(--bg-accent-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid var(--border-color-light);
+    margin-bottom: 1.5rem;
+}
+
+.cashier-form-container h3 {
+    font-size: 1.2rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.cashier-form-container label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.cashier-form-container input[type="text"] {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.cashier-form-container .form-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-start;
+}
+
+.cashier-form-container .form-buttons button {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.cashier-form-container .form-buttons button i {
+    margin-right: 0.4em;
+}
+
+/* === Cashier List Container === */
+.cashier-list-container h3 {
+    font-size: 1.2rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* === Cashier List Table === */
+.cashier-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cashier-list-table th,
+.cashier-list-table td {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+.cashier-list-table th {
+    background-color: var(--bg-accent-light);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.cashier-list-table td {
+    font-size: 0.9rem;
+}
+
+.cashier-list-table .actions button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    margin-right: 0.3rem;
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+.cashier-list-table .actions button:hover {
+    border-color: var(--border-interactive-hover);
+    background-color: var(--bg-accent-light);
+}
+
+.cashier-list-table .actions .btn-add-to-cart {
+    color: var(--nexus-green);
+}
+
+.cashier-list-table .actions .btn-edit {
+    color: var(--nexus-blue);
+}
+
+.cashier-list-table .actions .btn-delete {
+    color: var(--nexus-red);
+}
+
+.cashier-list-table .actions .btn-login {
+    color: var(--nexus-green);
+}
+
+.cashier-list-table .current-shift-cashier-row {
+    background-color: var(--nexus-green-light) !important;
+}
+
+.cashier-list-table .current-global-cashier-row {
+    outline: 2px solid var(--nexus-blue);
+    outline-offset: -2px;
+}
+

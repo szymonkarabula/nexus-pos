@@ -1,0 +1,176 @@
+/* =============================================
+   CORRECTIONS & RETURNS STYLES
+   Style dla korekt i zwrotów
+   ============================================= */
+
+/* Transaction detail view fix */
+#tx-db-detail-container {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tx-db-detail-header, 
+.tx-db-detail-actions {
+    flex-shrink: 0;
+}
+
+.tx-db-detail-items {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: none;
+}
+
+.tx-db-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.tx-db-detail-header h3,
+.tx-db-detail-header p {
+    margin-bottom: 0;
+}
+
+.tx-db-detail-header .tx-db-detail-actions {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    align-self: center;
+}
+
+/* Return item controls */
+.return-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.return-item-controls input[type="number"] {
+    width: 60px;
+    padding: 0.4rem;
+    text-align: center;
+    font-size: 0.9em;
+}
+.return-item-controls .return-all-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    background-color: var(--nexus-orange-light);
+    border: 1px solid var(--nexus-orange);
+    color: var(--nexus-orange-darker);
+    border-radius: var(--border-radius-sm);
+}
+.return-item-controls .return-all-btn:hover {
+    background-color: var(--nexus-orange);
+    color: white;
+}
+
+/* Return option buttons */
+.return-option-buttons {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+.return-option-buttons .modal-button {
+    flex: 1;
+}
+
+/* Correction item row */
+.correction-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    background-color: var(--bg-panel);
+}
+.correction-item-row.new-item {
+    border-left: 3px solid var(--nexus-green);
+}
+.correction-item-row.modified-item {
+    border-left: 3px solid var(--nexus-orange);
+}
+.correction-item-row .item-details {
+    flex-grow: 1;
+}
+.correction-item-row .item-name {
+    font-weight: 600;
+}
+.correction-item-row .item-modification-info {
+    font-size: 0.8em;
+    color: var(--text-secondary);
+}
+.correction-item-row .item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Corrected item in receipt archive */
+.receipt-archive-item.corrected-item {
+    background-color: var(--nexus-orange-light);
+    border-left: 4px solid var(--nexus-orange-darker);
+}
+
+.receipt-archive-item.corrected-item .tx-id {
+    color: var(--nexus-orange-darker);
+    font-weight: 700;
+}
+
+.tx-db-detail-actions button:disabled {
+    background-color: var(--nexus-grey-light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-disabled) !important;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    filter: none;
+}
+
+.correction-info-box {
+    padding: 0.8rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid;
+}
+.correction-info-box p {
+    margin: 0.2em 0;
+    font-size: 0.9em;
+}
+.correction-info-box p:first-child {
+    font-weight: bold;
+    font-size: 1em;
+}
+
+/* Cashier info on receipt list */
+.tx-id-cashier {
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+/* Correction row styles */
+.correction-row-modified {
+    background-color: var(--nexus-orange-light) !important;
+    border-left: 4px solid var(--nexus-orange) !important;
+}
+.correction-row-new {
+    background-color: var(--nexus-green-light) !important;
+    border-left: 4px solid var(--nexus-green) !important;
+}
+.correction-row-removed {
+    background-color: var(--nexus-red-light) !important;
+    border-left: 4px solid var(--nexus-red) !important;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Original info under item */
+.item-original-info {
+    font-size: 0.8em;
+    color: var(--text-secondary);
+    margin-top: 0.2em;
+    line-height: 1.1;
+}
+

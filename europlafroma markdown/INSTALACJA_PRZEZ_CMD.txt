@@ -1,0 +1,48 @@
+==========================================
+INSTRUKCJA INSTALACJI NEXUS POS PRZEZ CMD
+==========================================
+
+Jeśli aplikacja nie uruchamia się z powodu błędu, możesz zainstalować ją przez CMD:
+
+1. Otwórz CMD jako Administrator:
+   - Naciśnij Win + X
+   - Wybierz "Windows PowerShell (Administrator)" lub "Wiersz polecenia (Administrator)"
+
+2. Przejdź do folderu z instalatorem:
+   cd "C:\ścieżka\do\instalatora"
+
+3. Uruchom instalator w trybie cichym:
+   "NEXUS POS Setup 6.1.132.exe" /S
+
+   LUB z określeniem katalogu instalacji:
+   "NEXUS POS Setup 6.1.132.exe" /S /D=C:\Program Files\NEXUS POS
+
+4. Po instalacji, aplikacja powinna automatycznie:
+   - Zainstalować TightVNC Server
+   - Uruchomić usługę VNC
+   - Być gotowa do zdalnego dostępu
+
+==========================================
+PARAMETRY INSTALATORA NSIS:
+==========================================
+
+/S          - Tryb cichy (silent mode) - bez okien dialogowych
+/D=ścieżka  - Określa katalog instalacji
+/NCRC       - Pomija sprawdzanie CRC (nie zalecane)
+/SD         - Wyświetla okno z postępem (semi-silent)
+
+Przykład pełnej komendy:
+"NEXUS POS Setup 6.1.132.exe" /S /D="C:\Program Files\NEXUS POS"
+
+==========================================
+SPRAWDZENIE CZY INSTALACJA SIĘ POWIODŁA:
+==========================================
+
+Po instalacji sprawdź czy aplikacja została zainstalowana:
+dir "C:\Users\%USERNAME%\AppData\Local\Programs\NEXUS POS"
+
+LUB jeśli zainstalowano w domyślnej lokalizacji:
+dir "C:\Program Files\NEXUS POS"
+
+==========================================
+

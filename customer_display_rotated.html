@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS POS - Wyświetlacz Klienta (Obrócony 180°)</title>
+    <link rel="stylesheet" href="fonts/google-fonts-inter-roboto.css">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-main: #f8f9fa;
+            --bg-card: #ffffff;
+            --bg-accent: #f5f5f0;
+            --bg-cream: #faf9f6;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --text-muted: #a0aec0;
+            --nexus-blue: #3182ce;
+            --nexus-blue-light: #4299e1;
+            --nexus-green: #38a169;
+            --nexus-green-light: #48bb78;
+            --nexus-orange: #ed8936;
+            --nexus-red: #e53e3e;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --shadow-soft: 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.08);
+            --shadow-large: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'Roboto Mono', 'Courier New', monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, #faf9f6 0%, #f5f5f0 50%, #f8f9fa 100%);
+            color: var(--text-primary);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+            /* Obrót całego ekranu o 180 stopni (do góry nogami) */
+            transform: rotate(180deg);
+            transform-origin: center center;
+        }
+
+        /* === WYGASZACZ EKRANU (REKLAMY) === */
+        #screensaver {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #faf9f6 0%, #f5f5f0 50%, #f8f9fa 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 10000;
+            /* Odwrotny obrót żeby screensaver był normalnie zorientowany */
+            transform: rotate(-180deg);
+            transform-origin: center center;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        #screensaver.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .screensaver-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            padding: 0;
+            background: #000;
+        }
+
+        .screensaver-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .screensaver-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .screensaver-slide iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        .screensaver-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screensaver-title {
+            font-size: 3.6rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .screensaver-description {
+            font-size: 1.35rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .screensaver-price {
+            font-size: 4.5rem;
+            font-weight: 900;
+            font-family: var(--font-mono);
+            color: var(--nexus-green);
+        }
+
+        /* === GŁÓWNY KONTENER === */
+        #main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            gap: 1.5rem;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            min-height: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #main-container.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* === PRZYCISK ZAMKNIĘCIA === */
+        #close-button {
+            position: fixed;
+            /* Po obrocie o 180°, prawy górny róg staje się lewym dolnym */
+            bottom: 1rem;
+            left: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.2s ease;
+            opacity: 0.6;
+            /* Odwróć przycisk, żeby ikona była czytelna */
+            transform: rotate(180deg);
+        }
+
+        #close-button:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        #close-button:active {
+            transform: rotate(180deg) scale(0.95);
+        }
+
+        #close-button i {
+            font-size: 0.99rem;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        #close-button:hover i {
+            color: var(--text-primary);
+        }
+
+        /* === NAGŁÓWEK === */
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 3.15rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .datetime-info {
+            font-size: 1.62rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-family: var(--font-mono);
+        }
+
+        /* === KONTENER KOSZYKA === */
+        #cart-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            min-height: 0;
+            height: 100%;
+        }
+
+        /* === LISTA PRODUKTÓW === */
+        #items-list {
+            flex: 1 1 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--nexus-blue) transparent;
+            min-height: 0;
+            height: 0;
+        }
+
+        #items-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #items-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #items-list::-webkit-scrollbar-thumb {
+            background: var(--nexus-blue);
+            border-radius: 4px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+            flex-shrink: 0;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--nexus-blue);
+        }
+
+        .cart-item.deposit-item {
+            border-left: 4px solid var(--nexus-orange);
+            background: rgba(237, 137, 54, 0.08);
+        }
+
+        .cart-item.return-item {
+            border-left: 4px solid var(--nexus-green);
+            background: rgba(56, 161, 105, 0.08);
+        }
+
+        .item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .item-name {
+            font-size: 1.98rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 1.44rem;
+            color: var(--text-secondary);
+        }
+
+        .item-qty {
+            font-weight: 500;
+        }
+
+        .item-modification {
+            font-size: 1.26rem;
+            font-weight: 600;
+        }
+
+        .item-modification.discount {
+            color: var(--nexus-green);
+        }
+
+        .item-modification.surcharge {
+            color: var(--nexus-red);
+        }
+
+        /* Style dla pozycji z promocją */
+        .cart-item.promo-item {
+            border-left: 4px solid var(--nexus-green);
+            background: rgba(56, 161, 105, 0.06);
+        }
+
+        .item-free-info {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--nexus-green);
+            padding: 0.25rem 0.5rem;
+            background: rgba(56, 161, 105, 0.15);
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.25rem;
+        }
+
+        .free-items-badge {
+            background: rgba(56, 161, 105, 0.2);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+
+        .item-price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+
+        .item-price-original {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .item-price-current {
+            font-size: 2.25rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--text-primary);
+        }
+
+        /* === SEKCJA PODSUMOWANIA === */
+        #total-section {
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-card) 100%);
+            border-top: 2px solid var(--nexus-blue);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex-shrink: 0;
+            flex-grow: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .total-label {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--nexus-blue);
+        }
+
+        .total-value {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .total-amount {
+            font-size: 4.95rem;
+            font-weight: 900;
+            font-family: var(--font-mono);
+            color: var(--nexus-green);
+        }
+
+        .total-currency {
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .secondary-total {
+            font-size: 1.53rem;
+            color: var(--text-secondary);
+        }
+
+        .secondary-total .total-amount {
+            font-size: 1.98rem;
+            color: var(--text-secondary);
+        }
+
+        .secondary-total .total-currency {
+            font-size: 1.35rem;
+        }
+
+        #summary-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 1.44rem;
+            min-height: 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+        }
+
+        .detail-label {
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--text-primary);
+        }
+
+        .detail-row.discount .detail-value {
+            color: var(--nexus-green);
+        }
+
+        .detail-row.surcharge .detail-value {
+            color: var(--nexus-red);
+        }
+
+        /* Styl dla wiersza karty lojalnościowej */
+        .detail-row.loyalty-card-row {
+            background: rgba(56, 161, 105, 0.1);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .detail-row.loyalty-card-row .detail-value {
+            color: var(--nexus-green);
+            font-weight: 700;
+        }
+
+        /* === Banner potencjalnych oszczędności === */
+        .potential-savings-banner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(135deg, rgba(54, 137, 232, 0.12) 0%, rgba(56, 161, 105, 0.12) 100%);
+            border: 2px solid var(--nexus-blue);
+            border-radius: 12px;
+            margin-top: 0.75rem;
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(54, 137, 232, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 20px 5px rgba(54, 137, 232, 0.2);
+            }
+        }
+
+        .savings-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .savings-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .savings-text strong {
+            font-size: 1.35rem;
+            color: var(--nexus-blue);
+        }
+
+        .savings-text span {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .savings-amount {
+            font-weight: 800;
+            color: var(--nexus-green);
+            font-size: 1.4rem;
+        }
+
+        /* === Banner karty lojalnościowej === */
+        .loyalty-card-banner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.15) 0%, rgba(54, 137, 232, 0.1) 100%);
+            border: 2px solid var(--nexus-green);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+        }
+
+        .loyalty-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .loyalty-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            flex: 1;
+        }
+
+        .loyalty-text strong {
+            font-size: 1.3rem;
+            color: var(--nexus-green);
+        }
+
+        .loyalty-text span {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+
+        .loyalty-badge {
+            background: var(--nexus-green);
+            color: white;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* === PLACEHOLDER === */
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            font-size: 2.25rem;
+            gap: 1rem;
+        }
+
+        .placeholder i {
+            font-size: 6.3rem;
+            opacity: 0.3;
+        }
+
+        /* === ANIMACJE === */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cart-item {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* === RESPONSYWNOŚĆ === */
+        @media (max-width: 1920px) {
+            .total-amount {
+                font-size: 4.05rem;
+            }
+        }
+
+        @media (max-width: 1366px) {
+            .total-amount {
+                font-size: 3.6rem;
+            }
+
+            .item-name {
+                font-size: 1.62rem;
+            }
+        }
+
+        /* === WIELKI MODAL KARTY LOJALNOŚCIOWEJ === */
+        #loyalty-card-notification {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.97) 0%, rgba(56, 161, 105, 0.97) 100%);
+            z-index: 20000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 3rem;
+        }
+
+        #loyalty-card-notification.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .loyalty-notification-content {
+            text-align: center;
+            color: white;
+            max-width: 90%;
+            animation: pulseNotification 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseNotification {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        /* Animacja pulsowania pomarańczowego dla dostępnych promocji */
+        @keyframes pulse-orange {
+            0%, 100% {
+                border-color: #ed8936;
+                box-shadow: 0 0 0 0 rgba(237, 137, 54, 0.3);
+            }
+            50% {
+                border-color: #f6ad55;
+                box-shadow: 0 0 10px 2px rgba(237, 137, 54, 0.2);
+            }
+        }
+        
+        /* Styl dla elementów z dostępną promocją */
+        .available-promo-item {
+            border-left: 3px solid #ed8936 !important;
+        }
+
+        .loyalty-notification-icon {
+            font-size: 10rem;
+            margin-bottom: 2rem;
+            animation: bounceIcon 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .loyalty-notification-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .loyalty-notification-subtitle {
+            font-size: 2.5rem;
+            font-weight: 600;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .loyalty-notification-amount {
+            font-size: 6rem;
+            font-weight: 900;
+            font-family: var(--font-mono);
+            color: #ffc107;
+            text-shadow: 0 4px 30px rgba(255, 193, 7, 0.5);
+            animation: glowAmount 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowAmount {
+            from { text-shadow: 0 4px 30px rgba(255, 193, 7, 0.5); }
+            to { text-shadow: 0 4px 60px rgba(255, 193, 7, 0.8), 0 0 100px rgba(255, 193, 7, 0.4); }
+        }
+
+        .loyalty-notification-hint {
+            margin-top: 3rem;
+            font-size: 1.8rem;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .loyalty-notification-hint i {
+            animation: scan 1s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Przycisk zamknięcia -->
+    <button id="close-button" title="Zamknij ekran klienta">
+        <i class="fas fa-times"></i>
+    </button>
+    
+    <!-- Przycisk testowy dla gazetek (DEV) -->
+    <button id="test-flyer-button" style="position: fixed; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 50%; background: rgba(33, 150, 243, 0.9); color: white; border: none; cursor: pointer; z-index: 9999; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);" title="Test gazetek (DEV)">
+        <i class="fas fa-newspaper"></i>
+    </button>
+
+    <!-- Wielkie powiadomienie o karcie lojalnościowej -->
+    <div id="loyalty-card-notification">
+        <div class="loyalty-notification-content">
+            <div class="loyalty-notification-icon">💳</div>
+            <div class="loyalty-notification-title">Zeskanuj kartę lojalnościową!</div>
+            <div class="loyalty-notification-subtitle">aby otrzymać rabat:</div>
+            <div class="loyalty-notification-amount" id="loyalty-discount-amount">0,00 zł</div>
+            <div class="loyalty-notification-hint">
+                <i class="fas fa-barcode"></i>
+                <span>Przyłóż kartę do skanera</span>
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wygaszacz ekranu (reklamy) -->
+    <div id="screensaver">
+        <!-- Slajdy będą dodawane dynamicznie -->
+    </div>
+
+    <!-- Główny kontener -->
+    <div id="main-container">
+        <!-- Nagłówek -->
+        <div id="header">
+            <div class="logo">KOSZYK</div>
+            <div class="datetime-info" id="datetime">Ładowanie...</div>
+        </div>
+
+        <!-- Kontener koszyka -->
+        <div id="cart-container">
+            <!-- Lista produktów -->
+            <div id="items-list">
+                <div class="placeholder" id="empty-placeholder">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Koszyk jest pusty</span>
+                </div>
+            </div>
+
+            <!-- Sekcja podsumowania -->
+            <div id="total-section">
+                <div id="ep-savings-row" style="display: none; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, rgba(237, 137, 54, 0.1), rgba(56, 161, 105, 0.06)); border-radius: 10px; border: 1px dashed rgba(237, 137, 54, 0.4); flex-wrap: wrap;"></div>
+                <div class="total-row">
+                    <span class="total-label">SUMA:</span>
+                    <div class="total-value">
+                        <span class="total-amount" id="total-amount">0,00</span>
+                        <span class="total-currency">zł</span>
+                    </div>
+                </div>
+                <div id="summary-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const itemsList = document.getElementById('items-list');
+        const emptyPlaceholder = document.getElementById('empty-placeholder');
+        const totalAmount = document.getElementById('total-amount');
+        const summaryDetails = document.getElementById('summary-details');
+        const datetimeEl = document.getElementById('datetime');
+        const screensaver = document.getElementById('screensaver');
+        const mainContainer = document.getElementById('main-container');
+
+        let screensaverTimeout = null;
+        let currentSlideIndex = 0;
+        let screensaverFiles = [];
+        let screensaverSettings = {
+            delayAfterTransaction: 30,
+            files: []
+        };
+        let slideshowInterval = null;
+        let currentFileIndex = 0;
+        let currentPageIndex = 0;
+
+        // Funkcje pomocnicze
+        function formatPrice(val) {
+            const num = parseFloat(val);
+            return isNaN(num) ? "0,00 zł" : num.toFixed(2).replace('.', ',') + ' zł';
+        }
+
+        function formatAmount(val) {
+            const num = parseFloat(val);
+            return isNaN(num) ? "0,00" : num.toFixed(2).replace('.', ',');
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const dateString = now.toLocaleDateString('pl-PL', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const timeString = now.toLocaleTimeString('pl-PL', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            datetimeEl.textContent = `${dateString} | ${timeString}`;
+        }
+
+        // Ładowanie ustawień wygaszacza ekranu
+        async function loadScreensaverSettings() {
+            try {
+                console.log('[CustomerDisplay Rotated] loadScreensaverSettings start');
+                if (window.electronAPI && window.electronAPI.getSettings) {
+                    const allSettings = await window.electronAPI.getSettings();
+                    console.log('[CustomerDisplay Rotated] załadowane wszystkie ustawienia:', allSettings);
+
+                    // Ustawienia mogą być pod kluczem 'settings' lub bezpośrednio w obiekcie
+                    const settings = allSettings.settings || allSettings;
+                    console.log('[CustomerDisplay Rotated] ustawienia (po ekstrakcji):', settings);
+                    console.log('[CustomerDisplay Rotated] customerDisplay:', settings.customerDisplay);
+                    console.log('[CustomerDisplay Rotated] screensaver:', settings.customerDisplay?.screensaver);
+
+                    if (settings.customerDisplay?.screensaver) {
+                        screensaverSettings = {
+                            delayAfterTransaction: settings.customerDisplay.screensaver.delayAfterTransaction || 30,
+                            files: settings.customerDisplay.screensaver.files || []
+                        };
+                        screensaverFiles = screensaverSettings.files || [];
+                        console.log('[CustomerDisplay Rotated] załadowane pliki wygaszacza:', screensaverFiles.length, screensaverFiles);
+
+                        // Sprawdź czy pliki mają poprawne ścieżki
+                        screensaverFiles.forEach((file, idx) => {
+                            if (!file.path) {
+                                console.warn(`[CustomerDisplay Rotated] plik ${idx} nie ma ścieżki:`, file);
+                            } else {
+                                console.log(`[CustomerDisplay Rotated] plik ${idx}:`, file.name, file.path);
+                            }
+                        });
+
+                        renderScreensaver();
+                    } else {
+                        console.warn('[CustomerDisplay Rotated] brak ustawień wygaszacza w konfiguracji');
+                        screensaverFiles = [];
+                    }
+                } else {
+                    console.warn('[CustomerDisplay Rotated] electronAPI.getSettings nie jest dostępne');
+                }
+            } catch (err) {
+                console.error('[CustomerDisplay Rotated] Błąd ładowania ustawień wygaszacza:', err);
+                console.error('[CustomerDisplay Rotated] Stack:', err.stack);
+            }
+        }
+
+        function toFileUrl(path) {
+            if (!path) return '';
+            if (path.startsWith('data:') || path.startsWith('http')) return path;
+            if (path.startsWith('file://')) return path;
+            let normalized = path.replace(/\\/g, '/');
+            if (normalized[0] !== '/' && !normalized.match(/^[a-zA-Z]:/)) {
+                normalized = '/' + normalized;
+            }
+            return 'file:///' + normalized.replace(/^\/+/, '');
+        }
+
+        function renderScreensaver() {
+            console.log('[CustomerDisplay Rotated] renderScreensaver start', screensaverFiles);
+            if (screensaverFiles.length === 0) {
+                console.log('[CustomerDisplay Rotated] brak plików wygaszacza - renderScreensaver przerwane');
+                screensaver.innerHTML = '';
+                return;
+            }
+
+            screensaver.innerHTML = '';
+            let slidesCreated = 0;
+
+            screensaverFiles.forEach((file, fileIndex) => {
+                const fileType = file.type || getFileType(file.path);
+                // NAPRAWKA: Upewnij się że pages jest liczbą >= 1
+                let pages = parseInt(file.pages, 10);
+                if (isNaN(pages) || pages < 1) pages = 1;
+                const duration = (file.duration || 5) * 1000; // Konwersja na milisekundy
+
+                if (!file.path) {
+                    console.warn('[CustomerDisplay Rotated] plik bez ścieżki', file);
+                    return;
+                }
+
+                const fileUrl = toFileUrl(file.path);
+                console.log('[CustomerDisplay Rotated] dodaj slajdy', { fileIndex, fileUrl, fileType, pages, duration, fileName: file.name });
+
+                // Dla każdej strony pliku (dla PDF) lub dla całego pliku (dla obrazów)
+                for (let pageIndex = 0; pageIndex < pages; pageIndex++) {
+                    const slide = document.createElement('div');
+                    slide.className = 'screensaver-slide';
+                    slide.dataset.fileIndex = fileIndex;
+                    slide.dataset.pageIndex = pageIndex;
+                    slide.dataset.duration = duration;
+
+                    if (fileIndex === 0 && pageIndex === 0) {
+                        slide.classList.add('active');
+                    }
+
+                    if (fileType === 'pdf') {
+                        // Dla PDF używamy iframe - pełna szerokość/wysokość
+                        slide.innerHTML = `
+                            <div class="screensaver-content">
+                                <iframe src="${fileUrl}#page=${pageIndex + 1}&view=FitH"></iframe>
+                            </div>
+                        `;
+                    } else {
+                        // Dla obrazów - dopasuj do ekranu (contain)
+                        slide.innerHTML = `
+                            <div class="screensaver-content">
+                                <img src="${fileUrl}" alt="${file.name}">
+                            </div>
+                        `;
+                    }
+
+                    screensaver.appendChild(slide);
+                    slidesCreated++;
+                }
+            });
+
+            console.log('[CustomerDisplay Rotated] renderScreensaver zakończone - utworzono', slidesCreated, 'slajdów');
+        }
+
+        function getFileType(filePath) {
+            const ext = filePath.split('.').pop().toLowerCase();
+            if (ext === 'pdf') return 'pdf';
+            if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) return 'image';
+            return 'unknown';
+        }
+
+        function showScreensaver() {
+            console.log('[CustomerDisplay Rotated] showScreensaver - liczba plików:', screensaverFiles.length);
+            if (screensaverFiles.length === 0) {
+                console.log('[CustomerDisplay Rotated] showScreensaver przerwane - brak plików');
+                return;
+            }
+
+            const slides = screensaver.querySelectorAll('.screensaver-slide');
+            console.log('[CustomerDisplay Rotated] showScreensaver - liczba slajdów w DOM:', slides.length);
+
+            if (slides.length === 0) {
+                console.warn('[CustomerDisplay Rotated] showScreensaver - brak slajdów w DOM, próbuję ponownie renderować');
+                renderScreensaver();
+                const slidesAfterRender = screensaver.querySelectorAll('.screensaver-slide');
+                if (slidesAfterRender.length === 0) {
+                    console.error('[CustomerDisplay Rotated] showScreensaver - nadal brak slajdów po ponownym renderowaniu');
+                    return;
+                }
+            }
+
+            screensaver.classList.add('active');
+            mainContainer.classList.add('hidden');
+            startScreensaverSlideshow();
+        }
+
+        function hideScreensaver() {
+            screensaver.classList.remove('active');
+            mainContainer.classList.remove('hidden');
+            stopScreensaverSlideshow();
+        }
+
+        function startScreensaverSlideshow() {
+            console.log('[CustomerDisplay Rotated] startScreensaverSlideshow');
+            if (screensaverFiles.length === 0) {
+                console.log('[CustomerDisplay Rotated] startSlideshow przerwane - brak plików');
+                return;
+            }
+
+            const slides = screensaver.querySelectorAll('.screensaver-slide');
+            if (slides.length === 0) {
+                console.log('[CustomerDisplay Rotated] brak wyrenderowanych slajdów');
+                return;
+            }
+
+            // Ustaw pierwszy slajd jako aktywny
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === 0) slide.classList.add('active');
+            });
+            currentSlideIndex = 0;
+
+            // Funkcja do przełączania slajdów
+            function nextSlide() {
+                const currentSlide = slides[currentSlideIndex];
+                if (currentSlide) {
+                    currentSlide.classList.remove('active');
+                }
+
+                currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+                const nextSlideEl = slides[currentSlideIndex];
+
+                if (nextSlideEl) {
+                    nextSlideEl.classList.add('active');
+                    const duration = parseInt(nextSlideEl.dataset.duration, 10) || 5000;
+                    console.log('[CustomerDisplay Rotated] ustawiam timeout slajdu', { currentSlideIndex, duration });
+                    slideshowInterval = setTimeout(nextSlide, duration);
+                }
+            }
+
+            // Uruchom pierwszy slajd
+            const firstSlide = slides[0];
+            if (firstSlide) {
+                const duration = parseInt(firstSlide.dataset.duration, 10) || 5000;
+                console.log('[CustomerDisplay Rotated] pierwszy slajd timeout', duration);
+                slideshowInterval = setTimeout(nextSlide, duration);
+            }
+        }
+
+        function stopScreensaverSlideshow() {
+            if (slideshowInterval) {
+                clearTimeout(slideshowInterval);
+                slideshowInterval = null;
+            }
+        }
+
+        function resetScreensaverTimer(hasItems = false) {
+            clearTimeout(screensaverTimeout);
+
+            // Jeśli są produkty w koszyku, ukryj wygaszacz i nie uruchamiaj timera
+            if (hasItems) {
+                hideScreensaver();
+                return;
+            }
+
+            // Jeśli koszyk jest pusty, ukryj wygaszacz i uruchom timer
+            hideScreensaver();
+            const delay = (screensaverSettings.delayAfterTransaction || 30) * 1000;
+            screensaverTimeout = setTimeout(() => {
+                // Sprawdź ponownie czy koszyk jest pusty przed pokazaniem wygaszacza
+                const hasItemsNow = itemsList.querySelectorAll('.cart-item').length > 0;
+                if (!hasItemsNow) {
+                    showScreensaver();
+                }
+            }, delay);
+        }
+
+        // Aktualizacja koszyka
+        let lastCartDataJson = null;
+
+        function updateCustomerDisplay(cartData) {
+            // NOWE: Sprawdź tryb "Tylko Gazetki" przed jakimkolwiek renderowaniem
+            const settings = window.CustomerDisplayFlyers ? window.CustomerDisplayFlyers.getSettings() : null;
+            const isOnlyFlyersMode = settings && settings.onlyFlyersMode;
+
+            const currentCartDataJson = JSON.stringify(cartData);
+            if (lastCartDataJson === currentCartDataJson) {
+                console.log('[CustomerDisplay Rotated] Dane identyczne - pomijam renderowanie');
+                // Nawet jeśli dane są identyczne, upewnij się że gazetki są ukryte jeśli koszyk nie jest pusty
+                if (cartData && cartData.items && cartData.items.length > 0 && !isOnlyFlyersMode) {
+                    if (window.CustomerDisplayFlyers) window.CustomerDisplayFlyers.hide();
+                    else resetScreensaverTimer(true);
+                }
+                return;
+            }
+            lastCartDataJson = currentCartDataJson;
+
+            console.log('[CustomerDisplay Rotated] Otrzymano dane koszyka:', cartData);
+            console.log('[CustomerDisplay Rotated] Karta lojalnościowa w danych:', cartData?.loyaltyCard);
+            // DEBUG: Ile produktów z promocją
+            if (cartData && cartData.items) {
+                const promoItems = cartData.items.filter(i => i.hasAvailablePromo === true);
+                console.log('[CustomerDisplay Rotated] 🏷️ Produkty z promocją:', promoItems.length, '/', cartData.items.length, 
+                    promoItems.map(i => ({ name: i.product?.Nazwa, discount: i.availablePromoDiscount, pricePerUnit: i.pricePerUnit }))
+                );
+            }
+
+            itemsList.innerHTML = '';
+            summaryDetails.innerHTML = '';
+
+            if (!cartData || !Array.isArray(cartData.items) || cartData.items.length === 0) {
+                emptyPlaceholder.style.display = 'flex';
+                totalAmount.textContent = formatAmount(0);
+                
+                // Ukryj EP savings row przy pustym koszyku
+                const epSavingsRowEmpty = document.getElementById('ep-savings-row');
+                if (epSavingsRowEmpty) { epSavingsRowEmpty.style.display = 'none'; epSavingsRowEmpty.innerHTML = ''; }
+
+                // DEBUG: szczegółowe logowanie karty
+                console.log('[CustomerDisplay Rotated] 🔍 PUSTY KOSZYK - cartData:', JSON.stringify(cartData, null, 2));
+                console.log('[CustomerDisplay Rotated] 🔍 loyaltyCard w danych:', cartData?.loyaltyCard);
+
+                // Wyświetl kartę lojalnościową nawet jeśli koszyk jest pusty
+                if (cartData && cartData.loyaltyCard && cartData.loyaltyCard.clientCode) {
+                    console.log('[CustomerDisplay Rotated] ✅ Wyświetlam kartę lojalnościową (pusty koszyk):', cartData.loyaltyCard);
+                    const loyaltyCardRow = document.createElement('div');
+                    loyaltyCardRow.className = 'detail-row loyalty-card-row';
+                    loyaltyCardRow.innerHTML = `
+                        <span class="detail-label" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <img src="moje_sklepy.png" alt="" style="width: 24px; height: 24px; object-fit: contain; border-radius: 4px;">
+                            Karta lojalnościowa:
+                        </span>
+                        <span class="detail-value">${cartData.loyaltyCard.clientCode}</span>
+                    `;
+                    summaryDetails.appendChild(loyaltyCardRow);
+                } else {
+                    console.log('[CustomerDisplay Rotated] ❌ Brak karty lojalnościowej w danych pustego koszyka');
+                }
+
+                // Koszyk jest pusty - uruchom timer wygaszacza (nowy system gazetek)
+                if (window.CustomerDisplayFlyers) {
+                    window.CustomerDisplayFlyers.resetTimer();
+                } else {
+                    resetScreensaverTimer(false);
+                }
+                return;
+            }
+
+            emptyPlaceholder.style.display = 'none';
+            // Koszyk ma produkty - ukryj wygaszacz (nowy system gazetek)
+            if (window.CustomerDisplayFlyers) {
+                window.CustomerDisplayFlyers.hide();
+            } else {
+                resetScreensaverTimer(true);
+            }
+
+            cartData.items.forEach((item, index) => {
+                // Dla kaucji dodaj prefix "KAUCJA: " przed nazwą
+                const rawProductName = item.product?.Nazwa || "Nieznany produkt";
+                const productName = item.product?.is_deposit_item ? `KAUCJA: ${rawProductName}` : rawProductName;
+                const productPrice = item.product?.Cena_Brutto_Calculated || 0;
+                const quantity = item.quantity || 1;
+
+                // NOWA LOGIKA: Użyj promo_total_price jeśli dostępny (dla promocji 2+1)
+                let displayTotal;
+                let hasPromotion = false;
+                let promoFreeItems = item.promo_free_items || 0;
+
+                // Sprawdź czy to promocja Europlatformy
+                const isEuroplatformPromo = item.europlatformPromo === true;
+                const epOriginalPrice = item.ep_original_price || null;
+                const epDiscount = item.ep_discount || 0;
+                const epDiscountName = item.ep_discountName || null;
+                
+                // NOWE: Sprawdź czy jest dostępna promocja (bez karty lojalnościowej)
+                const hasAvailablePromo = item.hasAvailablePromo === true;
+                const availablePromoDiscount = item.availablePromoDiscount || 0;
+                const availablePromoValue = item.availablePromoValue || 0;
+                const availablePromoQuantity = item.availablePromoQuantity || quantity;
+                const availablePromoText = item.availablePromoText || 'Promocja z kartą';
+
+                if (item.promo_total_price !== null && item.promo_total_price !== undefined) {
+                    displayTotal = item.promo_total_price;
+                    hasPromotion = true;
+                } else {
+                    displayTotal = productPrice * quantity;
+                }
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.style.animationDelay = `${index * 0.05}s`;
+
+                if (item.product?.is_deposit_item) {
+                    itemDiv.classList.add('deposit-item');
+                }
+                if (item.is_return_item) {
+                    itemDiv.classList.add('return-item');
+                }
+                // Dodaj klasę dla pozycji z promocją (2+1, modyfikacje lub Europlatforma)
+                if (hasPromotion || isEuroplatformPromo || (item.original_brutto_price != null && item.modification_type === 'discount')) {
+                    itemDiv.classList.add('promo-item');
+                }
+                // NOWE: Dodaj klasę dla pozycji z dostępną promocją (bez karty)
+                if (hasAvailablePromo) {
+                    itemDiv.classList.add('available-promo-item');
+                }
+
+                let priceHtml = '';
+                let detailsHtml = '';
+                
+                // === PROMOCJE EUROPLATFORMY ===
+                if (isEuroplatformPromo && epOriginalPrice && epDiscount > 0) {
+                    const originalTotal = epOriginalPrice * quantity;
+                    const promoLabel = epDiscountName || 'Promocja EP';
+                    
+                    detailsHtml = `<div class="item-qty">${quantity} szt. × <span style="text-decoration: line-through; color: var(--text-muted);">${formatPrice(epOriginalPrice)}</span> <span style="color: var(--nexus-green); font-weight: 700;">${formatPrice(productPrice)}</span> <span style="background: linear-gradient(135deg, #38a169, #48bb78); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; font-weight: 700; margin-left: 0.5rem;">🏷️ PROMOCJA! ${promoLabel}</span></div>`;
+                    
+                    priceHtml = `
+                        <div class="item-price">
+                            <span class="item-price-original">${formatPrice(originalTotal)}</span>
+                            <span class="item-price-current">${formatPrice(displayTotal)}</span>
+                        </div>
+                    `;
+                }
+                // === DOSTĘPNA PROMOCJA (bez karty lojalnościowej) ===
+                else if (hasAvailablePromo && availablePromoDiscount > 0 && !cartData.loyaltyCard?.cardNumber) {
+                    const potentialPricePerUnit = item.pricePerUnit || (availablePromoValue > 0 ? (availablePromoValue / availablePromoQuantity) : (productPrice - (availablePromoDiscount / quantity)));
+                    const promoName = availablePromoText || 'Promocja z kartą';
+                    detailsHtml = `<div class="item-qty">${quantity} szt. × ${formatPrice(productPrice)}</div>`;
+                    // Cena + kafelek promocji po prawej stronie
+                    priceHtml = `
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="item-price-current">${formatPrice(displayTotal)}</span>
+                            <div style="display: flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, rgba(237, 137, 54, 0.15), rgba(237, 137, 54, 0.05)); padding: 6px 12px; border-radius: 8px; border: 1.5px solid rgba(237, 137, 54, 0.4); min-width: 140px; flex-shrink: 0;">
+                                <span style="background: linear-gradient(135deg, #ed8936, #dd6b20); color: white; padding: 3px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; white-space: nowrap;">${promoName}</span>
+                                <span style="color: #ed8936; font-size: 0.8rem; font-weight: 500; font-style: italic;">Cena z kartą lojalnościową:</span>
+                                <span style="color: #38a169; font-size: 1.3rem; font-weight: 800;">${formatPrice(potentialPricePerUnit)}/szt</span>
+                            </div>
+                        </div>`;
+                }
+                // === PROMOCJE 2+1 I INNE MODYFIKACJE ===
+                else {
+                    detailsHtml = `<div class="item-qty">${quantity} szt. × ${formatPrice(productPrice)}</div>`;
+                    
+                    const hasOriginalPrice = item.original_brutto_price != null && item.original_brutto_price > 0;
+                    const originalTotal = hasOriginalPrice ? (item.original_brutto_price * quantity) : (productPrice * quantity);
+
+                    if (hasPromotion || (hasOriginalPrice && Math.abs(item.original_brutto_price - productPrice) > 0.005)) {
+                        let promoLabel = '';
+                        if (item.modification_value) {
+                            promoLabel = item.modification_value;
+                        } else if (promoFreeItems > 0) {
+                            promoLabel = `${quantity - promoFreeItems}+${promoFreeItems} gratis`;
+                        } else if (hasPromotion) {
+                            promoLabel = 'Promocja';
+                        }
+
+                        if (Math.abs(originalTotal - displayTotal) > 0.005) {
+                            priceHtml = `
+                                <div class="item-price">
+                                    <span class="item-price-original">${formatPrice(originalTotal)}</span>
+                                    <span class="item-price-current">${formatPrice(displayTotal)}</span>
+                                </div>
+                            `;
+                        } else {
+                            priceHtml = `<div class="item-price"><span class="item-price-current">${formatPrice(displayTotal)}</span></div>`;
+                        }
+
+                        if (promoLabel || promoFreeItems > 0) {
+                            let promoText = promoLabel || '';
+                            if (promoFreeItems > 0) {
+                                promoText += promoText ? ` <span class="free-items-badge">🎁 ${promoFreeItems} szt. gratis!</span>` : `🎁 ${promoFreeItems} szt. gratis!`;
+                            }
+                            detailsHtml += `<div class="item-modification discount">${promoText}</div>`;
+                        }
+                    } else if (hasOriginalPrice && item.modification_type === 'surcharge') {
+                        priceHtml = `
+                            <div class="item-price">
+                                <span class="item-price-original">${formatPrice(originalTotal)}</span>
+                                <span class="item-price-current">${formatPrice(displayTotal)}</span>
+                            </div>
+                        `;
+                        detailsHtml += `<div class="item-modification surcharge">NARZUT ${item.modification_value || ''}</div>`;
+                    } else {
+                        priceHtml = `<div class="item-price"><span class="item-price-current">${formatPrice(displayTotal)}</span></div>`;
+                    }
+                }
+
+                itemDiv.innerHTML = `
+                    <div class="item-info">
+                        <div class="item-name">${productName}</div>
+                        <div class="item-details">${detailsHtml}</div>
+                    </div>
+                    ${priceHtml}
+                `;
+
+                itemsList.appendChild(itemDiv);
+            });
+
+            // Aktualizacja sum
+            totalAmount.textContent = formatAmount(cartData.total);
+
+            // Szczegóły - zawsze wyświetlaj sekcję szczegółów jeśli są jakieś dane
+            let hasDetails = false;
+
+            // NIP
+            if (cartData.nip) {
+                const nipRow = document.createElement('div');
+                nipRow.className = 'detail-row';
+                nipRow.innerHTML = `<span class="detail-label">NIP:</span><span class="detail-value">${cartData.nip}</span>`;
+                summaryDetails.appendChild(nipRow);
+                hasDetails = true;
+            }
+
+            // Rabaty - DUŻA CZCIONKA dla lepszej widoczności
+            if (cartData.totalDiscountAmount > 0.005) {
+                const discountRow = document.createElement('div');
+                discountRow.className = 'detail-row discount';
+                discountRow.style.cssText = 'font-size: 1.8rem; padding: 0.75rem 1rem; background: linear-gradient(135deg, rgba(56, 161, 105, 0.15), rgba(72, 187, 120, 0.1)); border-radius: 8px; margin: 0.5rem 0;';
+                discountRow.innerHTML = `<span class="detail-label" style="font-weight: 700;">🎉 Twój rabat:</span><span class="detail-value" style="font-size: 2.2rem; font-weight: 900; color: var(--nexus-green);">-${formatPrice(cartData.totalDiscountAmount)}</span>`;
+                summaryDetails.appendChild(discountRow);
+                hasDetails = true;
+            }
+
+            // Narzuty
+            if (cartData.totalSurchargeAmount > 0.005) {
+                const surchargeRow = document.createElement('div');
+                surchargeRow.className = 'detail-row surcharge';
+                surchargeRow.innerHTML = `<span class="detail-label">Narzuty:</span><span class="detail-value">+${formatPrice(cartData.totalSurchargeAmount)}</span>`;
+                summaryDetails.appendChild(surchargeRow);
+                hasDetails = true;
+            }
+            
+            // === POTENCJALNE OSZCZĘDNOŚCI EP (inline nad SUMA, jak na POS) ===
+            const epSavingsRow = document.getElementById('ep-savings-row');
+            const regDiscount = cartData.potentialSavingsRegistered || 0;
+            const unregDiscount = cartData.potentialSavingsUnregistered || 0;
+            const fallbackSavings = cartData.potentialSavings || 0;
+            const hasRegSavings = regDiscount > 0.005;
+            const hasUnregSavings = unregDiscount > 0.005;
+            const hasFallbackSavings = fallbackSavings > 0.005;
+            const hasPotentialSavings = (hasRegSavings || hasUnregSavings || hasFallbackSavings) && !cartData.loyaltyCard?.cardNumber;
+            
+            if (epSavingsRow) {
+                if (hasPotentialSavings) {
+                    epSavingsRow.style.display = 'flex';
+                    epSavingsRow.style.cssText = 'display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, rgba(237, 137, 54, 0.1), rgba(56, 161, 105, 0.06)); border-radius: 10px; border: 1px dashed rgba(237, 137, 54, 0.4);';
+                    let savingsHTML = `<span style="font-size: 1rem; color: #ed8936; font-weight: 600;">💳 Potencjalny rabat na produkty w koszyku:</span>`;
+                    savingsHTML += `<span style="display: inline-flex; align-items: center; gap: 0.5rem;">`;
+                    
+                    if (hasUnregSavings) {
+                        savingsHTML += `
+                            <span style="display: inline-flex; flex-direction: column; align-items: center; background: rgba(243, 156, 18, 0.15); padding: 0.3rem 0.6rem; border-radius: 6px; border: 1px solid rgba(243, 156, 18, 0.3);">
+                                <span style="font-size: 0.75rem; color: #f39c12; font-weight: 500;">karta niezarejestrowana</span>
+                                <span style="font-size: 1.3rem; font-weight: 800; color: #f39c12; font-family: var(--font-mono);">-${formatPrice(unregDiscount)}</span>
+                            </span>`;
+                    }
+                    if (hasRegSavings) {
+                        savingsHTML += `
+                            <span style="display: inline-flex; flex-direction: column; align-items: center; background: rgba(46, 204, 113, 0.15); padding: 0.3rem 0.6rem; border-radius: 6px; border: 1px solid rgba(46, 204, 113, 0.3);">
+                                <span style="font-size: 0.75rem; color: #2ecc71; font-weight: 500;">karta zarejestrowana</span>
+                                <span style="font-size: 1.3rem; font-weight: 800; color: #2ecc71; font-family: var(--font-mono);">-${formatPrice(regDiscount)}</span>
+                            </span>`;
+                    }
+                    if (!hasRegSavings && !hasUnregSavings && hasFallbackSavings) {
+                        savingsHTML += `
+                            <span style="display: inline-flex; flex-direction: column; align-items: center; background: rgba(237, 137, 54, 0.15); padding: 0.3rem 0.6rem; border-radius: 6px; border: 1px solid rgba(237, 137, 54, 0.3);">
+                                <span style="font-size: 0.75rem; color: #ed8936; font-weight: 500;">z kartą</span>
+                                <span style="font-size: 1.3rem; font-weight: 800; color: #ed8936; font-family: var(--font-mono);">-${formatPrice(fallbackSavings)}</span>
+                            </span>`;
+                    }
+                    savingsHTML += `</span>`;
+                    
+                    epSavingsRow.innerHTML = savingsHTML;
+                } else {
+                    epSavingsRow.style.display = 'none';
+                    epSavingsRow.innerHTML = '';
+                }
+            }
+
+            // Karta lojalnościowa - prosta linia z logo (tak jak na POS)
+            if (cartData.loyaltyCard && cartData.loyaltyCard.clientCode) {
+                console.log('[CustomerDisplay Rotated] Wyświetlam kartę lojalnościową:', cartData.loyaltyCard);
+                const loyaltyRow = document.createElement('div');
+                loyaltyRow.className = 'detail-row loyalty-card-row';
+                loyaltyRow.innerHTML = `
+                    <span class="detail-label" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <img src="moje_sklepy.png" alt="" style="width: 24px; height: 24px; object-fit: contain; border-radius: 4px;">
+                        Karta lojalnościowa:
+                    </span>
+                    <span class="detail-value">${cartData.loyaltyCard.clientCode}</span>
+                `;
+                summaryDetails.appendChild(loyaltyRow);
+                hasDetails = true;
+            } else {
+                console.log('[CustomerDisplay Rotated] Brak karty lojalnościowej w danych:', cartData);
+            }
+
+            // Przewiń do dołu
+            itemsList.scrollTop = itemsList.scrollHeight;
+        }
+
+        // Obsługa przycisku zamknięcia
+        const closeButton = document.getElementById('close-button');
+        if (closeButton) {
+            closeButton.addEventListener('click', async () => {
+                if (window.electronAPI && window.electronAPI.closeCustomerDisplay) {
+                    try {
+                        await window.electronAPI.closeCustomerDisplay();
+                    } catch (error) {
+                        console.error('[CustomerDisplay Rotated] Błąd zamykania okna:', error);
+                    }
+                }
+            });
+        }
+
+        // === OBSŁUGA POWIADOMIENIA O KARCIE LOJALNOŚCIOWEJ ===
+        const loyaltyNotification = document.getElementById('loyalty-card-notification');
+        const loyaltyDiscountAmount = document.getElementById('loyalty-discount-amount');
+
+        function showLoyaltyNotification(discountAmount) {
+            console.log('[CustomerDisplay Rotated] 💳 Pokazuję powiadomienie o karcie lojalnościowej, rabat:', discountAmount);
+            if (loyaltyDiscountAmount) {
+                loyaltyDiscountAmount.textContent = formatPrice(discountAmount);
+            }
+            if (loyaltyNotification) {
+                loyaltyNotification.classList.add('active');
+            }
+            hideScreensaver();
+            if (window.CustomerDisplayFlyers) {
+                window.CustomerDisplayFlyers.hide();
+            }
+        }
+
+        function hideLoyaltyNotification() {
+            console.log('[CustomerDisplay Rotated] 💳 Ukrywam powiadomienie o karcie lojalnościowej');
+            if (loyaltyNotification) {
+                loyaltyNotification.classList.remove('active');
+            }
+        }
+
+        window.showLoyaltyNotification = showLoyaltyNotification;
+        window.hideLoyaltyNotification = hideLoyaltyNotification;
+
+        // Inicjalizacja
+        if (window.electronAPI) {
+            window.electronAPI.onUpdateCustomerDisplay(updateCustomerDisplay);
+            window.electronAPI.customerDisplayReady();
+            
+            if (window.electronAPI.onLoyaltyCardNotification) {
+                window.electronAPI.onLoyaltyCardNotification((data) => {
+                    console.log('[CustomerDisplay Rotated] 💳 Otrzymano powiadomienie o karcie:', data);
+                    if (data && data.show) {
+                        showLoyaltyNotification(data.discountAmount || 0);
+                    } else {
+                        hideLoyaltyNotification();
+                    }
+                });
+            }
+        }
+
+        // Aktualizacja czasu
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Załaduj ustawienia wygaszacza i uruchom wygaszacz po załadowaniu
+        (async () => {
+            await loadScreensaverSettings();
+            console.log('[CustomerDisplay Rotated] ustawienia załadowane, sprawdzam czy uruchomić wygaszacz');
+
+            // Uruchom wygaszacz po starcie jeśli koszyk jest pusty
+            setTimeout(() => {
+                const hasItems = itemsList.querySelectorAll('.cart-item').length > 0;
+                if (!hasItems) {
+                    const delay = (screensaverSettings.delayAfterTransaction || 30) * 1000;
+                    console.log('[CustomerDisplay Rotated] uruchamiam wygaszacz za', delay, 'ms (koszyk pusty)');
+                    screensaverTimeout = setTimeout(() => {
+                        // Sprawdź ponownie czy koszyk jest pusty przed pokazaniem wygaszacza
+                        const hasItemsNow = itemsList.querySelectorAll('.cart-item').length > 0;
+                        if (!hasItemsNow) {
+                            showScreensaver();
+                        }
+                    }, delay);
+                } else {
+                    console.log('[CustomerDisplay Rotated] koszyk nie jest pusty, nie uruchamiam wygaszacza');
+                }
+            }, 1000);
+        })();
+
+        // Resetuj timer przy interakcji - teraz używamy nowego systemu gazetek
+        document.addEventListener('mousemove', () => {
+            if (window.CustomerDisplayFlyers) {
+                window.CustomerDisplayFlyers.resetTimer();
+            } else {
+                resetScreensaverTimer();
+            }
+        });
+        document.addEventListener('keydown', () => {
+            if (window.CustomerDisplayFlyers) {
+                window.CustomerDisplayFlyers.resetTimer();
+            } else {
+                resetScreensaverTimer();
+            }
+        });
+        document.addEventListener('touchstart', () => {
+            if (window.CustomerDisplayFlyers) {
+                window.CustomerDisplayFlyers.resetTimer();
+            } else {
+                resetScreensaverTimer();
+            }
+        });
+
+        // Obsługa przycisku testowego gazetek
+        const testFlyerButton = document.getElementById('test-flyer-button');
+        if (testFlyerButton) {
+            testFlyerButton.addEventListener('click', () => {
+                console.log('[CustomerDisplay Rotated] 🧪 TEST BUTTON CLICKED');
+                if (window.CustomerDisplayFlyers) {
+                    if (window.CustomerDisplayFlyers.isActive()) {
+                        console.log('[CustomerDisplay Rotated] Ukrywam gazetkę');
+                        window.CustomerDisplayFlyers.hide();
+                    } else {
+                        console.log('[CustomerDisplay Rotated] Pokazuję gazetkę');
+                        if (window.CustomerDisplayFlyers.getPages().length > 0) {
+                            window.CustomerDisplayFlyers.show();
+                        } else {
+                            console.log('[CustomerDisplay Rotated] Reinicjalizacja...');
+                            window.CustomerDisplayFlyers.init();
+                        }
+                    }
+                }
+            });
+            testFlyerButton.addEventListener('mouseenter', () => {
+                testFlyerButton.style.transform = 'scale(1.1)';
+            });
+            testFlyerButton.addEventListener('mouseleave', () => {
+                testFlyerButton.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+    <!-- PDF.js dla renderowania gazetek -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+    <!-- Nowy moduł gazetek reklamowych -->
+    <script src="js/customer-display-flyers.js"></script>
+</body>
+
+</html>

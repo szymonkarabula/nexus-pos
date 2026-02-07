@@ -1,0 +1,50 @@
+===============================================
+  NEXUS POS - EUROPLATFORM
+  Pliki do testowania na komputerze z PC POS
+===============================================
+
+KROK 1: Skopiuj cały folder na komputer z PC POS
+
+KROK 2: Otwórz terminal/PowerShell w tym folderze
+
+KROK 3: Uruchom test:
+
+    python WYSLIJ_PARAGON.py
+
+KROK 4: Jeśli dostaniesz błąd 400, uruchom diagnostykę:
+
+    python debug_crypto.py
+
+    To odszyfruje błąd i pokaże co jest nie tak!
+
+KROK 5: Spróbuj wersji z poprawkami:
+
+    python WYSLIJ_PARAGON_FIXED.py
+
+===============================================
+PLIKI:
+===============================================
+
+PYTHON (dla PC POS):
+- WYSLIJ_PARAGON.py           - Wysyła testowy paragon (z szyfrowaniem)
+- WYSLIJ_PARAGON_PROSTY.py    - Wersja bez szyfrowania (test)
+- WYSLIJ_PARAGON_FIXED.py     - Wersja z poprawkami formatu
+- debug_crypto.py             - Diagnostyka klucza i odszyfrowanie błędów
+
+JAVASCRIPT (dla Node.js):
+- WYSLIJ_PARAGON.js           - Wysyła testowy paragon
+- pcpos-protocol.js           - Moduł szyfrowania i komunikacji
+- test-pcpos-protocol.js      - Testy połączenia
+
+DOKUMENTACJA:
+- PROTOKOL_*.md               - Pełna dokumentacja protokołu
+
+===============================================
+WYMAGANIA:
+===============================================
+
+- Node.js zainstalowany
+- RadServ działający (port 10443)
+- Token i klucz z PC POS (już wbudowane w skrypty)
+
+===============================================

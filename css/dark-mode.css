@@ -1,0 +1,490 @@
+/* Plik: dark-mode.css */
+
+body.dark-mode {
+    /* Kolory tła */
+    --bg-main: #1a1a2e;
+    --bg-panel: #16213e;
+    --bg-sidebar: #16213e;
+    --bg-accent-light: #2c3961;
+    --bg-numpad-panel: #202b4d;
+    --bg-numpad-keys: #2c3961;
+    --bg-numpad-func-keys: #3a4a75;
+
+    /* Kolory ramek i cieni */
+    --border-color: #3b4a70;
+    --border-color-light: #4c5a80;
+    --border-interactive: #5f6e99;
+    --border-interactive-hover: #7b8dbf;
+    --shadow-soft: 0 6px 12px rgba(0, 0, 0, 0.2);
+    --shadow-medium: 0 8px 18px rgba(0, 0, 0, 0.3);
+    --shadow-btn: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0px rgba(255, 255, 255, 0.05);
+    --shadow-btn-active: inset 0 2px 3px rgba(0, 0, 0, 0.3);
+    --shadow-focus: 0 0 0 3px rgba(0, 110, 255, 0.4);
+
+    /* Kolory tekstu */
+    --text-primary: #e0e6f0;
+    --text-secondary: #a8b4c5;
+    --text-placeholder: #7c8ba3;
+    --text-white: #ffffff;
+    --text-disabled: #63738b;
+
+    /* Kolory akcentów Nexus (mogą być dostosowane do ciemnego tła) */
+    --nexus-blue: #0088ff;
+    --nexus-blue-darker: #006ee0;
+    --nexus-blue-light: #0d284f;
+
+    --nexus-green: #00cc99;
+    --nexus-green-darker: #00a37a;
+    --nexus-green-light: #1a3a3a;
+
+    --nexus-red: #ff5c7c;
+    --nexus-red-darker: #d93d5b;
+    --nexus-red-light: #3a2a3a;
+
+    --nexus-orange: #ff9933;
+    --nexus-orange-darker: #e07a00;
+    --nexus-orange-light: #3a3a2a;
+
+    --nexus-purple: #9966ff;
+    --nexus-purple-darker: #7a4acc;
+    --nexus-purple-light: #3a2a3a;
+
+    --nexus-yellow: #ffcc00;
+    --nexus-yellow-darker: #e0b300;
+    --nexus-yellow-light: #3a3a2a;
+
+    --nexus-grey: #a8b4c5;
+    --nexus-grey-light: #3a4a75;
+
+    /* Przejścia dla tła i tekstu */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dostosowania dla elementów, które mają tło/border niezwiązane bezpośrednio z zmiennymi */
+body.dark-mode .receipt-panel-header {
+    background-color: #202b4d;
+}
+
+body.dark-mode .receipt-title {
+    background-color: #2c3961;
+}
+
+body.dark-mode .receipt-item:hover {
+    background-color: #3b4a70;
+}
+
+body.dark-mode .report-summary-table-container {
+    background-color: #16213e;
+}
+
+body.dark-mode .report-details-table th,
+body.dark-mode .report-summary-table th {
+    background-color: #2c3961;
+}
+
+body.dark-mode .report-details-table,
+body.dark-mode .vat-summary-table,
+body.dark-mode .receipt-archive-list {
+    background-color: #16213e;
+}
+
+body.dark-mode .payment-modal-dialog {
+    background: #16213e;
+}
+
+body.dark-mode .payment-modal-body input {
+    background-color: #2c3961;
+    color: var(--text-primary);
+}
+
+body.dark-mode .modal-numpad-btn.btn-action {
+    background-color: var(--bg-numpad-func-keys);
+}
+
+/* Numpad buttons in dark mode - ensure text is visible */
+body.dark-mode .numpad-btn-std {
+    background-color: var(--bg-numpad-keys);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .numpad-btn-std:hover {
+    background-color: var(--bg-numpad-func-keys);
+    color: var(--text-primary);
+}
+
+body.dark-mode .cash-denomination-button {
+    background-color: var(--bg-numpad-keys);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .report-action-group,
+body.dark-mode .setting-card-item,
+body.dark-mode .sales-analytics-section,
+body.dark-mode .report-details-section,
+body.dark-mode .backup-section,
+body.dark-mode .currency-column {
+    background-color: #16213e;
+    border-color: var(--border-color);
+}
+
+/* Cashier tile in dark mode - improved contrast */
+body.dark-mode .cashier-tile {
+    background: linear-gradient(135deg, #2c3e5a 0%, #1e2a47 100%) !important;
+    border-color: #4c5a80 !important;
+    border-width: 2px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(76, 90, 128, 0.3) !important;
+}
+
+body.dark-mode .cashier-tile:hover {
+    background: linear-gradient(135deg, #354a6b 0%, #253152 100%) !important;
+    border-color: var(--nexus-blue) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(0, 136, 255, 0.4) !important;
+}
+
+/* Cashier tile text in dark mode - improved readability */
+body.dark-mode .cashier-tile .cashier-name {
+    color: #e8f0ff !important; /* Jaśniejszy tekst dla lepszej czytelności */
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .cashier-tile .cashier-role {
+    color: #c5d4e8 !important; /* Jaśniejszy tekst drugorzędny */
+    font-weight: 500;
+}
+
+body.dark-mode .cashier-tile .cashier-avatar {
+    color: var(--nexus-blue) !important; /* Jaśniejszy kolor ikony */
+    filter: drop-shadow(0 2px 4px rgba(0, 136, 255, 0.3));
+}
+
+/* Manager role in dark mode */
+body.dark-mode .cashier-tile.manager {
+    background: linear-gradient(135deg, #3d2e24 0%, #2a1f1a 100%) !important;
+    border-left-color: var(--nexus-orange) !important;
+    border-left-width: 5px !important;
+}
+
+body.dark-mode .cashier-tile.manager:hover {
+    background: linear-gradient(135deg, #4a3629 0%, #3d2e24 100%) !important;
+}
+
+body.dark-mode .cashier-tile.manager .cashier-avatar {
+    color: var(--nexus-orange) !important;
+    filter: drop-shadow(0 2px 4px rgba(255, 153, 51, 0.4));
+}
+
+/* Active shift in dark mode */
+body.dark-mode .cashier-tile.active-shift {
+    background-color: #1a3a3a !important; /* Ciemniejsze zielone tło */
+    border-color: var(--nexus-green) !important;
+    box-shadow: 0 4px 12px rgba(0, 204, 153, 0.2), 0 0 0 2px rgba(0, 204, 153, 0.3) !important;
+}
+
+body.dark-mode .receipt-imitation {
+    background-color: #16213e;
+    border-color: #3b4a70;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+body.dark-mode .receipt-imitation::before,
+body.dark-mode .receipt-imitation::after {
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+/* Poświata koszyka w trybie ciemnym */
+body.dark-mode .receipt-panel.cart-bg-glow-blue { background-image: radial-gradient(circle at top, rgba(0, 136, 255, 0.2) 0%, transparent 60%); }
+body.dark-mode .receipt-panel.cart-bg-glow-green { background-image: radial-gradient(circle at top, rgba(0, 204, 153, 0.2) 0%, transparent 60%); }
+body.dark-mode .receipt-panel.cart-bg-glow-orange { background-image: radial-gradient(circle at top, rgba(255, 153, 51, 0.2) 0%, transparent 60%); }
+body.dark-mode .receipt-panel.cart-bg-glow-purple { background-image: radial-gradient(circle at top, rgba(153, 102, 255, 0.2) 0%, transparent 60%); }
+body.dark-mode .receipt-panel.cart-bg-glow-red { background-image: radial-gradient(circle at top, rgba(255, 92, 124, 0.2) 0%, transparent 60%); }
+body.dark-mode .receipt-panel.cart-bg-glow-grey { background-image: radial-gradient(circle at top, rgba(168, 180, 197, 0.15) 0%, transparent 60%); }
+body.dark-mode .receipt-panel.cart-bg-glow-teal { background-image: radial-gradient(circle at top, rgba(50, 205, 175, 0.2) 0%, transparent 60%); } /* Dopasowałem do nowego teal */
+
+
+/* Przycisk dodawania nowej zakładki (Parked Carts) */
+body.dark-mode .add-new-cart-btn {
+    background-color: #1a3a3a; /* Ciemniejsza wersja nexus-green-light */
+    color: #00cc99; /* Ciemniejsza wersja nexus-green-darker */
+    border-color: #00a37a; /* Ciemniejsza wersja nexus-green */
+}
+body.dark-mode .add-new-cart-btn:hover {
+    background-color: #00a37a; /* Ciemniejsza wersja nexus-green */
+    color: white;
+}
+
+/* Przycisk szybkiego dodawania produktów */
+body.dark-mode .add-new-tile-btn {
+    border-color: var(--border-interactive);
+    background-color: #2c3961; /* Ciemniejsza wersja bg-accent-light */
+    color: var(--text-secondary);
+}
+body.dark-mode .add-new-tile-btn:hover {
+    border-color: #00a37a;
+    background-color: #1a3a3a;
+    color: #00cc99;
+}
+
+/* Wskaźniki statusu w stopce sidebar */
+body.dark-mode .status-indicator.online {
+    background-color: var(--nexus-green);
+    /* Upewnij się, że animacje pulse-green i pulse-red w index.html używają rgba,
+       aby prawidłowo zmieniały się z trybem ciemnym. */
+    box-shadow: 0 0 0 0 rgba(0, 204, 153, 0.7);
+}
+body.dark-mode .status-indicator.offline {
+    background-color: var(--nexus-red);
+    box-shadow: 0 0 0 0 rgba(255, 92, 124, 0.7);
+}
+
+/* Dostosowania dla wybranych elementów w trybie ciemnym */
+body.dark-mode input[type="number"],
+body.dark-mode input[type="text"],
+body.dark-mode select {
+    background-color: var(--bg-numpad-keys); /* Dopasuj do tła klawiatury numerycznej */
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .cashier-list-table th {
+    background-color: var(--bg-accent-light);
+}
+
+body.dark-mode .cashier-list-table .current-shift-cashier-row {
+    background-color: var(--nexus-green-light) !important;
+}
+body.dark-mode .cashier-list-table .current-shift-cashier-row:hover {
+    background-color: var(--nexus-green-darker) !important; /* Ciemniejszy odcień zieleni przy najechaniu */
+    color: var(--text-white);
+}
+
+body.dark-mode .receipt-item.selected {
+    background: linear-gradient(to right, var(--nexus-orange-light) 0%, var(--bg-panel) 100%);
+}
+
+body.dark-mode .receipt-item.selected .item-name {
+    color: var(--nexus-orange); /* Jasniejszy pomarańcz dla tekstu */
+}
+
+body.dark-mode .payment-modal-amount-input {
+    background-color: var(--bg-numpad-panel);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .payment-modal-amount-input:focus {
+    background-color: var(--bg-panel);
+    box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.3);
+}
+
+/* Kolory kafelków w trybie ciemnym */
+body.dark-mode .system-tile-button.tile-color-grey {
+    background: var(--nexus-grey-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-soft);
+}
+body.dark-mode .system-tile-button.tile-color-grey i {
+    color: var(--nexus-grey);
+}
+body.dark-mode .system-tile-button.tile-color-grey:hover {
+    background-color: var(--nexus-grey);
+    border-color: var(--border-interactive-hover);
+    color: var(--text-white);
+}
+
+body.dark-mode .modal-overlay.active {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+body.dark-mode .modal-button.secondary {
+    background-color: var(--bg-numpad-func-keys);
+    color: var(--text-secondary);
+    border-color: var(--border-interactive);
+}
+body.dark-mode .modal-button.secondary:hover {
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue);
+    border-color: var(--nexus-blue-darker);
+}
+
+body.dark-mode .tx-db-detail-items .receipt-item {
+    background-color: var(--bg-panel);
+}
+
+body.dark-mode .receipt-archive-item.corrected-item {
+    background-color: var(--nexus-orange-light);
+    border-left-color: var(--nexus-orange);
+}
+
+/* Poprawki dla tła tabeli w archiwum raportów */
+body.dark-mode .cashier-list-table {
+    background-color: var(--bg-panel);
+}
+
+/* Tło dla sekcji "Tworzenie kopii zapasowej" */
+body.dark-mode .backup-section {
+    background-color: var(--bg-accent-light);
+}
+
+/* Nowy styl dla modala reszty */
+body.dark-mode .change-due-modal-overlay {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+body.dark-mode .change-modal-box {
+    background-color: var(--bg-panel);
+    background-image: radial-gradient(circle at top, hsla(217, 70%, 20%, 0.7) 0%, transparent 70%); /* Ciemna poświata dla trybu ciemnego */
+    border-color: var(--border-color);
+}
+body.dark-mode .change-modal-icon {
+    background-color: var(--nexus-green-light);
+    box-shadow: 0 4px 12px rgba(0, 204, 153, 0.2);
+}
+body.dark-mode .change-modal-close-btn {
+    color: var(--text-secondary);
+}
+body.dark-mode .change-modal-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Przyciski filtrów dla raportów i transakcji */
+body.dark-mode .report-btn.active {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4); /* Ciemniejszy cień dla aktywnego w trybie ciemnym */
+}
+
+/* Styl dla tabeli w analizach sprzedaży */
+body.dark-mode .vat-summary-table,
+body.dark-mode #product-sales-table,
+body.dark-mode #cashier-sales-table,
+body.dark-mode #payment-method-sales-table,
+body.dark-mode #category-sales-table {
+    background-color: var(--bg-panel); /* Tło dla tabel w trybie ciemnym */
+    border-color: var(--border-color);
+}/* Plik: Nexus-Pos.html, na końcu sekcji <style> */
+
+/* === NOWE STYLE DLA BAZY TOWARÓW W TRYBIE CIEMNYM === */
+body.dark-mode #view-product-db .product-list-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+body.dark-mode #view-product-db .product-list-item:hover {
+    border-color: var(--primary-color);
+    background-color: #2a3142;
+}
+body.dark-mode #view-product-db .product-details-pane {
+    background-color: #1c212e;
+    border-top-color: var(--border-color);
+}
+body.dark-mode #view-product-db .product-details-tab-btn {
+    color: var(--text-secondary);
+}
+body.dark-mode #view-product-db .product-details-tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+body.dark-mode #view-product-db .details-section-table td {
+    border-bottom-color: var(--border-color);
+}
+body.dark-mode #view-product-db .transaction-row {
+    border-bottom-color: var(--border-color);
+}
+body.dark-mode #view-product-db .transaction-icon.income {
+    background-color: rgba(46, 164, 79, 0.15);
+    color: #3fb950;
+}
+body.dark-mode #view-product-db .transaction-icon.outcome {
+    background-color: rgba(248, 81, 73, 0.15);
+    color: #f85149;
+}
+body.dark-mode #view-product-db .price-change-indicator.up {
+    color: #f85149;
+}
+body.dark-mode #view-product-db .price-change-indicator.down {
+    color: #3fb950;
+}
+body.dark-mode #view-product-db .price-extreme-badge.lowest {
+    background-color: rgba(46, 164, 79, 0.2);
+    color: #58c069;
+}
+body.dark-mode #view-product-db .price-extreme-badge.highest {
+    background-color: rgba(248, 81, 73, 0.2);
+    color: #ff7b72;
+}
+
+/* === Style dla overlay zamkniętej zmiany w trybie ciemnym === */
+body.dark-mode .sales-view-overlay {
+    /* Ciemniejsze tło dla efektu zamrożenia w trybie ciemnym */
+    background: rgba(22, 33, 62, 0.95);
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .sales-view-overlay span {
+    color: var(--text-primary);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .sales-view-overlay #overlay-clock {
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}***
+
+### **Krok 2: Dodanie Dedykowanych Styli dla Trybu Ciemnego**
+
+Teraz dodamy style, które zapewnią, że nowy widok będzie wyglądał idealnie w Twoim ciemnym motywie.
+
+**Plik do modyfikacji:** `Nexus-Pos.html`
+
+Wklej ten cały blok kodu na samym końcu sekcji `<style>`, tuż przed jej zamknięciem (`</style>`).
+
+```css
+/* Plik: Nexus-Pos.html, na końcu sekcji <style> */
+
+/* === NOWE STYLE DLA BAZY TOWARÓW W TRYBIE CIEMNYM === */
+body.dark-mode #view-product-db .product-list-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+body.dark-mode #view-product-db .product-list-item:hover {
+    border-color: var(--primary-color);
+    background-color: #2a3142;
+}
+body.dark-mode #view-product-db .product-details-pane {
+    background-color: #1c212e;
+    border-top-color: var(--border-color);
+}
+body.dark-mode #view-product-db .product-details-tab-btn {
+    color: var(--text-secondary);
+}
+body.dark-mode #view-product-db .product-details-tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+body.dark-mode #view-product-db .details-section-table td {
+    border-bottom-color: var(--border-color);
+}
+body.dark-mode #view-product-db .transaction-row {
+    border-bottom-color: var(--border-color);
+}
+body.dark-mode #view-product-db .transaction-icon.income {
+    background-color: rgba(46, 164, 79, 0.15);
+    color: #3fb950;
+}
+body.dark-mode #view-product-db .transaction-icon.outcome {
+    background-color: rgba(248, 81, 73, 0.15);
+    color: #f85149;
+}
+body.dark-mode #view-product-db .price-change-indicator.up {
+    color: #f85149;
+}
+body.dark-mode #view-product-db .price-change-indicator.down {
+    color: #3fb950;
+}
+body.dark-mode #view-product-db .price-extreme-badge.lowest {
+    background-color: rgba(46, 164, 79, 0.2);
+    color: #58c069;
+}
+body.dark-mode #view-product-db .price-extreme-badge.highest {
+    background-color: rgba(248, 81, 73, 0.2);
+    color: #ff7b72;
+}

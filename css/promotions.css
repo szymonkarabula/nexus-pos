@@ -1,0 +1,52 @@
+/* =============================================
+   PROMOTIONS STYLES
+   Style dla promocji i rabatów
+   ============================================= */
+
+/* Style dla listy promocji w modalu */
+#promo-items-list-container .placeholder {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-placeholder);
+    font-style: italic;
+}
+
+.promo-list-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color-light);
+}
+.promo-list-item:last-child {
+    border-bottom: none;
+}
+
+.promo-list-item .item-icon {
+    font-size: 1.5rem;
+    color: var(--nexus-blue);
+    width: 30px;
+    text-align: center;
+}
+.promo-list-item .item-icon.custom {
+    color: var(--nexus-purple);
+}
+
+.promo-list-item .item-details {
+    flex-grow: 1;
+}
+.promo-list-item .item-details .item-name {
+    font-weight: 600;
+}
+.promo-list-item .item-details .item-price {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+}
+
+.promo-list-item .item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+

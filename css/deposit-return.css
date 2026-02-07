@@ -1,0 +1,319 @@
+/**
+ * ================================================
+ * STYLE: Modal Zwrotu Kaucji
+ * ================================================
+ * Nowoczesne style dla modala zwrotu kaucji
+ */
+
+/* Główny kontener modala */
+.deposit-return-modal-content {
+    padding: 0;
+}
+
+.deposit-return-modal-content .modal-content-section {
+    padding: 1rem;
+    margin-bottom: 0;
+}
+
+.deposit-return-modal-content .modal-content-section:not(:last-child) {
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+.deposit-return-modal-content .modal-content-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.3rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.deposit-return-modal-content .modal-content-section h4 i {
+    color: var(--nexus-blue);
+    font-size: 0.95rem;
+}
+
+.deposit-return-modal-content .section-description {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.6rem 0;
+}
+
+/* Siatka kafelków kaucji - podobna do quick products */
+.deposit-tiles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    justify-content: center;
+}
+
+/* Kafelek kaucji - podobny do quick product tiles */
+.deposit-tile {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 12px;
+    background-image: linear-gradient(160deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2), inset 0 -2px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.2);
+    overflow: hidden;
+    color: var(--text-white);
+}
+
+
+.deposit-tile:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 12px rgba(40, 60, 100, 0.15), inset 0 -2px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3);
+    filter: saturate(1.1) brightness(1.12);
+}
+
+.deposit-tile.selected {
+    background-image: linear-gradient(160deg, var(--nexus-green) 0%, var(--nexus-green-darker) 100%);
+    box-shadow: 0 6px 16px rgba(0, 179, 122, 0.3), inset 0 -2px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.deposit-tile.selected .deposit-tile-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Ikona w kafelku - podobna do quick products */
+.deposit-tile-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.15s ease-out;
+    display: block;
+    z-index: 1;
+}
+
+.deposit-tile-icon i {
+    color: var(--text-white);
+}
+
+/* Zawartość kafelka - podobna do quick products */
+.deposit-tile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    text-align: center;
+    width: 100%;
+}
+
+.deposit-name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.2;
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 3.6em;
+    text-align: center;
+    z-index: 1;
+}
+
+.deposit-price {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    opacity: 0.9;
+    color: var(--text-white);
+    margin-top: 0.4rem;
+    z-index: 1;
+}
+
+/* Checkmark dla zaznaczonego kafelka */
+.deposit-tile-check {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s ease-out;
+    z-index: 10;
+}
+
+.deposit-tile.selected .deposit-tile-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.deposit-tile-check i {
+    color: var(--nexus-green-darker);
+    font-size: 0.6rem;
+}
+
+/* Typy kaucji - kolory gradientów */
+.deposit-tile.beer-type {
+    background-image: linear-gradient(160deg, var(--nexus-orange) 0%, #d96d0f 100%);
+}
+
+.deposit-tile.beer-type.selected {
+    background-image: linear-gradient(160deg, var(--nexus-green) 0%, var(--nexus-green-darker) 100%);
+}
+
+.deposit-tile.beverage-type {
+    background-image: linear-gradient(160deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+}
+
+.deposit-tile.beverage-type.selected {
+    background-image: linear-gradient(160deg, var(--nexus-green) 0%, var(--nexus-green-darker) 100%);
+}
+
+/* Sekcja ilości */
+.quantity-input-wrapper {
+    margin-top: 0.5rem;
+}
+
+.quantity-input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    border: 2px solid var(--border-color-light);
+    border-radius: var(--border-radius-base);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    transition: all 0.2s ease-out;
+}
+
+.quantity-input:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.1);
+}
+
+.quantity-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* Sekcja numpada */
+.deposit-return-modal-content .numpad-section {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color-light);
+}
+
+/* ============================================
+   NIP MODAL - Style
+   ============================================ */
+
+.nip-input-wrapper {
+    margin: 0.5rem 0 0;
+}
+
+.nip-input-wrapper input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    text-align: center;
+    letter-spacing: 0.15em;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.nip-input-wrapper input:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.12);
+}
+
+.nip-input-wrapper input::placeholder {
+    color: var(--text-placeholder);
+    letter-spacing: normal;
+    font-weight: 400;
+}
+
+/* Style dla cash-operation-modal z deposit */
+.cash-operation-modal .cash-operation-main {
+    gap: 0.75rem;
+    padding: 0;
+}
+
+.cash-operation-modal .deposit-tiles-grid {
+    margin-top: 0.5rem;
+}
+
+.cash-operation-modal .modal-content-section {
+    padding: 0.6rem 0.75rem;
+}
+
+.cash-operation-modal .modal-content-section:first-child {
+    padding-top: 0.75rem;
+}
+
+.cash-operation-modal .modal-content-section:last-of-type {
+    padding-bottom: 0.5rem;
+}
+
+.cash-operation-modal .modal-content-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.2rem 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cash-operation-modal .modal-content-section h4 i {
+    color: var(--nexus-blue);
+    font-size: 0.85rem;
+}
+
+.cash-operation-modal .section-description {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.4rem 0;
+    line-height: 1.3;
+}
+
+.cash-operation-modal .quantity-input-wrapper {
+    margin-top: 0.3rem;
+}
+
+.cash-operation-modal .cash-operation-actions {
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    gap: 0.75rem;
+}
+
+.cash-operation-modal .cash-op-action-tile {
+    min-height: 60px;
+    padding: 0.75rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+/* Animacja dla zaznaczonego kafelka */
+.deposit-tile:active {
+    transform: translateY(0px) scale(1);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+    filter: brightness(0.9);
+}
+

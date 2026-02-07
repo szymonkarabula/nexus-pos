@@ -1,0 +1,112 @@
+/* ==========================================================================
+   CURRENCY.CSS - Kursy walut, modal walut
+   ========================================================================== */
+
+/* === Currency Grid Container === */
+.currency-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+/* === Currency Column === */
+.currency-column {
+    padding: 1rem 1.2rem;
+}
+
+.currency-column h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 1.05rem;
+    color: var(--nexus-blue-darker);
+    margin: 0 0 1rem 0;
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 0.75rem;
+}
+
+/* === Manual Rate Input === */
+.manual-rate-input {
+    margin-bottom: 0.75rem;
+}
+
+.manual-rate-input label {
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.manual-rate-input input {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+}
+
+/* === Rate Info Line === */
+.rate-info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.rate-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.rate-value {
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+
+/* === Merged Line (Margin Input) === */
+.merged-line {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color-light);
+}
+
+.merged-line .rate-label {
+    grid-column: 1 / 2;
+}
+
+.merged-line .margin-input {
+    grid-column: 2 / 3;
+    width: 60px;
+    padding: 0.4rem 0.6rem !important;
+    font-size: 0.95rem !important;
+    justify-self: start;
+}
+
+.merged-line .final-rate-inline {
+    grid-column: 3 / 4;
+    text-align: right;
+    justify-self: end;
+}
+
+/* === Final Rate Inline === */
+.final-rate-inline span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1;
+}
+
+.final-rate-inline strong {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--nexus-green-darker);
+    font-family: var(--font-mono);
+    line-height: 1.2;
+}
+
+/* === Tile Color Yellow === */
+.tile-color-yellow {
+    background-image: linear-gradient(160deg, var(--nexus-yellow) 0%, #e6a200 100%);
+}
+

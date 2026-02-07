@@ -1,0 +1,17 @@
+{
+  "crypto_key": "69DE9C1C50822996A23129F512FE47789094EA0287963710C046F31B06A29A3C",
+  "location_data": {
+    "address": {
+      "building": "1",
+      "city": "Sochaczew",
+      "local": null,
+      "postOffice": null,
+      "postalCode": "96-500",
+      "street": "ul. Trojanowska"
+    },
+    "fullName": "Marta Karabuła DELIKATESY",
+    "shortName": "Marta Karabuła DELIKATESY"
+  },
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIwODU1NzM0ODYsImlhdCI6MTc3MDA1Mzg4NSwiaXNzIjoiY29tcC1jaSIsIm1wdWlkIjoiNzM3ODgzNzk3MDg0MDAwMzY0OTkwMDI3In0.ZkjvmGXAgPMqgGR6DkDwAgbJZLQ8z-pUZR4A8TD-RCw",
+  "mpuid": "737883797084000364990027"
+}

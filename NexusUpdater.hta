@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="MSThemeCompatible" content="Yes">
+    <title>NEXUS POS Updater</title>
+    <HTA:APPLICATION
+        ID="NexusUpdater"
+        APPLICATIONNAME="NEXUS POS Updater"
+        BORDER="thin"
+        BORDERSTYLE="normal"
+        CAPTION="yes"
+        ICON="updater.ico"
+        MAXIMIZEBUTTON="no"
+        MINIMIZEBUTTON="yes"
+        SHOWINTASKBAR="yes"
+        SINGLEINSTANCE="yes"
+        SYSMENU="yes"
+        VERSION="3.0"
+        WINDOWSTATE="normal"
+        SCROLL="no"
+        INNERBORDER="no"
+        SELECTION="no"
+    />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #333;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 0;
+            box-shadow: 0 0 0;
+            padding: 0;
+            max-width: 100%;
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            max-width: 100%;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #718096;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            color: #667eea;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .status-box {
+            background: #f7fafc;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .status-box.success {
+            border-left-color: #48bb78;
+            background: #f0fff4;
+        }
+        
+        .status-box.error {
+            border-left-color: #f56565;
+            background: #fff5f5;
+        }
+        
+        .status-box.warning {
+            border-left-color: #ed8936;
+            background: #fffaf0;
+        }
+        
+        .status-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #1a202c;
+        }
+        
+        .status-text {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .progress-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .progress-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        
+        .progress-label {
+            font-size: 15px;
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .progress-info {
+            font-size: 13px;
+            color: #718096;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .versions-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .version-item {
+            padding: 18px 20px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .version-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .version-item.latest {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+        
+        .version-item.current {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+        
+        .version-info {
+            flex: 1;
+        }
+        
+        .version-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 5px;
+        }
+        
+        .version-date {
+            font-size: 13px;
+            color: #718096;
+        }
+        
+        .version-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .badge-latest {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .badge-current {
+            background: #667eea;
+            color: white;
+        }
+        
+        .log-container {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            height: 250px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            margin: 20px 0;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .log-entry {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        
+        .log-entry.info { color: #90cdf4; }
+        .log-entry.success { color: #68d391; }
+        .log-entry.error { color: #fc8181; }
+        .log-entry.warning { color: #fbbf24; }
+        
+        .button-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-primary:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer {
+            background: #f7fafc;
+            padding: 15px;
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 NEXUS POS Updater</h1>
+            <p>Automatyczna aktualizacja systemu</p>
+        </div>
+        
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('latest')">Najnowsza wersja</button>
+                <button class="tab" onclick="switchTab('history')">Historia wersji</button>
+            </div>
+            
+            <div id="tabLatest" class="tab-content active">
+                <div id="statusBox" class="status-box">
+                    <div id="statusTitle" class="status-title">Status</div>
+                    <div id="statusText" class="status-text">Gotowy do sprawdzenia aktualizacji</div>
+                </div>
+                
+                <div id="downloadProgressSection" class="progress-section hidden">
+                    <div class="progress-section-title">📥 Pobieranie</div>
+                    <div class="progress-label">
+                        <span id="downloadProgressLabel">Pobieranie...</span>
+                        <span class="progress-info" id="downloadProgressInfo">0 MB / 0 MB</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="downloadProgressFill" class="progress-fill">0%</div>
+                    </div>
+                </div>
+                
+                <div id="installProgressSection" class="progress-section hidden">
+                    <div class="progress-section-title">⚙️ Instalacja</div>
+                    <div class="progress-label">
+                        <span id="installProgressLabel">Instalowanie...</span>
+                        <span class="progress-info" id="installProgressInfo">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="installProgressFill" class="progress-fill">0%</div>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <button id="btnCheck" class="btn-primary" onclick="checkForUpdates()">🔍 Sprawdź aktualizacje</button>
+                    <button id="btnDownload" class="btn-primary hidden" onclick="downloadAndInstall()">⬇️ Pobierz i zainstaluj</button>
+                    <button id="btnClose" class="btn-secondary" onclick="window.close()">✕ Zamknij</button>
+                </div>
+            </div>
+            
+            <div id="tabHistory" class="tab-content">
+                <div class="status-box">
+                    <div class="status-title">Historia wersji</div>
+                    <div class="status-text">Wybierz wersję do pobrania</div>
+                </div>
+                
+                <div id="versionsList" class="versions-list">
+                    <div style="text-align: center; padding: 40px; color: #718096;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">⏳</div>
+                        <div>Ładowanie listy wersji...</div>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <button class="btn-outline" onclick="loadVersionsHistory()">🔄 Odśwież listę</button>
+                    <button class="btn-secondary" onclick="switchTab('latest')">← Powrót</button>
+                </div>
+            </div>
+            
+            <div class="log-container" id="logContainer">
+                <div class="log-entry info">[System] NEXUS POS Updater v3.0 uruchomiony</div>
+                <div class="log-entry info">[System] Oczekiwanie na akcję użytkownika...</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Updater v3.0 | NEXUS POS
+        </div>
+    </div>
+    
+    <script language="VBScript">
+        Dim updateUrl, tempDir
+        updateUrl = "https://pobieranie-88ff1.web.app/updates/"
+        tempDir = CreateObject("WScript.Shell").ExpandEnvironmentStrings("%TEMP%") & "\nexus-pos-update"
+        
+        Sub Window_OnLoad
+            Dim fso
+            Set fso = CreateObject("Scripting.FileSystemObject")
+            If Not fso.FolderExists(tempDir) Then
+                fso.CreateFolder tempDir
+            End If
+        End Sub
+    </script>
+    
+    <script language="JavaScript">
+        var updateUrl = "https://pobieranie-88ff1.web.app/updates/";
+        var tempDir = (new ActiveXObject("WScript.Shell")).ExpandEnvironmentStrings("%TEMP%") + "\\nexus-pos-update";
+        var installerFile = null;
+        var currentVersion = "6.1.138";
+        var latestVersion = null;
+        var allVersions = [];
+        var downloadSize = 0;
+        
+        function addLog(message, type) {
+            type = type || "info";
+            var logContainer = document.getElementById("logContainer");
+            var entry = document.createElement("div");
+            entry.className = "log-entry " + type;
+            var timestamp = new Date().toLocaleTimeString();
+            entry.innerHTML = "[" + timestamp + "] " + message;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function setStatus(title, text, type) {
+            type = type || "";
+            var statusBox = document.getElementById("statusBox");
+            var statusTitle = document.getElementById("statusTitle");
+            var statusText = document.getElementById("statusText");
+            
+            if (statusBox) {
+                statusBox.className = "status-box " + type;
+            }
+            if (statusTitle) statusTitle.innerHTML = title;
+            if (statusText) statusText.innerHTML = text;
+        }
+        
+        function showDownloadProgress(show) {
+            var section = document.getElementById("downloadProgressSection");
+            if (section) section.style.display = show ? "block" : "none";
+        }
+        
+        function showInstallProgress(show) {
+            var section = document.getElementById("installProgressSection");
+            if (section) section.style.display = show ? "block" : "none";
+        }
+        
+        function setDownloadProgress(percent, label, info) {
+            var fill = document.getElementById("downloadProgressFill");
+            var labelEl = document.getElementById("downloadProgressLabel");
+            var infoEl = document.getElementById("downloadProgressInfo");
+            
+            if (fill) {
+                fill.style.width = percent + "%";
+                fill.innerHTML = percent + "%";
+            }
+            if (labelEl && label) labelEl.innerHTML = label;
+            if (infoEl && info) infoEl.innerHTML = info;
+        }
+        
+        function setInstallProgress(percent, label) {
+            var fill = document.getElementById("installProgressFill");
+            var labelEl = document.getElementById("installProgressLabel");
+            var infoEl = document.getElementById("installProgressInfo");
+            
+            if (fill) {
+                fill.style.width = percent + "%";
+                fill.innerHTML = percent + "%";
+            }
+            if (labelEl && label) labelEl.innerHTML = label;
+            if (infoEl) infoEl.innerHTML = percent + "%";
+        }
+        
+        function switchTab(tabName) {
+            var tabs = document.getElementsByClassName("tab");
+            for (var i = 0; i < tabs.length; i++) {
+                var className = tabs[i].className;
+                if (className.indexOf("active") >= 0) {
+                    tabs[i].className = className.replace(/\s*active\s*/g, " ").replace(/^\s+|\s+$/g, "");
+                }
+            }
+            
+            var contents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contents.length; i++) {
+                var className = contents[i].className;
+                if (className.indexOf("active") >= 0) {
+                    contents[i].className = className.replace(/\s*active\s*/g, " ").replace(/^\s+|\s+$/g, "");
+                }
+            }
+            
+            if (tabName === "latest") {
+                var tab0 = document.getElementsByClassName("tab")[0];
+                var latestTab = document.getElementById("tabLatest");
+                if (tab0) tab0.className = (tab0.className + " active").replace(/^\s+|\s+$/g, "");
+                if (latestTab) latestTab.className = (latestTab.className + " active").replace(/^\s+|\s+$/g, "");
+            } else if (tabName === "history") {
+                var tabs = document.getElementsByClassName("tab");
+                var historyTab = document.getElementById("tabHistory");
+                if (tabs.length > 1) tabs[1].className = (tabs[1].className + " active").replace(/^\s+|\s+$/g, "");
+                if (historyTab) historyTab.className = (historyTab.className + " active").replace(/^\s+|\s+$/g, "");
+                loadVersionsHistory();
+            }
+        }
+        
+        function formatBytes(bytes) {
+            if (bytes === 0) return "0 B";
+            var k = 1024;
+            var sizes = ["B", "KB", "MB", "GB"];
+            var i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + " " + sizes[i];
+        }
+        
+        function formatDate(dateString) {
+            try {
+                var date = new Date(dateString);
+                return date.toLocaleDateString("pl-PL", { year: "numeric", month: "long", day: "numeric" });
+            } catch(e) {
+                return dateString;
+            }
+        }
+        
+        function loadVersionsHistory() {
+            addLog("Pobieranie listy dostępnych wersji...", "info");
+            var versionsList = document.getElementById("versionsList");
+            versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #718096;"><div style="font-size: 48px; margin-bottom: 15px;">⏳</div><div>Ładowanie...</div></div>';
+            
+            var shell = new ActiveXObject("WScript.Shell");
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            var psScript = tempDir + "\\get_versions.ps1";
+            
+            var psContent = "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;\r\n";
+            psContent += "try {\r\n";
+            psContent += "    $response = Invoke-WebRequest -Uri '" + updateUrl + "versions.json' -UseBasicParsing;\r\n";
+            psContent += "    $json = $response.Content | ConvertFrom-Json;\r\n";
+            psContent += "    $json.versions | ForEach-Object { Write-Output ($_.version + '|' + $_.filename + '|' + $_.releaseDate + '|' + $_.sizeBytes) }\r\n";
+            psContent += "} catch {\r\n";
+            psContent += "    Write-Output 'ERROR:' + $_.Exception.Message\r\n";
+            psContent += "}\r\n";
+            
+            var file = fso.CreateTextFile(psScript, true);
+            file.Write(psContent);
+            file.Close();
+            
+            setTimeout(function() {
+                try {
+                    var result = shell.Exec('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + psScript + '"');
+                    var maxWait = 30;
+                    var waited = 0;
+                    
+                    while (result.Status == 0 && waited < maxWait) {
+                        window.setTimeout(function(){}, 100);
+                        waited++;
+                    }
+                    
+                    var output = "";
+                    while (!result.StdOut.AtEndOfStream) {
+                        output += result.StdOut.ReadLine() + "\r\n";
+                    }
+                    
+                    if (output.indexOf("ERROR:") === 0) {
+                        versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #f56565;"><div style="font-size: 48px; margin-bottom: 15px;">❌</div><div>Błąd podczas pobierania listy wersji</div></div>';
+                        addLog("Błąd: " + output, "error");
+                    } else {
+                        var lines = output.split("\r\n").filter(function(line) { return line.trim() !== "" && line.indexOf("ERROR:") !== 0; });
+                        allVersions = [];
+                        
+                        for (var i = 0; i < lines.length; i++) {
+                            var parts = lines[i].split("|");
+                            if (parts.length >= 4) {
+                                allVersions.push({
+                                    version: parts[0],
+                                    filename: parts[1],
+                                    releaseDate: parts[2],
+                                    sizeBytes: parseInt(parts[3]) || 0
+                                });
+                            }
+                        }
+                        
+                        renderVersionsList();
+                    }
+                    
+                    try {
+                        if (fso.FileExists(psScript)) fso.DeleteFile(psScript);
+                    } catch(e) {}
+                } catch(e) {
+                    versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #f56565;"><div style="font-size: 48px; margin-bottom: 15px;">❌</div><div>Błąd: ' + e.message + '</div></div>';
+                    addLog("Błąd: " + e.message, "error");
+                }
+            }, 100);
+        }
+        
+        function renderVersionsList() {
+            var versionsList = document.getElementById("versionsList");
+            
+            if (allVersions.length === 0) {
+                versionsList.innerHTML = '<div style="text-align: center; padding: 40px; color: #718096;"><div style="font-size: 48px; margin-bottom: 15px;">📦</div><div>Brak dostępnych wersji</div></div>';
+                return;
+            }
+            
+            var html = "";
+            for (var i = 0; i < allVersions.length; i++) {
+                var v = allVersions[i];
+                var isLatest = i === 0;
+                var isCurrent = v.version === currentVersion;
+                var itemClass = "version-item";
+                if (isLatest) itemClass += " latest";
+                if (isCurrent) itemClass += " current";
+                
+                html += '<div class="' + itemClass + '" onclick="downloadVersion(\'' + v.version + '\', \'' + v.filename + '\')">';
+                html += '<div class="version-info">';
+                html += '<div class="version-number">v' + v.version + '</div>';
+                html += '<div class="version-date">📅 ' + formatDate(v.releaseDate) + '</div>';
+                if (v.sizeBytes > 0) {
+                    html += '<div class="version-date">💾 ' + formatBytes(v.sizeBytes) + '</div>';
+                }
+                html += '</div>';
+                html += '<div>';
+                if (isLatest) html += '<span class="version-badge badge-latest">Najnowsza</span>';
+                if (isCurrent) html += '<span class="version-badge badge-current">Obecna</span>';
+                html += '</div>';
+                html += '</div>';
+            }
+            
+            versionsList.innerHTML = html;
+            addLog("Załadowano " + allVersions.length + " wersji", "success");
+        }
+        
+        function downloadVersion(version, filename) {
+            if (confirm("Czy na pewno chcesz pobrać i zainstalować wersję " + version + "?")) {
+                latestVersion = version;
+                installerFile = filename;
+                switchTab("latest");
+                setTimeout(function() {
+                    downloadAndInstall();
+                }, 300);
+            }
+        }
+        
+        function checkForUpdates() {
+            addLog("Sprawdzanie dostępnych aktualizacji...", "info");
+            setStatus("Sprawdzanie...", "Łączenie z serwerem aktualizacji...", "");
+            var btnCheck = document.getElementById("btnCheck");
+            btnCheck.disabled = true;
+            showDownloadProgress(false);
+            showInstallProgress(false);
+            
+            var shell = new ActiveXObject("WScript.Shell");
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            var psScript = tempDir + "\\check_update.ps1";
+            
+            var psContent = "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;\r\n";
+            psContent += "$response = Invoke-WebRequest -Uri '" + updateUrl + "latest.yml' -UseBasicParsing;\r\n";
+            psContent += "$content = $response.Content;\r\n";
+            psContent += "if ($content -match 'version:\\s*([\\d.]+)') { Write-Output $matches[1] }\r\n";
+            psContent += "if ($content -match 'path:\\s*([^\\r\\n]+)') { Write-Output $matches[1].Trim() }\r\n";
+            
+            var file = fso.CreateTextFile(psScript, true);
+            file.Write(psContent);
+            file.Close();
+            
+            setTimeout(function() {
+                try {
+                    var result = shell.Exec('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + psScript + '"');
+                    var maxWait = 30;
+                    var waited = 0;
+                    
+                    while (result.Status == 0 && waited < maxWait) {
+                        window.setTimeout(function(){}, 100);
+                        waited++;
+                    }
+                    
+                    var output = "";
+                    while (!result.StdOut.AtEndOfStream) {
+                        output += result.StdOut.ReadLine() + "\r\n";
+                    }
+                    
+                    var lines = [];
+                    var tempLines = output.split("\r\n");
+                    for (var i = 0; i < tempLines.length; i++) {
+                        var trimmed = tempLines[i].replace(/^\s+|\s+$/g, "");
+                        if (trimmed !== "") {
+                            lines.push(trimmed);
+                        }
+                    }
+                    
+                    if (lines.length >= 2) {
+                        latestVersion = lines[0];
+                        installerFile = lines[1];
+                        
+                        addLog("Znaleziona wersja: " + latestVersion, "success");
+                        addLog("Plik instalatora: " + installerFile, "info");
+                        
+                        if (latestVersion !== currentVersion) {
+                            setStatus("Dostępna aktualizacja!", "Znaleziono nową wersję " + latestVersion + " (obecna: " + currentVersion + ")", "warning");
+                            document.getElementById("btnDownload").className = "btn-primary";
+                            document.getElementById("btnDownload").style.display = "block";
+                            document.getElementById("btnCheck").style.display = "none";
+                        } else {
+                            setStatus("Aplikacja jest aktualna", "Masz już najnowszą wersję " + currentVersion, "success");
+                        }
+                    } else {
+                        addLog("Błąd podczas sprawdzania aktualizacji", "error");
+                        setStatus("Błąd", "Nie udało się sprawdzić aktualizacji", "error");
+                    }
+                    
+                    try {
+                        if (fso.FileExists(psScript)) fso.DeleteFile(psScript);
+                    } catch(e) {}
+                    
+                    btnCheck.disabled = false;
+                } catch(e) {
+                    addLog("Błąd: " + e.message, "error");
+                    setStatus("Błąd", "Nie udało się sprawdzić aktualizacji", "error");
+                    btnCheck.disabled = false;
+                }
+            }, 100);
+        }
+        
+        function downloadAndInstall() {
+            if (!installerFile) {
+                addLog("Błąd: Brak informacji o pliku do pobrania", "error");
+                return;
+            }
+            
+            addLog("Rozpoczynam pobieranie instalatora...", "info");
+            setStatus("Pobieranie...", "Pobieranie " + installerFile, "");
+            var btnDownload = document.getElementById("btnDownload");
+            btnDownload.disabled = true;
+            showDownloadProgress(true);
+            showInstallProgress(false);
+            setDownloadProgress(0, "Pobieranie...", "0 MB / 0 MB");
+            
+            var shell = new ActiveXObject("WScript.Shell");
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            var psScript = tempDir + "\\download.ps1";
+            var installerPath = tempDir + "\\" + installerFile;
+            
+            var psContent = "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;\r\n";
+            psContent += "$ProgressPreference = 'SilentlyContinue';\r\n";
+            psContent += "$url = '" + updateUrl + "' + '" + installerFile.replace(/ /g, "%20") + "';\r\n";
+            psContent += "$outFile = '" + installerPath.replace(/\\/g, "\\\\") + "';\r\n";
+            psContent += "try {\r\n";
+            psContent += "    $headResponse = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing;\r\n";
+            psContent += "    $totalSize = [int]$headResponse.Headers['Content-Length'];\r\n";
+            psContent += "    Write-Host 'SIZE:' + $totalSize;\r\n";
+            psContent += "    $response = Invoke-WebRequest -Uri $url -OutFile $outFile;\r\n";
+            psContent += "    Write-Host 'SUCCESS';\r\n";
+            psContent += "    exit 0;\r\n";
+            psContent += "} catch {\r\n";
+            psContent += "    Write-Host 'ERROR:' + $_.Exception.Message;\r\n";
+            psContent += "    exit 1;\r\n";
+            psContent += "}\r\n";
+            
+            var file = fso.CreateTextFile(psScript, true);
+            file.Write(psContent);
+            file.Close();
+            
+            var progress = 0;
+            var progressInterval = window.setInterval(function() {
+                progress += 1.5;
+                if (progress < 95) {
+                    var downloadedMB = (progress / 100) * (downloadSize / (1024 * 1024));
+                    var totalMB = downloadSize / (1024 * 1024);
+                    setDownloadProgress(progress, "Pobieranie...", Math.round(downloadedMB) + " MB / " + Math.round(totalMB) + " MB");
+                }
+            }, 150);
+            
+            setTimeout(function() {
+                try {
+                    var result = shell.Exec('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + psScript + '"');
+                    var maxWait = 600;
+                    var waited = 0;
+                    
+                    while (result.Status == 0 && waited < maxWait) {
+                        window.setTimeout(function(){}, 100);
+                        waited++;
+                    }
+                    
+                    window.clearInterval(progressInterval);
+                    
+                    var output = "";
+                    while (!result.StdOut.AtEndOfStream) {
+                        output += result.StdOut.ReadLine() + "\r\n";
+                    }
+                    
+                    if (output.indexOf("SIZE:") >= 0) {
+                        var sizeMatch = output.match(/SIZE:(\d+)/);
+                        if (sizeMatch) {
+                            downloadSize = parseInt(sizeMatch[1]);
+                        }
+                    }
+                    
+                    var exitCode = result.ExitCode;
+                    
+                    if (output.indexOf("SUCCESS") >= 0 || (exitCode === 0 && fso.FileExists(installerPath))) {
+                        setDownloadProgress(100, "Pobrano pomyślnie!", formatBytes(downloadSize));
+                        addLog("Plik pobrany pomyślnie: " + formatBytes(downloadSize), "success");
+                        
+                        showDownloadProgress(false);
+                        showInstallProgress(true);
+                        addLog("Uruchamianie instalatora...", "info");
+                        setStatus("Instalowanie...", "Instalowanie NEXUS POS " + latestVersion, "");
+                        setInstallProgress(0, "Instalowanie...");
+                        
+                        shell.Run('"' + installerPath + '" /S', 0, false);
+                        
+                        var installProgress = 0;
+                        var installInterval = window.setInterval(function() {
+                            installProgress += 2;
+                            if (installProgress <= 100) {
+                                setInstallProgress(installProgress, "Instalowanie...");
+                            }
+                        }, 100);
+                        
+                        window.setTimeout(function() {
+                            window.clearInterval(installInterval);
+                            setInstallProgress(100, "Instalacja zakończona!");
+                            setStatus("Instalacja zakończona!", "NEXUS POS " + latestVersion + " został zainstalowany", "success");
+                            addLog("Instalacja zakończona pomyślnie!", "success");
+                            showInstallProgress(false);
+                            btnDownload.style.display = "none";
+                            document.getElementById("btnCheck").style.display = "block";
+                        }, 5000);
+                    } else {
+                        setDownloadProgress(0, "", "");
+                        setStatus("Błąd pobierania", "Nie udało się pobrać instalatora", "error");
+                        addLog("Błąd podczas pobierania pliku", "error");
+                        showDownloadProgress(false);
+                        btnDownload.disabled = false;
+                    }
+                    
+                    try {
+                        if (fso.FileExists(psScript)) fso.DeleteFile(psScript);
+                    } catch(e) {}
+                } catch(e) {
+                    window.clearInterval(progressInterval);
+                    addLog("Błąd: " + e.message, "error");
+                    setStatus("Błąd", "Nie udało się pobrać pliku", "error");
+                    showDownloadProgress(false);
+                    btnDownload.disabled = false;
+                }
+            }, 100);
+        }
+        
+        window.onload = function() {
+            window.setTimeout(function() {
+                addLog("Automatyczne sprawdzanie aktualizacji...", "info");
+                checkForUpdates();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

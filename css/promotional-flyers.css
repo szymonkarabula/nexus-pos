@@ -1,0 +1,347 @@
+/* ================================================
+   MODUŁ: Gazetki Reklamowe
+   ================================================ */
+
+.promotional-flyers-container {
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.flyers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.flyers-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.flyers-header h3 i {
+    color: var(--accent-neon-blue);
+}
+
+.flyers-enable-toggle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.flyers-add-button {
+    background: linear-gradient(135deg, var(--accent-neon-blue), var(--accent-purple));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-base, 8px);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.flyers-add-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+}
+
+.flyers-add-button:active {
+    transform: translateY(0);
+}
+
+.flyers-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.flyer-card {
+    background: var(--bg-accent-light, rgba(255, 255, 255, 0.05));
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: var(--border-radius-base, 8px);
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.flyer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.flyer-card.active {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 20px rgba(46, 213, 115, 0.2);
+}
+
+.flyer-card.disabled {
+    opacity: 0.5;
+}
+
+.flyer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.flyer-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    flex: 1;
+}
+
+.flyer-status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.flyer-status-badge.active {
+    background: var(--accent-green);
+    color: white;
+}
+
+.flyer-status-badge.scheduled {
+    background: var(--accent-neon-blue);
+    color: white;
+}
+
+.flyer-status-badge.expired {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.flyer-card-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-base, 8px);
+}
+
+.flyer-date-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.flyer-date-row i {
+    color: var(--accent-neon-blue);
+    width: 16px;
+}
+
+.flyer-card-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.flyer-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.flyer-info-item i {
+    color: var(--accent-purple);
+}
+
+.flyer-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.flyer-action-btn {
+    flex: 1;
+    padding: 0.5rem;
+    border: none;
+    border-radius: var(--border-radius-base, 8px);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+
+.flyer-action-btn.preview {
+    background: var(--accent-neon-blue);
+    color: white;
+}
+
+.flyer-action-btn.preview:hover {
+    background: var(--accent-blue-hover);
+}
+
+.flyer-action-btn.edit {
+    background: var(--accent-purple);
+    color: white;
+}
+
+.flyer-action-btn.edit:hover {
+    opacity: 0.8;
+}
+
+.flyer-action-btn.delete {
+    background: var(--accent-red);
+    color: white;
+}
+
+.flyer-action-btn.delete:hover {
+    background: var(--accent-red-hover);
+}
+
+.flyer-action-btn.toggle {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.flyer-action-btn.toggle:hover {
+    opacity: 0.8;
+}
+
+.flyers-empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+}
+
+.flyers-empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+.flyers-empty-state h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.flyers-empty-state p {
+    font-size: 0.9rem;
+}
+
+/* Modal wgrywania gazetki */
+.flyer-upload-modal {
+    padding: 1.5rem;
+}
+
+.flyer-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.flyer-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.flyer-form-group input[type="text"],
+.flyer-form-group input[type="date"] {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--bg-accent-light, rgba(255, 255, 255, 0.05));
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: var(--border-radius-base, 8px);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.flyer-form-group input[type="text"]:focus,
+.flyer-form-group input[type="date"]:focus {
+    outline: none;
+    border-color: var(--accent-neon-blue);
+    box-shadow: 0 0 10px rgba(74, 158, 255, 0.2);
+}
+
+.flyer-upload-area {
+    border: 2px dashed var(--border-color, rgba(255, 255, 255, 0.2));
+    border-radius: var(--border-radius-base, 8px);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.flyer-upload-area:hover {
+    border-color: var(--accent-neon-blue);
+    background: var(--bg-accent-light, rgba(255, 255, 255, 0.05));
+}
+
+.flyer-upload-area.has-file {
+    border-color: var(--accent-green);
+    background: rgba(46, 213, 115, 0.1);
+}
+
+.flyer-upload-icon {
+    font-size: 3rem;
+    color: var(--accent-neon-blue);
+    margin-bottom: 1rem;
+}
+
+.flyer-upload-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.flyer-upload-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.flyer-file-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-accent-light);
+    border-radius: var(--border-radius-base, 8px);
+}
+
+.flyer-file-info i {
+    font-size: 2rem;
+    color: var(--accent-green);
+}
+
+.flyer-file-details {
+    text-align: left;
+}
+
+.flyer-file-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.flyer-file-size {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}

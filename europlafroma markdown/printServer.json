@@ -1,0 +1,141 @@
+// Plik: printServer.js
+
+const express = require('express');
+const cors = require('cors'); // <-- DODAJ TĘ LINIĘ
+const receiptModule = require('./NOVITUS_FISCALCOMMANDS/receipt_module.js');
+const receiptPrinter = require('./backend/paragon_niefiskalny.js');
+const reportPrinter = require('./backend/raporty_niefiskalne.js');
+let serverInstance = null;
+const app = express();
+app.use(cors()); // <-- DODAJ TĘ LINIĘ
+app.use(express.json({ limit: '10mb' }));
+
+const requestBuffer = [];
+const MAX_BUFFER_SIZE = 50;
+function logToBuffer(logEntry) {
+    requestBuffer.unshift(logEntry);
+    if (requestBuffer.length > MAX_BUFFER_SIZE) {
+        requestBuffer.length = MAX_BUFFER_SIZE;
+    }
+}
+
+let hostSettings = {};
+
+// Endpoint do drukowania paragonów fiskalnych (Z NOWYMI LOGAMI)
+app.post('/print-fiscal-receipt', async (req, res) => {
+    const startTime = new Date();
+    const { transaction } = req.body;
+    
+    // ---> LOG 1: Potwierdzenie otrzymania żądania <---
+    console.log(`[PrintServer] OTRZYMANO żądanie wydruku od Gościa. Kasjer: ${transaction?.cashierName || 'B/D'}, Kwota: ${transaction?.totalAmount || 'B/D'}`);
+
+    if (!transaction) {
+    return res.status(400).json({ success: false, error: 'Brak obiektu transakcji w żądaniu.' });
+}
+if (!hostSettings || !hostSettings.fiscal?.fiscalPrinter) {
+    // Ten błąd teraz dokładnie powie, że serwer nie ma skonfigurowanej drukarki
+    return res.status(500).json({ success: false, error: 'Serwer Gospodarza nie ma załadowanych lub skonfigurowanych ustawień drukarki fiskalnej.' });
+}
+
+    try {
+        const result = await receiptModule.printFiscalReceipt(transaction, hostSettings);
+        
+        if (result.success) {
+            logToBuffer({
+                timestamp: startTime,
+                success: true,
+                cashier: transaction.cashierName,
+                total: transaction.totalAmount,
+                fiscalNumber: result.fiscalReceiptNumber
+            });
+            res.json({ success: true, fiscalReceiptNumber: result.fiscalReceiptNumber });
+        } else {
+            throw new Error(result.error);
+        }
+    } catch (error) {
+        // ---> LOG 2: Potwierdzenie błędu PO otrzymaniu żądania <---
+        console.error(`[PrintServer] BŁĄD: Otrzymano żądanie od Gościa, ale wystąpił problem podczas przetwarzania: ${error.message}`);
+        
+        logToBuffer({
+            timestamp: startTime,
+            success: false,
+            cashier: transaction.cashierName,
+            total: transaction.totalAmount,
+            error: error.message
+        });
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+// Reszta pliku bez zmian
+app.get('/ping', (req, res) => {
+    res.json({ success: true, message: 'NEXUS POS Host is online.' });
+});
+
+app.get('/buffer-history', (req, res) => {
+    res.json({ success: true, history: requestBuffer });
+});
+
+// Plik: printServer.js
+
+// === POCZĄTEK NOWEGO BLOKU: Endpoint do drukowania niefiskalnego ===
+app.post('/print-non-fiscal', async (req, res) => {
+    const startTime = new Date();
+    const printData = req.body;
+
+    if (!printData || !hostSettings || !db) {
+        return res.status(400).json({ success: false, error: 'Brakujące dane lub serwer nie został poprawnie zainicjalizowany.' });
+    }
+
+    try {
+        let result;
+        if (printData.type) { // To jest raport
+            // Dla raportów musimy ręcznie obsłużyć licznik
+            let currentCounter = counters.get();
+            currentCounter++;
+            counters.set(currentCounter);
+            db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run('receiptCounter', currentCounter);
+            
+            // Wywołujemy oryginalny moduł, który zajmie się drukowaniem
+            reportPrinter(printData, hostSettings); // Zakładając, że reportPrinter jest funkcją, a nie obiektem
+            result = { success: true };
+        } else { // To jest paragon
+            // Moduł paragonu sam zarządza licznikami, więc przekazujemy mu referencje
+            result = await receiptPrinter.print(printData, db, {
+                receiptCounter: counters.get(),
+                setReceiptCounter: counters.set
+            });
+        }
+        
+        if (result.success) {
+            res.json({ success: true });
+        } else {
+            throw new Error(result.error);
+        }
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+function start(config) {
+    if (serverInstance) stop();
+    
+    // Inicjalizujemy zmienne modułu
+    hostSettings = config.settings;
+    db = config.dbInstance;
+    counters = config.counters;
+
+    serverInstance = app.listen(config.port, '0.0.0.0', () => {
+        console.log(`[PrintServer] Gospodarz aktywny. Nasłuchuje na porcie ${config.port}.`);
+    });
+}
+function stop() {
+    if (serverInstance) {
+        serverInstance.close(() => {
+            console.log('[PrintServer] Serwer wydruku zatrzymany.');
+            serverInstance = null;
+        });
+    }
+}
+
+module.exports = { start, stop };

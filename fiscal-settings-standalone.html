@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ustawienia Fiskalne</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self';">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #f8faff; --bg-panel: #ffffff; --bg-accent-light: #edf3fb;
+            --border-color: #e6eaf0; --border-color-light: #eef2f7; --border-interactive: #cbd5e1;
+            --text-primary: #050a14; --text-secondary: #57657e; --text-white: #ffffff;
+            --nexus-blue: #006eff; --nexus-blue-darker: #0058d9; --nexus-blue-light: #e6f0ff;
+            --nexus-green: #00b37a; --nexus-green-darker: #009463; --nexus-green-light: #e0f8f0;
+            --nexus-red: #f03a5a; --nexus-red-darker: #d02845; --nexus-red-light: #fcebec;
+            --nexus-grey: #63738b; --nexus-grey-light: #f1f3f6;
+            --font-main: 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+            --border-radius-base: 9px;
+            --transition-speed: 0.09s;
+            --shadow-btn: 0 2px 4px rgba(60, 80, 130, 0.07), inset 0 1px 0px rgba(255,255,255,0.7);
+            --shadow-medium: 0 8px 18px rgba(60, 80, 130, 0.08);
+        }
+        body { font-family: var(--font-main); background-color: var(--bg-main); color: var(--text-primary); margin: 0; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; }
+        .container { max-width: 600px; margin: 0 auto; background-color: var(--bg-panel); border-radius: var(--border-radius-base); box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 30px; border: 1px solid var(--border-color); }
+        h2 { font-size: 1.8rem; font-weight: 700; color: var(--nexus-blue-darker); margin-bottom: 20px; display: flex; align-items: center; gap: 0.8em;}
+        h2 i { font-size: 1.5rem; }
+        .section { background-color: var(--bg-accent-light); padding: 20px; border-radius: var(--border-radius-base); border: 1px solid var(--border-color-light); margin-bottom: 20px; }
+        .section h3 { font-size: 1.2rem; color: var(--nexus-blue); margin-bottom: 15px; display: flex; align-items: center; gap: 0.6em; }
+        .section h3 i { font-size: 1em; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+        select, input[type="checkbox"], p { margin-bottom: 15px; }
+        select { width: 100%; padding: 10px; border: 1px solid var(--border-interactive); border-radius: var(--border-radius-base); background-color: var(--bg-panel); font-size: 1rem; color: var(--text-primary); transition: border-color var(--transition-speed); }
+        select:focus { border-color: var(--nexus-blue); outline: none; box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.2); }
+        .toggle-switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--nexus-grey); transition: .4s; border-radius: 28px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--nexus-green); }
+        input:focus-visible + .slider { box-shadow: 0 0 1px var(--nexus-green); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .fiscal-toggle-wrapper { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .status-text { font-weight: 700; font-size: 1rem; }
+        .status-text.active { color: var(--nexus-green-darker); }
+        .status-text.inactive { color: var(--nexus-red-darker); }
+        .payment-methods-grid { display: flex; flex-wrap: wrap; gap: 15px; }
+        .payment-methods-grid label { display: flex; align-items: center; gap: 8px; margin-bottom: 0; cursor: pointer; }
+        .actions-bar { margin-top: 30px; display: flex; justify-content: flex-end; gap: 10px; }
+        .modal-button { padding: 10px 20px; border: none; border-radius: var(--border-radius-base); font-weight: 600; cursor: pointer; transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed); }
+        .modal-button.primary { background-color: var(--nexus-blue); color: var(--text-white); }
+        .modal-button.primary:hover { background-color: var(--nexus-blue-darker); transform: translateY(-1px); box-shadow: var(--shadow-medium); }
+        .modal-button.secondary { background-color: var(--nexus-grey-light); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .modal-button.secondary:hover { background-color: var(--nexus-grey); color: var(--text-white); transform: translateY(-1px); box-shadow: var(--shadow-medium); }
+        p.info { font-size: 0.85rem; color: var(--text-secondary); margin-top: -10px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-receipt"></i> Ustawienia Fiskalne</h2>
+
+        <div class="section">
+            <h3><i class="fas fa-power-off"></i> Główny Status</h3>
+            <div class="fiscal-toggle-wrapper">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="fiscal-mode-enabled-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span id="fiscal-mode-status-text" class="status-text inactive">Tryb fiskalny jest wyłączony</span>
+            </div>
+            <p class="info">Gdy ta opcja jest włączona, wybrane poniżej płatności będą rejestrowane na drukarce fiskalnej.</p>
+        </div>
+
+        <div class="section">
+            <h3><i class="fas fa-link"></i> Drukarka i Komunikacja</h3>
+            <label for="fiscal-printer-select">Wybierz port COM drukarki fiskalnej:</label>
+            <select id="fiscal-printer-select">
+                <option value="">-- Skanowanie portów... --</option>
+            </select>
+            <p class="info">Upewnij się, że wybrany port COM odpowiada Twojej drukarce fiskalnej i nie jest używany przez inne programy.</p>
+        </div>
+
+        <div class="section">
+            <h3><i class="fas fa-coins"></i> Fiskalizowane Metody Płatności</h3>
+            <div class="payment-methods-grid">
+                <label><input type="checkbox" id="method-cash"> Gotówka</label>
+                <label><input type="checkbox" id="method-card"> Karta</label>
+                <label><input type="checkbox" id="method-eur"> EURO</label>
+                <label><input type="checkbox" id="method-usd"> USD</label>
+            </div>
+            <p class="info">Wybierz, które metody płatności mają być rejestrowane na drukarce fiskalnej po włączeniu trybu fiskalnego.</p>
+        </div>
+
+        <div class="actions-bar">
+            <button id="cancel-settings" class="modal-button secondary">Anuluj</button>
+            <button id="save-settings" class="modal-button primary">Zapisz Ustawienia</button>
+        </div>
+    </div>
+
+    <script>
+        const DOM_ELEMENTS = {
+            fiscalModeToggle: document.getElementById('fiscal-mode-enabled-toggle'),
+            fiscalModeStatusText: document.getElementById('fiscal-mode-status-text'),
+            fiscalPrinterSelect: document.getElementById('fiscal-printer-select'),
+            methodCash: document.getElementById('method-cash'),
+            methodCard: document.getElementById('method-card'),
+            methodEur: document.getElementById('method-eur'),
+            methodUsd: document.getElementById('method-usd'),
+            saveButton: document.getElementById('save-settings'),
+            cancelButton: document.getElementById('cancel-settings'),
+        };
+
+        let currentSettings = {};
+
+        async function loadSettings() {
+            try {
+                // Pobieramy pełne ustawienia aplikacji
+                const appSettings = await window.electronAPI.getSettings();
+                // Interesuje nas tylko część 'fiscal'
+                currentSettings = appSettings.fiscal || { 
+                    enabled: false, 
+                    fiscalPrinter: null, 
+                    fiscalMethods: { cash: true, card: true, eur: false, usd: false } 
+                };
+                
+                DOM_ELEMENTS.fiscalModeToggle.checked = currentSettings.enabled;
+                updateFiscalModeStatusText();
+
+                DOM_ELEMENTS.fiscalPrinterSelect.value = currentSettings.fiscalPrinter;
+
+                DOM_ELEMENTS.methodCash.checked = currentSettings.fiscalMethods.cash;
+                DOM_ELEMENTS.methodCard.checked = currentSettings.fiscalMethods.card;
+                DOM_ELEMENTS.methodEur.checked = currentSettings.fiscalMethods.eur;
+                DOM_ELEMENTS.methodUsd.checked = currentSettings.fiscalMethods.usd;
+                
+                await populateFiscalPrinterList();
+
+            } catch (error) {
+                console.error("Failed to load fiscal settings:", error);
+                alert("Nie udało się załadować ustawień fiskalnych: " + error.message);
+            }
+        }
+
+        async function populateFiscalPrinterList() {
+            DOM_ELEMENTS.fiscalPrinterSelect.innerHTML = '<option value="">Skanowanie portów COM...</option>';
+            DOM_ELEMENTS.fiscalPrinterSelect.disabled = true;
+            try {
+                const availablePorts = await window.electronAPI.scanSerialPorts();
+                DOM_ELEMENTS.fiscalPrinterSelect.innerHTML = '<option value="">-- Wybierz drukarkę fiskalną --</option>';
+                if (availablePorts.length > 0) {
+                    availablePorts.forEach(port => {
+                        const option = document.createElement('option');
+                        option.value = port.path;
+                        option.textContent = port.manufacturer ? `${port.path} (${port.manufacturer})` : port.path;
+                        if (port.path === currentSettings.fiscalPrinter) option.selected = true;
+                        DOM_ELEMENTS.fiscalPrinterSelect.appendChild(option);
+                    });
+                    DOM_ELEMENTS.fiscalPrinterSelect.disabled = false;
+                } else {
+                    DOM_ELEMENTS.fiscalPrinterSelect.innerHTML = '<option value="">-- Nie wykryto portów COM --</option>';
+                }
+            } catch (error) {
+                console.error("Error scanning serial ports:", error);
+                DOM_ELEMENTS.fiscalPrinterSelect.innerHTML = '<option value="">-- Błąd skanowania --</option>';
+            }
+        }
+
+        function updateFiscalModeStatusText() {
+            if (DOM_ELEMENTS.fiscalModeToggle.checked) {
+                DOM_ELEMENTS.fiscalModeStatusText.textContent = "Tryb fiskalny jest włączony";
+                DOM_ELEMENTS.fiscalModeStatusText.classList.remove('inactive');
+                DOM_ELEMENTS.fiscalModeStatusText.classList.add('active');
+            } else {
+                DOM_ELEMENTS.fiscalModeStatusText.textContent = "Tryb fiskalny jest wyłączony";
+                DOM_ELEMENTS.fiscalModeStatusText.classList.remove('active');
+                DOM_ELEMENTS.fiscalModeStatusText.classList.add('inactive');
+            }
+        }
+
+        async function saveSettings() {
+            const newFiscalSettings = {
+                enabled: DOM_ELEMENTS.fiscalModeToggle.checked,
+                fiscalPrinter: DOM_ELEMENTS.fiscalPrinterSelect.value,
+                fiscalMethods: {
+                    cash: DOM_ELEMENTS.methodCash.checked,
+                    card: DOM_ELEMENTS.methodCard.checked,
+                    eur: DOM_ELEMENTS.methodEur.checked,
+                    usd: DOM_ELEMENTS.methodUsd.checked,
+                }
+            };
+            try {
+                await window.electronAPI.saveFiscalSettingsStandalone(newFiscalSettings);
+                window.close(); // Zamknij okno po pomyślnym zapisie
+            } catch (error) {
+                console.error("Failed to save fiscal settings:", error);
+                alert("Nie udało się zapisać ustawień fiskalnych: " + error.message);
+            }
+        }
+
+        // Event Listeners
+        DOM_ELEMENTS.fiscalModeToggle.addEventListener('change', updateFiscalModeStatusText);
+        DOM_ELEMENTS.saveButton.addEventListener('click', saveSettings);
+        DOM_ELEMENTS.cancelButton.addEventListener('click', () => window.close());
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', loadSettings);
+    </script>
+</body>
+</html>

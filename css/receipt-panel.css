@@ -1,0 +1,642 @@
+/* ==========================================================================
+   RECEIPT-PANEL.CSS - Panel paragonu, koszyk, zakładki
+   ========================================================================== */
+
+/* === Cashier Info & Clock === */
+.receipt-cashier-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.receipt-cashier-info .info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.receipt-cashier-info .info-item i {
+    color: var(--nexus-blue);
+    font-size: 0.9rem;
+}
+
+.receipt-cashier-info .info-item span {
+    color: var(--text-primary);
+}
+
+/* Clock styling */
+.receipt-cashier-info .info-item:last-child span {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* === Receipt Panel === */
+.receipt-panel {
+    flex-basis: var(--receipt-panel-width, 48%);
+    min-width: 360px;
+    border-radius: var(--border-radius-xl);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === Receipt Panel Header === */
+.receipt-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fbfcfe;
+    flex-wrap: nowrap;
+    min-height: 55px;
+    gap: 0.6rem;
+}
+
+.receipt-header-buttons-wrap {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.receipt-new-sale-btn,
+.receipt-clear-btn {
+    flex-shrink: 1;
+    flex-grow: 0;
+    min-width: auto;
+    height: 38px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--shadow-btn);
+    border: none;
+    transition: all 0.15s ease-out;
+    transform: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.receipt-new-sale-btn {
+    background-color: var(--nexus-blue);
+    color: white;
+}
+
+.receipt-new-sale-btn:hover:not(:disabled) {
+    background-color: var(--nexus-blue-darker);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.receipt-clear-btn {
+    background-color: var(--nexus-red);
+    color: white;
+}
+
+.receipt-clear-btn:hover:not(:disabled) {
+    background-color: var(--nexus-red-darker);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.receipt-new-sale-btn i,
+.receipt-clear-btn i {
+    font-size: 0.9em;
+    margin-right: 0.4em;
+}
+
+.receipt-new-sale-btn:disabled,
+.receipt-clear-btn:disabled {
+    background-color: var(--nexus-grey-light);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border-color);
+}
+
+/* === Cashier Info === */
+.cashier-datetime-info {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: right;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-left: 0.8rem;
+}
+
+.cashier-datetime-info .cashier-name {
+    font-weight: 600;
+}
+
+/* === Cart Tabs === */
+.cart-tabs-container {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    background-color: var(--bg-accent-light);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.cart-tabs-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* === Cart Tab === */
+.cart-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 1.8rem;
+    min-width: 180px;
+    flex: 1 1 250px;
+    max-width: 350px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Gdy jest tylko jeden koszyk - rozszerz go */
+.cart-tabs-container .cart-tab:only-of-type {
+    flex: 1 1 100%;
+    max-width: 400px;
+}
+
+.cart-tab:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--nexus-blue);
+}
+
+.cart-tab.active {
+    background-image: linear-gradient(160deg, var(--nexus-blue) 0%, var(--nexus-blue-darker) 100%);
+    border-color: var(--nexus-blue-darker);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.25);
+}
+
+.cart-tab.active .cart-tab-name,
+.cart-tab.active .cart-tab-total {
+    color: white;
+}
+
+.cart-tab-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.cart-tab-total {
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    opacity: 0.9;
+    line-height: 1;
+    margin-top: 0.15rem;
+    color: var(--text-secondary);
+}
+
+.cart-tab.active .cart-tab-name,
+.cart-tab.active .cart-tab-total {
+    color: white;
+    opacity: 1;
+}
+
+/* === Cart Tab Close Button === */
+.cart-tab-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    padding: 0;
+    line-height: 1;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: all 0.15s;
+    opacity: 0;
+}
+
+.cart-tab:hover .cart-tab-close-btn {
+    opacity: 0.8;
+}
+
+.cart-tab .cart-tab-close-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.cart-tab:not(.active) .cart-tab-close-btn {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text-secondary);
+}
+
+.cart-tab:not(.active) .cart-tab-close-btn:hover {
+    background: var(--nexus-red);
+    color: white;
+}
+
+/* === Parked Carts States === */
+.receipt-panel.has-parked-carts .cart-tabs-container {
+    display: flex;
+}
+
+.receipt-panel.has-parked-carts #receipt-title-text {
+    display: none;
+}
+
+/* === Receipt Panel Shift Closed State === */
+.receipt-panel .receipt-placeholder {
+    position: relative;
+    z-index: 11;
+}
+
+/* === OPTYMALIZACJA: Czerwony koszyk tylko gdy są produkty, nie gdy jest pusty === */
+/* Gdy koszyk jest pusty, nawet jeśli zmiana jest zamknięta, pokazujemy normalny kolor */
+.receipt-panel.shift-closed-state.cart-empty .receipt-placeholder {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.receipt-panel.shift-closed-state.cart-empty .receipt-placeholder i {
+    font-size: 3rem;
+    color: var(--nexus-blue);
+    opacity: 0.6;
+    margin-bottom: 0.8rem;
+}
+
+/* Czerwony kolor tylko gdy są produkty w koszyku i zmiana jest zamknięta */
+.receipt-panel.shift-closed-state:not(.cart-empty) .receipt-placeholder {
+    color: var(--nexus-red-darker);
+    font-weight: 600;
+}
+
+.receipt-panel.shift-closed-state:not(.cart-empty) .receipt-placeholder i {
+    font-size: 3rem;
+    color: var(--nexus-red);
+    opacity: 0.8;
+    margin-bottom: 0.8rem;
+}
+
+/* === Receipt Panel Background Glows === */
+.receipt-panel.cart-bg-glow-blue {
+    background-image: radial-gradient(circle at top, rgba(0, 110, 255, 0.2) 0%, transparent 60%);
+}
+
+.receipt-panel.cart-bg-glow-green {
+    background-image: radial-gradient(circle at top, rgba(0, 179, 122, 0.2) 0%, transparent 60%);
+}
+
+.receipt-panel.cart-bg-glow-orange {
+    background-image: radial-gradient(circle at top, rgba(255, 120, 0, 0.2) 0%, transparent 60%);
+}
+
+.receipt-panel.cart-bg-glow-purple {
+    background-image: radial-gradient(circle at top, rgba(112, 51, 240, 0.2) 0%, transparent 60%);
+}
+
+.receipt-panel.cart-bg-glow-red {
+    background-image: radial-gradient(circle at top, rgba(240, 58, 90, 0.2) 0%, transparent 60%);
+}
+
+.receipt-panel.cart-bg-glow-grey {
+    background-image: radial-gradient(circle at top, rgba(99, 115, 139, 0.15) 0%, transparent 60%);
+}
+
+.receipt-panel.cart-bg-glow-teal {
+    background-image: radial-gradient(circle at top, rgba(32, 201, 151, 0.2) 0%, transparent 60%);
+}
+
+/* === Add New Cart Button === */
+.add-new-cart-btn {
+    background-color: var(--nexus-green-light);
+    color: var(--nexus-green-darker);
+    border: 1px dashed var(--nexus-green);
+    border-radius: var(--border-radius-base);
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: all 0.2s ease-out;
+    box-shadow: 0 2px 4px rgba(0, 179, 122, 0.15);
+}
+
+.add-new-cart-btn:hover {
+    background-color: var(--nexus-green);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 179, 122, 0.25);
+}
+
+/* === Cart Background Glows === */
+.cart-bg-glow-orange {
+    background-image: radial-gradient(circle at top, rgba(255, 120, 0, 0.2) 0%, rgba(255, 255, 255, 0) 60%);
+}
+
+.cart-bg-glow-purple {
+    background-image: radial-gradient(circle at top, rgba(112, 51, 240, 0.2) 0%, rgba(255, 255, 255, 0) 60%);
+}
+
+.cart-bg-glow-red {
+    background-image: radial-gradient(circle at top, rgba(240, 58, 90, 0.2) 0%, rgba(255, 255, 255, 0) 60%);
+}
+
+.cart-bg-glow-grey {
+    background-image: radial-gradient(circle at top, rgba(99, 115, 139, 0.15) 0%, rgba(255, 255, 255, 0) 60%);
+}
+
+/* === Receipt Title === */
+.receipt-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    text-align: center;
+    border-bottom: 1px dashed var(--border-color-light);
+    min-height: 74px;
+    position: relative;
+    background-color: var(--bg-accent-light);
+}
+
+#receipt-title-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--nexus-blue);
+    letter-spacing: 0.8px;
+    transition: opacity 0.2s;
+}
+
+/* === Receipt Items Container === */
+.receipt-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0.6rem 0;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.receipt-placeholder {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text-placeholder);
+    font-size: 0.9rem;
+}
+
+/* === Receipt Item === */
+.receipt-item {
+    display: flex;
+    align-items: center;
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--border-radius-base);
+    border: 1px solid transparent;
+    border-left: 1px solid transparent;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.receipt-item:hover {
+    background-color: var(--bg-accent-light);
+    border-color: var(--border-color-light);
+}
+
+.receipt-item.selected {
+    background: linear-gradient(to right, var(--nexus-orange-light) 0%, #ffffff 100%);
+    border-left-color: var(--nexus-orange);
+    box-shadow: 0 2px 8px rgba(255, 120, 0, 0.1);
+}
+
+.receipt-item.selected .item-name {
+    font-weight: 700;
+    color: var(--nexus-orange-darker);
+}
+
+/* === Receipt Item Price === */
+.receipt-item-price-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 105px;
+    text-align: right;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+}
+
+.receipt-item-price-wrap .current-price-display {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.receipt-item-price-wrap .original-price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    line-height: 1;
+    margin-top: 0.2em;
+}
+
+.receipt-item-price-wrap .original-price {
+    font-size: 1.05em;
+    color: var(--text-placeholder);
+    text-decoration: line-through;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.receipt-item-price-wrap .modification-info {
+    font-size: 0.85em;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.receipt-item-price-wrap .modification-info.discount {
+    color: var(--nexus-green-darker);
+}
+
+.receipt-item-price-wrap .modification-info.surcharge {
+    color: var(--nexus-red-darker);
+}
+
+/* Badge dla darmowych sztuk przy promocji */
+.receipt-item-price-wrap .modification-info .free-items-badge {
+    background: rgba(0, 179, 122, 0.15);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    margin-left: 0.4em;
+}
+
+/* === Receipt Item Details === */
+.receipt-item-details-and-qty {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+}
+
+.receipt-item-details-and-qty .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+}
+
+.receipt-item-details-and-qty .item-name {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* === Receipt Item Qty Buttons === */
+.receipt-item-qty-btn {
+    background: none;
+    border: none;
+    color: var(--nexus-blue);
+    cursor: pointer;
+    font-size: 1.5em;
+    padding: 0.4em 0.5em;
+    line-height: 1;
+    border-radius: 50%;
+    transition: background-color 0.1s, color 0.1s, transform 0.1s;
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.receipt-item-qty-btn:hover {
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+}
+
+.receipt-item-qty-btn:active {
+    transform: scale(0.92);
+}
+
+.receipt-item-minus-btn {
+    color: var(--nexus-orange);
+}
+
+.receipt-item-minus-btn:hover {
+    color: var(--nexus-orange-darker);
+    background-color: var(--nexus-orange-light);
+}
+
+/* === Receipt Summary === */
+.receipt-summary-section {
+    margin-top: auto;
+    padding: 1.5rem 1rem 1rem 1rem;
+    border-top: 2px solid var(--border-color);
+    position: sticky;
+    bottom: 0;
+    flex-shrink: 0;
+    background-color: var(--bg-panel);
+    z-index: 20;
+}
+
+.grand-total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.grand-total-line .label {
+    color: var(--nexus-green-darker);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.grand-total-line .value {
+    color: var(--nexus-green-darker);
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+}
+
+/* === Info Summary Line === */
+.info-summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--border-color-light);
+    color: var(--text-secondary);
+}
+
+.info-summary-line .mods-container {
+    display: flex;
+    gap: 0.8em;
+}
+
+.info-summary-line .nip-info {
+    text-align: right;
+}
+
+.info-summary-line .nip-info strong {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.info-summary-line .discount-total {
+    color: var(--nexus-green-darker);
+}
+
+.info-summary-line .discount-total strong,
+.info-summary-line .surcharge-total strong {
+    font-weight: 700;
+}
+
+.info-summary-line .surcharge-total {
+    color: var(--nexus-red-darker);
+}

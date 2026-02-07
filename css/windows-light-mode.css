@@ -1,0 +1,135 @@
+/*
+ * ===================================================================
+ * === MOTYW JASNY (METALICZNO-SZARY) DLA NEXUS POS ===
+ * ===================================================================
+ * Aby aktywować, dodaj klasę .windows-theme do tagu <body>
+ */
+
+body.windows-theme {
+    /*
+     * KROK 1: Redefinicja globalnych zmiennych kolorystycznych.
+     * Zastępujemy jaskrawe biele i niebieskawe szarości bardziej
+     * neutralną, "metalową" paletą.
+    */
+    --bg-main: #D4D0C8; /* Klasyczne tło Windows 2000/98 */
+    --bg-panel: #F0F0F0; /* Bardzo jasny szary dla paneli */
+    --bg-sidebar: #EAEAEA; /* Nieco ciemniejszy sidebar dla kontrastu */
+    --bg-accent-light: #E1E1E1; /* Akcenty i tła podświetleń */
+    --bg-numpad-panel: #DCDCDC; /* Tło panelu klawiatury */
+    --bg-numpad-keys: #F5F5F5; /* Tło przycisków klawiatury */
+    --bg-numpad-func-keys: #DADADA; /* Ciemniejsze tło dla przycisków funkcyjnych */
+
+    --border-color: #B0B0B0; /* Ciemniejsza ramka główna */
+    --border-color-light: #CCCCCC; /* Jaśniejsza ramka dla separatorów */
+    --border-interactive: #999999; /* Ramka dla inputów */
+    --border-interactive-hover: #555555;
+
+    --text-primary: #1a1a1a; /* Ciemny, prawie czarny tekst */
+    --text-secondary: #595959; /* Ciemnoszary dla drugorzędnego tekstu */
+    --text-placeholder: #8c8c8c;
+
+    /*
+     * KROK 2: Redefinicja cieni na bardziej subtelne i szare,
+     * aby pasowały do nowej palety.
+    */
+    --shadow-soft: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 6px 12px rgba(0, 0, 0, 0.1);
+    --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    --shadow-btn-active: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+    --shadow-focus: 0 0 0 3px rgba(0, 90, 210, 0.3); /* Pozostawiamy niebieską poświatę dla fokusu dla czytelności */
+
+    /* Kolory akcji (niebieski, zielony etc.) pozostają bez zmian, aby zachować
+       wizualne wskazówki dla użytkownika co do funkcji przycisków. */
+}
+
+/*
+ * KROK 3: Nadpisanie konkretnych stylów, aby uzyskać
+ * bardziej "klasyczny" wygląd, tam gdzie same zmienne nie wystarczą.
+ */
+
+/* Klasyczny, "wypukły" wygląd przycisków numerycznych */
+body.windows-theme .numpad-btn-std {
+    background-color: #E1E1E1;
+    border: 1px solid #888888;
+    border-style: solid;
+    border-color: #F0F0F0 #7B7B7B #7B7B7B #F0F0F0; /* Efekt 3D: jasny top/left, ciemny bottom/right */
+    box-shadow: none; /* Usuwamy nowoczesny cień */
+    color: var(--text-primary);
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.7); /* Subtelny cień pod tekstem */
+}
+
+body.windows-theme .numpad-btn-std:hover {
+    background-color: #E8E8E8;
+    border-color: #F5F5F5 #6A6A6A #6A6A6A #F5F5F5;
+    box-shadow: none;
+    transform: none; /* Wyłączamy animację unoszenia */
+}
+
+body.windows-theme .numpad-btn-std:active {
+    background-color: #D6D6D6;
+    border-color: #7B7B7B #F0F0F0 #F0F0F0 #7B7B7B; /* Efekt "wciśnięcia" */
+    box-shadow: none;
+    transform: none;
+}
+
+/* Przyciski funkcyjne na numpadzie (Ilość, Kod, etc.) */
+/* Pozostawiamy je z gradientami, aby były czytelne, ale możemy zmienić efekt :hover */
+body.windows-theme .numpad-btn-std.btn-std-func:hover {
+    filter: brightness(1.1); /* Zamiast zmiany cienia, lekko rozjaśniamy przycisk */
+    transform: translateY(-1px); /* Pozostawiamy delikatne uniesienie */
+}
+
+/* Bardziej stonowany wygląd zakładek */
+body.windows-theme .tab-nav-button {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+body.windows-theme .tab-nav-button:hover {
+    background-color: #E5E5E5;
+    color: var(--text-primary);
+}
+
+body.windows-theme .tab-nav-button.active {
+    background-color: #F0F0F0;
+    border-bottom-color: var(--nexus-blue);
+    font-weight: 700;
+}
+
+/* Dostosowanie wyglądu modali */
+body.windows-theme .modal-base {
+    border: 1px solid #AAAAAA;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+body.windows-theme .modal-actions {
+    background-color: #EAEAEA;
+    border-top: 1px solid #CBCBCB;
+}
+
+/* Lekkie dostosowanie przycisków w modalach */
+body.windows-theme .modal-button.secondary {
+    background-color: #DADADA;
+    border-color: #B0B0B0;
+    color: var(--text-secondary);
+}
+
+body.windows-theme .modal-button.secondary:hover {
+    background-color: #CFCFCF;
+    border-color: #999999;
+    color: var(--text-primary);
+}
+
+/* Dostosowanie wyglądu paska bocznego */
+body.windows-theme .sidebar-nav {
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.07);
+}
+
+body.windows-theme .sidebar-nav-item a:hover {
+    background-color: #E1E1E1; /* Bardziej szare podświetlenie */
+    color: var(--nexus-blue);
+}
+
+body.windows-theme .sidebar-nav-item.active a {
+    background-color: #E1E1E1;
+}

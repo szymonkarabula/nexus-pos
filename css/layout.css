@@ -1,0 +1,579 @@
+/* ==========================================================================
+   LAYOUT.CSS - Sidebar, Main Content Area, Views
+   ========================================================================== */
+
+/* === Sidebar Navigation === */
+.sidebar-nav {
+    width: 235px;
+    height: 100%;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0;
+    box-shadow: 0 6px 18px rgba(60, 80, 130, 0.06);
+    z-index: 100;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-header .logo-text {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: var(--nexus-blue);
+    margin-bottom: 0.2rem;
+    letter-spacing: -0.8px;
+}
+
+.sidebar-header .store-name {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.sidebar-navigation {
+    flex-grow: 1;
+    list-style: none;
+    padding: 0 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.sidebar-nav-item a {
+    display: flex;
+    align-items: center;
+    padding: 0.95rem 1.3rem;
+    margin-bottom: 0.5rem;
+    border-radius: var(--border-radius-base);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-left: 4px solid transparent;
+    background-color: transparent;
+    position: relative;
+}
+
+.sidebar-nav-item a i {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    color: var(--nexus-grey);
+    transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.sidebar-nav-item a:hover {
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+    transform: translateX(3px);
+}
+
+.sidebar-nav-item a:hover i {
+    color: var(--nexus-blue);
+    transform: scale(1.1);
+}
+
+.sidebar-nav-item.active a {
+    background-color: var(--nexus-blue-light);
+    color: var(--nexus-blue-darker);
+    border-left-color: var(--nexus-blue);
+    font-weight: 700;
+}
+
+.sidebar-nav-item.active a i {
+    color: var(--nexus-blue);
+}
+
+.sidebar-footer {
+    padding: 1rem 1.3rem;
+    font-size: 0.8rem;
+    color: var(--text-placeholder);
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    margin: 0 0.8rem;
+}
+
+/* === Main Content Area === */
+.main-content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.main-panel-container {
+    flex-grow: 1;
+    display: flex;
+    padding: 1rem;
+    gap: 1rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* === Content Iframe === */
+#content-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    animation: viewFadeIn 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+#content-iframe.active-view {
+    display: block;
+}
+
+/* === View Container === */
+.view-container {
+    display: none;
+    flex-grow: 1;
+    animation: viewFadeIn 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.view-container.active-view {
+    display: flex;
+    overflow: visible;
+}
+
+#view-sales.active-view {
+    overflow: hidden;
+}
+
+#view-sales {
+    position: relative;
+    flex-direction: row;
+    gap: 1rem;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Ukryj panel "Pulpit Zmiany" w widoku sprzedaży */
+#view-sales .modern-shift-dashboard,
+#view-sales #reports-view-shift,
+#view-sales section:has(.modern-shift-dashboard),
+#view-sales section:has(#reports-view-shift),
+#view-sales * .modern-shift-dashboard,
+#view-sales * #reports-view-shift {
+    display: none !important;
+}
+
+/* Upewnij się, że widok sprzedaży ma tylko 2 panele */
+#view-sales > section:nth-child(n+3) {
+    display: none !important;
+}
+
+/* Ukryj każdy element z klasą modern-shift-dashboard w view-sales (najbardziej agresywna metoda) */
+#view-sales.active-view .modern-shift-dashboard,
+#view-sales.active-view #reports-view-shift,
+#view-sales.active-view section.modern-shift-dashboard,
+#view-sales.active-view section:has(.modern-shift-dashboard),
+#view-sales.active-view section:has(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ukryj view-reports-finance, gdy view-sales jest aktywny */
+#view-sales.active-view ~ #view-reports-finance,
+#view-sales.active-view + #view-reports-finance,
+body:has(#view-sales.active-view) #view-reports-finance {
+    display: none !important;
+}
+
+/* Ukryj view-reports-finance, gdy view-sales jest aktywny (alternatywna metoda) */
+.view-container.active-view#view-sales ~ .view-container#view-reports-finance,
+.view-container.active-view#view-sales ~ #view-reports-finance {
+    display: none !important;
+}
+
+/* Ukryj view-reports-finance zawsze, gdy view-sales jest aktywny (najbardziej bezpośrednia metoda) */
+#view-sales.active-view ~ #view-reports-finance,
+#view-sales.active-view ~ .view-container#view-reports-finance {
+    display: none !important;
+}
+
+/* Ukryj view-reports-finance, gdy view-sales ma klasę active-view */
+body:has(#view-sales.active-view) #view-reports-finance,
+body:has(#view-sales.active-view) .view-container#view-reports-finance {
+    display: none !important;
+}
+
+/* Ukryj pulpit zmiany w widoku faktur */
+/* Użyj bardziej specyficznych selektorów, aby nie wpływać na view-reports-main */
+#view-invoices > .modern-shift-dashboard,
+#view-invoices > #reports-view-shift,
+#view-invoices section:has(.modern-shift-dashboard),
+#view-invoices section:has(#reports-view-shift),
+#view-invoices > * .modern-shift-dashboard,
+#view-invoices > * #reports-view-shift,
+#view-invoices.active-view .modern-shift-dashboard,
+#view-invoices.active-view #reports-view-shift,
+#view-invoices.active-view section.modern-shift-dashboard,
+#view-invoices.active-view section:has(.modern-shift-dashboard),
+#view-invoices.active-view section:has(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ukryj pulpit zmiany w widoku bazy towarów */
+/* Użyj bardziej specyficznych selektorów, aby nie wpływać na view-reports-main */
+#view-product-db > .modern-shift-dashboard,
+#view-product-db > #reports-view-shift,
+#view-product-db section:has(.modern-shift-dashboard),
+#view-product-db section:has(#reports-view-shift),
+#view-product-db > * .modern-shift-dashboard,
+#view-product-db > * #reports-view-shift,
+#view-product-db.active-view .modern-shift-dashboard,
+#view-product-db.active-view #reports-view-shift,
+#view-product-db.active-view section.modern-shift-dashboard,
+#view-product-db.active-view section:has(.modern-shift-dashboard),
+#view-product-db.active-view section:has(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ukryj pulpit zmiany w widoku ustawień */
+/* Użyj bardziej specyficznych selektorów, aby nie wpływać na view-reports-main */
+#view-settings > .modern-shift-dashboard,
+#view-settings > #reports-view-shift,
+#view-settings section:has(.modern-shift-dashboard),
+#view-settings section:has(#reports-view-shift),
+#view-settings > * .modern-shift-dashboard,
+#view-settings > * #reports-view-shift,
+#view-settings.active-view .modern-shift-dashboard,
+#view-settings.active-view #reports-view-shift,
+#view-settings.active-view section.modern-shift-dashboard,
+#view-settings.active-view section:has(.modern-shift-dashboard),
+#view-settings.active-view section:has(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* NIE ukrywaj pulpitu zmiany w view-reports-main - to jest jego właściwy widok! */
+/* Pulpit zmiany powinien być widoczny tylko w #view-reports-main > #reports-view-shift */
+
+/* Upewnij się, że pulpit zmiany (reports-view-shift) jest widoczny w view-reports-main */
+/* Pozwól na normalne działanie .reports-subview.active-subview z reports.css */
+#view-reports-main #reports-views-container #reports-view-shift.reports-subview.active-subview.modern-shift-dashboard {
+    display: flex !important;
+    flex-direction: column !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: calc(100vh - 120px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0.5rem !important;
+}
+
+/* Upewnij się, że modern-shift-dashboard ma prawidłowy layout */
+#view-reports-main #reports-views-container .reports-subview.modern-shift-dashboard.active-subview {
+    display: flex !important;
+    flex-direction: column !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 0.5rem !important;
+    gap: 0.5rem !important;
+}
+
+/* Upewnij się, że wszystkie elementy wewnątrz reports-view-shift są widoczne */
+#view-reports-main #reports-view-shift.active-subview,
+#view-reports-main #reports-view-shift.active-subview * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Pozwól na działanie oryginalnych stylów z shift-dashboard.css */
+/* Nie nadpisuj stylów - tylko upewnij się, że elementy są widoczne */
+#view-reports-main #reports-view-shift.active-subview {
+    /* Pozwól na normalne działanie .reports-subview.active-subview */
+}
+
+/* DOMYŚLNIE: Ukryj view-reports-finance - to jest oryginalny widok, ale teraz używamy reports-view-shift */
+#view-reports-finance.view-container,
+#view-reports-finance.view-container.active-view {
+    display: none !important;
+}
+
+/* NIE pokazuj view-reports-finance - używamy reports-view-shift w view-reports-main */
+
+/* OGÓLNA REGUŁA: Ukryj pulpit zmiany (view-reports-finance) we wszystkich zakładkach oprócz reports-view-shift */
+/* Gdy aktywna jest JAKAKOLWIEK zakładka oprócz reports-view-shift, ukryj view-reports-finance */
+#view-reports-main.active-view:not(:has(#reports-view-shift.active-subview)) ~ #view-reports-finance,
+body:has(#view-reports-main.active-view:not(:has(#reports-view-shift.active-subview))) #view-reports-finance,
+body:has(#view-reports-main.active-view #reports-view-cash.active-subview) #view-reports-finance,
+body:has(#view-reports-main.active-view #reports-view-sales.active-subview) #view-reports-finance,
+body:has(#view-reports-main.active-view #reports-view-archive.active-subview) #view-reports-finance {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Pokaż fioletowy header (dashboard-header-modern) TYLKO w reports-view-shift gdy jest aktywny */
+#view-reports-main #reports-view-shift.active-subview .dashboard-header-modern {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    margin-bottom: 0.5rem !important;
+    padding: 0.4rem 0.75rem !important;
+    position: relative !important;
+    left: auto !important;
+}
+
+/* Ukryj fioletowy header (dashboard-header-modern) we wszystkich innych zakładkach */
+#view-reports-main #reports-view-sales .dashboard-header-modern,
+#view-reports-main #reports-view-cash .dashboard-header-modern,
+#view-reports-main #reports-view-archive .dashboard-header-modern,
+#view-reports-main #reports-view-sales.active-subview .dashboard-header-modern,
+#view-reports-main #reports-view-cash.active-subview .dashboard-header-modern,
+#view-reports-main #reports-view-archive.active-subview .dashboard-header-modern {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Upewnij się, że reports-view-shift jest ukryty w innych zakładkach */
+#view-reports-main #reports-view-shift:not(.active-subview) {
+    display: none !important;
+}
+
+/* Upewnij się, że reports-view-shift jest ukryty, gdy aktywna jest inna zakładka */
+#view-reports-main:has(#reports-view-sales.active-subview) #reports-view-shift,
+#view-reports-main:has(#reports-view-cash.active-subview) #reports-view-shift,
+#view-reports-main:has(#reports-view-archive.active-subview) #reports-view-shift {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ukryj pulpit zmiany (sidebar), gdy aktywna jest zakładka analizy sprzedaży */
+#view-reports-main:has(#reports-view-sales.active-subview) .modern-shift-dashboard:not(#reports-view-shift),
+#view-reports-main:has(#reports-view-sales.active-subview) #view-reports-finance,
+#view-reports-main:has(#reports-view-sales.active-subview) section:has(.modern-shift-dashboard):not(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ukryj pulpit zmiany w zakładce Raporty (reports-view-cash) */
+#view-reports-main:has(#reports-view-cash.active-subview) .modern-shift-dashboard:not(#reports-view-shift),
+#view-reports-main:has(#reports-view-cash.active-subview) #view-reports-finance,
+#view-reports-main:has(#reports-view-cash.active-subview) section:has(.modern-shift-dashboard):not(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ukryj wszystkie elementy związane z pulpitem zmiany w innych zakładkach */
+/* NIE ukrywaj ich w reports-view-shift! */
+#view-reports-main #reports-view-sales .shift-status-hero,
+#view-reports-main #reports-view-sales .dashboard-grid-modern,
+#view-reports-main #reports-view-sales .modern-shift-dashboard:not(#reports-view-shift),
+#view-reports-main #reports-view-cash .shift-status-hero,
+#view-reports-main #reports-view-cash .dashboard-grid-modern,
+#view-reports-main #reports-view-cash .modern-shift-dashboard:not(#reports-view-shift),
+#view-reports-main #reports-view-archive .shift-status-hero,
+#view-reports-main #reports-view-archive .dashboard-grid-modern,
+#view-reports-main #reports-view-archive .modern-shift-dashboard:not(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Pozwól na działanie oryginalnych stylów z shift-dashboard.css dla modern-shift-dashboard */
+/* Nie nadpisuj - tylko upewnij się, że nie jest ukryty */
+
+/* Ukryj pulpit zmiany w zakładce CRK (reports-view-archive) */
+#view-reports-main:has(#reports-view-archive.active-subview) .modern-shift-dashboard:not(#reports-view-shift),
+#view-reports-main:has(#reports-view-archive.active-subview) #view-reports-finance,
+#view-reports-main:has(#reports-view-archive.active-subview) section:has(.modern-shift-dashboard):not(#reports-view-shift) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Upewnij się, że view-reports-finance jest widoczny TYLKO gdy aktywna jest zakładka reports-view-shift */
+/* Ta reguła jest już zdefiniowana powyżej - nie trzeba jej duplikować */
+
+/* Ukryj view-reports-finance w innych widokach (ale NIE w view-reports-main) */
+body:has(#view-invoices.active-view) #view-reports-finance,
+body:has(#view-product-db.active-view) #view-reports-finance,
+body:has(#view-settings.active-view) #view-reports-finance,
+#view-invoices.active-view ~ #view-reports-finance,
+#view-product-db.active-view ~ #view-reports-finance,
+#view-settings.active-view ~ #view-reports-finance {
+    display: none !important;
+}
+
+/* === Standard Views === */
+#view-invoices {
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#view-cashiers,
+#view-settings,
+#view-product-db,
+#view-nexus-connect,
+#view-goals,
+#view-customer-display {
+    flex-direction: column;
+    gap: 1.5rem;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 8px 25px rgba(60, 80, 130, 0.08);
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+#view-reports-main {
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--bg-panel);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    overflow-y: auto;
+    position: relative;
+    z-index: 0;
+}
+
+#view-reports-main:not(.active-view) {
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* === Header Navigation === */
+.header-navigation {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-left: 2rem;
+}
+
+.header-nav-item a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15),
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -2px 2px rgba(0,0,0,0.1);
+    transition: all 0.15s ease-out;
+    overflow: hidden;
+}
+
+.header-nav-item a span {
+    display: none;
+}
+
+.header-nav-item a i {
+    font-size: 1.2rem;
+    transition: all 0.15s ease-out;
+}
+
+.header-nav-item.active a {
+    width: auto;
+    padding: 0 1.2rem;
+    gap: 0.6em;
+}
+
+.header-nav-item.active a span {
+    display: inline;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.header-nav-item.active a,
+.header-nav-item a:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 7px 14px rgba(0,0,0,0.2),
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -2px 2px rgba(0,0,0,0.1);
+    filter: brightness(1.1);
+}
+
+.header-nav-item a:active {
+    transform: translateY(0px) scale(1);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.25);
+    filter: brightness(0.95);
+}
+
+/* Navigation Color Variants */
+.nav-color-blue a { background-image: linear-gradient(160deg, var(--nexus-blue) 0%, #0056b3 100%); }
+.nav-color-green a { background-image: linear-gradient(160deg, var(--nexus-green) 0%, #008f63 100%); }
+.nav-color-orange a { background-image: linear-gradient(160deg, var(--nexus-orange) 0%, #e66a00 100%); }
+.nav-color-purple a { background-image: linear-gradient(160deg, var(--nexus-purple) 0%, #5a28c7 100%); }
+.nav-color-teal a { background-image: linear-gradient(160deg, #17a2b8, #117a8b); }
+.nav-color-red a { background-image: linear-gradient(160deg, var(--nexus-red) 0%, #d62c4d 100%); }
+.nav-color-pink a { background-image: linear-gradient(160deg, #e83e8c, #c21a68); }
+.nav-color-grey a { background-image: linear-gradient(160deg, #6c757d, #5a6268 100%); }
+

@@ -1,0 +1,1432 @@
+   /* Twoje istniejące style CSS */
+        :root {
+            --primary-color: #4338CA;
+            --primary-gradient: linear-gradient(45deg, #4f46e5, #7c3aed);
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --success-color: #16a34a;
+            --danger-color: #dc2626;
+            --warning-color: #f59e0b;
+            --highlight-bg: #e0e7ff;
+            --highlight-border: #a5b4fc;
+            --orders-label-color: #2563eb; /* Blue 600 */
+            --deliveries-label-color: #16a34a; /* Green 600 */
+            
+            --holiday-bg: #fce7f3;
+            --holiday-color: #db2777;
+            --long-weekend-day-bg: #fefce8; /* Yellow 50 */
+            --weekend-bg: #f3f4f6; /* Gray 100 */
+            --long-weekend-border-color: #ca8a04; /* Yellow 600 */
+            --l4-bg: #e0f2fe; /* Sky 100 */
+            --on-demand-bg: #ffedd5; /* Orange 100 */
+            --vacation-bg: #fee2e2; /* Red 100 */
+            --vacation-color: #b91c1c; /* Red 700 */
+            
+            --font-family: 'Poppins', sans-serif;
+            --border-radius: 20px;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease-in-out;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { height: 100%; }
+        body { font-family: var(--font-family); background: var(--background-color); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; font-size: 16px; }
+        body.sidebar-is-open, body.admin-view-is-active { overflow: hidden; }
+
+        .app-wrapper { display: grid; }
+        .app-container, #admin-view { grid-column: 1 / 1; grid-row: 1 / 1; }
+
+        .app-container { max-width: 1800px; margin: 1rem auto; background-color: var(--surface-color); border-radius: var(--border-radius); box-shadow: var(--shadow); overflow: hidden; height: calc(100vh - 2rem); display: flex; flex-direction: column; }
+        .app-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+        .header-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .header-date { font-weight: 500; color: var(--text-secondary); }
+        .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+        .icon-btn { background: transparent; border: none; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items:center; justify-content:center; color: var(--primary-color); font-size: 1.25rem; transition: var(--transition); }
+        .icon-btn:hover { background-color: #f1f3f5; }
+        .settings-btn:hover { transform: rotate(15deg); }
+        .view-container { flex-grow: 1; overflow: hidden; display: flex; flex-direction: column;}
+
+        #main-dashboard { display: flex; flex-direction: column; height: 100%; gap: 1.5rem; }
+           .schedule-wrapper { 
+            background: var(--surface-color); 
+            padding: 1.5rem; 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow); 
+            flex-grow: 1; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+        }     
+        #schedule-grid-container { position: relative; flex-grow: 1; min-height: 0; overflow: auto; }
+        .schedule-grid { display: grid; grid-template-columns: minmax(180px, 1.2fr) repeat(var(--day-count, 7), 1fr); grid-template-rows: auto repeat(var(--user-row-count, 5), minmax(60px, auto)); gap: 8px; padding-top: 15px; }
+
+        .event-log-sidebar { position: fixed; top: 0; right: 0; width: 100%; max-width: 420px; height: 100%; background: var(--surface-color); box-shadow: -10px 0 30px rgba(0,0,0,0.1); z-index: 1100; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; padding: 2.5rem 1.5rem; }
+        .event-log-sidebar.is-open { transform: translateX(0); }
+        .event-log-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-shrink:0;}
+        .event-log-list { flex-grow: 1; overflow-y: auto; padding-right: 10px; }
+        .sidebar-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(30, 32, 34, 0.85); z-index: 1099; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+        .sidebar-backdrop.is-active { opacity: 1; visibility: visible; }
+        .schedule-controls { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-shrink: 0; }
+        
+        .grid-header { font-weight: 600; text-align: center; padding: 0.8rem; border-radius: 10px; background: #f8fafc; display:flex; flex-direction:column; justify-content:center; align-items:center; position: sticky; top: 0; z-index: 3; background: var(--surface-color); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .grid-name, .grid-cell { display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: var(--transition); position: relative; z-index: 2; }
+        .grid-name {
+            font-weight: 700;
+            padding: 0.8rem 1.2rem;
+            background-color: #f5f3ff;
+            color: var(--primary-color);
+            text-align: left;
+            justify-content: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            border-left: 5px solid var(--primary-color);
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .grid-name:hover {
+            background-color: #e0e7ff;
+        }
+        .grid-cell { flex-direction: column; border: 1px solid var(--border-color); font-weight: 500; font-size: 0.9rem; text-align: center; }
+        
+        .grid-header.is-today, .grid-cell.is-today { background-color: var(--highlight-bg) !important; border-color: var(--highlight-border) !important; font-weight: 700; color: var(--primary-color); }
+        .grid-name.is-clocked-in { background-color: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+        .grid-name.is-clocked-in::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background-color: var(--success-color); margin-right: 8px; }
+        
+        .grid-header.is-holiday, .grid-cell.is-holiday { background-color: var(--holiday-bg) !important; color: var(--holiday-color) !important; }
+        .grid-header.is-weekend, .grid-cell.is-weekend { background-color: var(--weekend-bg); }
+        .grid-cell.is-long-weekend-day { background-color: var(--long-weekend-day-bg) !important; }
+        .grid-cell.is-l4 { background: var(--l4-bg); color: #0284c7; font-weight: 600; }
+        .grid-cell.is-on-demand { background: var(--on-demand-bg); color: #c2410c; font-weight: 600; }
+        .grid-cell.is-vacation { background: var(--vacation-bg); color: var(--vacation-color); font-weight: 600; }
+        
+        .day-label { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--surface-color); padding: 2px 6px; font-size: 0.7em; font-weight: 700; text-transform: uppercase; border-radius: 8px; white-space: nowrap; border: 1px solid; }
+        .long-weekend-label { color: var(--long-weekend-border-color); border-color: var(--long-weekend-border-color); }
+        
+        .work-issue-indicator { font-size: 0.8em; font-weight: 700; display: block; margin-top: 4px; }
+        .work-issue-indicator.late { color: var(--danger-color); }
+        .work-issue-indicator.early { color: var(--warning-color); }
+        
+        .holiday-name { font-size: 0.8em; font-weight: 600; display: block; }
+        .grid-cell.has-shift { color: #fff; border-color: transparent; }
+        .grid-cell.is-editable { cursor: pointer; } .grid-cell.is-editable:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        .btn { padding: 0.75rem 1.5rem; border-radius: 10px; border: 1px solid transparent; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: inherit; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; }
+        .btn i { font-size: 1.1em; }
+        .btn-gradient { background: var(--primary-gradient); color: white; border: none; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); }
+        .btn-secondary { background: #f1f3f5; color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: #e9ecef; }
+        .btn.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.875rem; gap: 0.35rem; }
+        .btn.btn-sm i { font-size: 1em; }
+        .btn.btn-warning { background-color: var(--warning-color); color: white; }
+        .btn.btn-warning:hover { background-color: #d97706; }
+        .btn.btn-success { background-color: var(--success-color); color: white; }
+        .btn.btn-success:hover { background-color: #15803d; }
+        .btn.btn-danger { background-color: var(--danger-color); color: white; }
+        .btn.btn-danger:hover { background-color: #b91c1c; }
+
+        .schedule-actions-panel { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; background-color: #f8fafc; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .requests-indicator { position: relative; }
+        .requests-indicator .badge { position: absolute; top: -5px; right: -5px; background: var(--danger-color); color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.8em; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+        
+        /* Admin Schedule Grid Styles */
+        #admin-editor-wrapper {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #admin-editor-wrapper .schedule-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+        #admin-schedule-grid {
+            flex-grow: 1;
+            overflow: auto;
+            position: relative;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(30, 32, 34, 0.9);
+            animation: fadeInModal 0.3s;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 2000;
+        }
+        @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Modal Content Styles - Consolidated and Optimized */
+        .modal-content {
+            background: var(--surface-color);
+            width: 100%;
+            max-width: 1100px; /* Default width, will be overridden by .modal-lg */
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            padding: 1.25rem;
+            animation: slideInModal 0.4s ease-out;
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+            font-size: 14px; /* Base font size for modal content */
+        }
+        .modal-content.modal-lg { max-width: 1300px; } /* Larger modal for specific views */
+
+        .modal-body-scrollable {
+            flex: 1;
+            padding-right: 10px;
+            margin-top: 0.5rem;
+            min-height: 0;
+            overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+        .modal-header h2 { margin-bottom: 0; font-weight: 600; }
+        .modal-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+        .modal-close { color: #aaa; position: absolute; right: 25px; top: 20px; font-size: 32px; font-weight: bold; cursor: pointer; transition: var(--transition); z-index: 10; line-height: 1; }
+        .modal-close:hover { color: #000; transform: rotate(90deg); }
+
+        /* PIN Modal Specific Styles - Unified and Optimized */
+        .pin-modal-content {
+            max-width: 420px;
+            text-align: center;
+            padding: 1.5rem; /* Zoptymalizowany padding */
+        }
+        .pin-modal-content h2 { font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .pin-modal-content .modal-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem; /* Zmniejszony margines, aby zyskać miejsce */
+        }
+        #pin-input {
+            font-size: 2.5rem;
+            text-align: center;
+            letter-spacing: 0.2em;
+            width: 100%;
+            max-width: 280px;
+            margin: 0.5rem auto; /* Zoptymalizowany margines */
+            border-radius: 10px;
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            background-color: #f8fafc;
+            transition: var(--transition);
+            color: var(--text-primary);
+            caret-color: var(--primary-color);
+        }
+        #pin-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2); outline: none; }
+        #pin-error { color:var(--danger-color); text-align:center; height:1.2em; font-weight: 500; margin-top: 1rem; }
+
+        /* Numpad Styles - Unified and Optimized */
+        .pin-numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem; /* Zoptymalizowany odstęp między przyciskami */
+            max-width: 280px;
+            margin: 0.75rem auto 0; /* Zoptymalizowany margines */
+        }
+        .numpad-key {
+            background-color: var(--surface-color); /* Białe tło */
+            border: 1px solid var(--border-color); /* Jasnoszara ramka */
+            border-radius: 12px;
+            padding: 0.8rem 1rem; /* Kompaktowy rozmiar przycisków */
+            font-size: 1.5rem; /* Kompaktowy rozmiar czcionki dla liczb */
+            font-weight: 700;
+            color: var(--text-primary); /* Ciemny kolor tekstu */
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+            -webkit-tap-highlight-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); /* Delikatny cień */
+        }
+        .numpad-key:hover {
+            background-color: var(--highlight-bg); /* Subtelny jasnoniebieski odcień na najechanie */
+            border-color: var(--primary-color); /* Kolor ramki na podstawowy kolor aplikacji na najechanie */
+            color: var(--primary-color); /* Kolor tekstu/ikony na podstawowy kolor aplikacji na najechanie */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); /* Wzmocniony cień na najechanie */
+        }
+        .numpad-key:active {
+            transform: scale(0.97); /* Lekkie zmniejszenie po kliknięciu */
+            background-color: var(--primary-color); /* Podstawowy kolor tła po kliknięciu */
+            color: white; /* Biały tekst po kliknięciu */
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) inset; /* Cień wewnętrzny symulujący wciśnięcie */
+        }
+        .numpad-key.numpad-icon {
+            font-size: 1.4rem; /* Rozmiar ikon */
+        }
+        .pin-numpad .numpad-key[data-key="0"] { grid-column: 2 / 3; } /* Pozycjonowanie '0' na środku */
+
+
+        /* Admin View Styles - Consolidated */
+        #admin-view { display: none; height: 100vh; background-color: var(--background-color); }
+        
+        /* Styl dla #view-schedule gdy działa jako admin view */
+        body.admin-view-is-active #view-schedule {
+            height: 100vh !important;
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+        
+        body.admin-view-is-active .reports-main-header {
+            flex-shrink: 0;
+        }
+        
+        body.admin-view-is-active .nexus-connect-subnav {
+            flex-shrink: 0;
+        }
+        
+        body.admin-view-is-active .nexus-connect-subview-container {
+            flex-grow: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+        
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column layout for admin */
+            grid-template-rows: auto 1fr;
+            height: 100%;
+        }
+        .admin-header {
+            grid-column: 1 / -1;
+            grid-row: 1 / 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--surface-color);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-header-nav {
+            display: flex;
+            gap: 0.5rem;
+            background-color: #f1f3f5;
+            padding: 0.25rem;
+            border-radius: 10px;
+        }
+        .admin-header-nav .btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            font-weight: 500;
+        }
+        .admin-header-nav .btn.active {
+            background: var(--surface-color);
+            color: var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+        .admin-header-nav .btn:hover:not(.active) {
+            background-color: #e9ecef;
+        }
+        .admin-content {
+            grid-column: 1 / -1;
+            grid-row: 2 / -1;
+            overflow-y: auto;
+            padding: 2.5rem;
+            min-height: 0; /* Ważne dla poprawnego działania overflow */
+        }
+        /* General Admin Section Styles - KONFLIKTY NAPRAWIONE */
+        .admin-section { 
+            display: none !important; /* Wymusza ukrycie nieaktywnych sekcji */
+        }
+        .admin-section.active { 
+            display: flex !important; /* Wymusza wyświetlenie aktywnej sekcji */
+            flex-direction: column; 
+            min-height: 0; /* Ważne dla poprawnego działania overflow */
+            gap: 1.5rem; 
+            animation: fadeInView 0.4s;
+            width: 100%; /* Pełna szerokość */
+        }
+        
+        /* Nexus Connect Subview Styles */
+        .nexus-connect-subview {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .nexus-connect-subview.active-subview {
+            display: flex;
+            animation: fadeInView 0.4s;
+        }
+        
+        .nexus-connect-subview-container {
+            flex-grow: 1;
+            overflow: hidden;
+            display: flex;
+            min-height: 0;
+        }
+        
+        .admin-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .admin-section-header h3 { margin: 0; font-weight: 600; color: var(--text-primary); }
+        .admin-section-header .actions { display: flex; gap: 1rem; }
+        @keyframes fadeInView { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); }}
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem;} 
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #f1f3f5; vertical-align: middle;}
+        thead tr { background-color: #f8fafc; }
+        th { font-weight: 600; }
+        tbody tr:hover { background-color: #f8fafc; }
+        td .btn + .btn { margin-left: 0.5rem; }
+        .form-group{display: flex;flex-direction: column;gap: 0.5rem; margin-bottom: 1rem;} 
+        label { font-weight: 500; color: var(--text-secondary); font-size: 0.9rem;}
+        input, select, .form-control{width:100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);font-family:inherit;font-size:1rem;}
+        input:focus, select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); outline: none;}
+        .section-divider { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);}
+        
+        .employee-card-modal-content { max-width: 450px; padding: 2rem; background-color: var(--surface-color); border-radius: var(--border-radius); box-shadow: var(--shadow); }
+        .employee-card-modal-content .card-field { margin-bottom: 1rem; display: flex; align-items: baseline; }
+        .employee-card-modal-content .card-field strong { display: inline-block; width: 100px; color: var(--text-secondary); flex-shrink: 0;}
+        .employee-card-modal-content .card-field span { font-weight: 500; }
+        .employee-card-modal-content .pin-display { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); letter-spacing: 0.1em; background: #f8fafc; padding: 0.5rem 1rem; border-radius: 8px; display: inline-block; border: 1px dashed var(--primary-color); }
+
+        #archive-search-input { margin-bottom: 1rem; }
+        #archived-users-list .list-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);}
+        #archived-users-list .list-item:last-child { border-bottom: none; }
+
+        .view-controls { display: flex; gap: 0.5rem; }
+        .view-controls .btn.active { background: var(--primary-gradient); color: white; }
+        /* Optimized date-range-selector */
+        .date-range-selector { 
+            display: flex; 
+            background: #e9ecef; 
+            border-radius: 10px; 
+            padding: 2px;
+            margin-bottom: 1rem; 
+            flex-shrink: 0;
+            flex-wrap: nowrap;
+            gap: 0.25rem;
+        }
+        .date-range-selector button { 
+            background: transparent; 
+            border: none; 
+            padding: 0.3rem 0.6rem;
+            font-weight: 500; 
+            color: var(--text-secondary); 
+            cursor: pointer; 
+            border-radius: 8px; 
+            transition: var(--transition); 
+            white-space: nowrap;
+            font-size: 0.8rem;
+        }
+        .date-range-selector button.active { background: var(--surface-color); color: var(--primary-color); font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        /* User Summary Modal Styles */
+        #user-summary-layout { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; /* Initial, will be overridden by JS for 3 columns */
+            gap: 1rem 2rem; 
+        } 
+        .summary-table { margin-top: 0; }
+        .summary-table td { 
+            padding: 0.3rem 0.5rem; 
+            vertical-align: middle; 
+            font-size: 0.9rem; 
+            border-bottom: 1px solid #f8fafc;
+            white-space: nowrap;
+        }
+        .summary-table strong { 
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .summary-section-header { 
+            font-weight: 600 !important; 
+            color: var(--primary-color); 
+            font-size: 0.95rem !important;
+            padding: 0.5rem 0.5rem 0.3rem !important;
+        }
+        .summary-financial span { /* Prevent wrapping in financial section */
+            white-space: nowrap;
+        }
+
+
+        /* Custom button variants */
+        .btn.btn-vacation { background-color: var(--vacation-bg); color: var(--vacation-color); border: 1px solid var(--vacation-color); }
+        .btn.btn-vacation:hover { background-color: #fecaca; }
+        .btn.btn-on-demand { background-color: var(--on-demand-bg); color: #c2410c; border: 1px solid #c2410c; }
+        .btn.btn-on-demand:hover { background-color: #fed7aa; }
+        .btn.btn-l4 { background-color: var(--l4-bg); color: #0284c7; border: 1px solid #0284c7; }
+        .btn.btn-l4:hover { background-color: #bae6fd; }
+
+        .schedule-actions-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        .orders-label {
+            color: var(--orders-label-color);
+            border-color: var(--orders-label-color);
+        }
+        .deliveries-label {
+            color: var(--deliveries-label-color);
+            border-color: var(--deliveries-label-color);
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background-color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; zoom: 0.6; } /* Adjusted zoom for print */
+            .app-wrapper, .app-header, .admin-sidebar, .modal-footer, .modal-close, .btn, #sidebar-backdrop, #event-log-sidebar, .no-print { display: none !important; }
+            .modal, .modal-content, .modal-body-scrollable, .admin-section, .view-container, .schedule-wrapper, #schedule-grid-container {
+                position: static !important;
+                display: block !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important; margin: 0 !important;
+                background-color: transparent !important;
+            }
+        }
+        /* Statusy obecności na grafiku */
+        .grid-name.is-clocked-in {
+            background-color: #dcfce7; /* Jasnozielone tło */
+            color: #15803d; /* Ciemnozielony tekst */
+            border: 1px solid #86efac; /* Zielona ramka */
+        }
+        .grid-name.is-clocked-in::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--success-color); /* Ciemnozielona kropka */
+            margin-right: 8px;
+        }
+
+        /* Style dla komórek dnia dzisiejszego w zależności od statusu */
+        .grid-cell.status-in-progress {
+            background: #dcfce7 !important; /* Jasnozielone tło */
+            color: #15803d !important; /* Ciemnozielony tekst */
+            border-color: #86efac !important; /* Zielona ramka */
+            font-weight: 600;
+        }
+        .grid-cell.status-expected {
+            background: #fffbe6 !important; /* Jasnożółte tło */
+            color: #b45309 !important; /* Pomarańczowy tekst */
+            border-color: #fde047 !important; /* Żółta ramka */
+            font-weight: 600;
+        }
+        .grid-cell.status-overtime {
+            background: #ffe4e6 !important; /* Jasnoczerwone tło */
+            color: #be123c !important; /* Czerwony tekst */
+            border-color: #fca5a5 !important; /* Czerwona ramka */
+            font-weight: 600;
+        }.user-summary-phone {
+    font-size: 0.9em; /* Mniejsza czcionka */
+    color: var(--text-secondary); /* Bardziej stonowany kolor */
+    font-weight: 400; /* Mniej pogrubiony */
+    margin-left: 0.5rem; /* Odstęp od nazwy */
+}.emergency-contacts-display {
+    display: flex;
+    gap: 1.5rem; /* Odstęp między numerami */
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-left: auto; /* Wyrównanie do prawej w nagłówku */
+    margin-right: 1rem; /* Odstęp od przycisków */
+}
+.emergency-contact-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-right: 0.3rem;
+}        .app-header {
+            display: flex;
+            justify-content: space-between; /* Rozłóż przestrzeń między głównymi grupami */
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+            gap: 1.5rem; /* Odstęp między tytułem, grupą info i akcjami */
+        }
+        .header-title { /* Pozostaje bez zmian */
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Nowy kontener dla daty/czasu i kontaktów awaryjnych */
+        .header-info-group {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem; /* Odstęp między datą/czasem a kontaktami awaryjnymi */
+            margin-left: auto; /* Przesuń tę grupę i akcje na prawą stronę */
+        }
+        .header-datetime {
+            display: flex;
+            flex-direction: column; /* Ułóż datę i czas pionowo */
+            align-items: flex-start; /* Wyrównaj tekst do lewej w kontenerze */
+            gap: 0.2rem; /* Mały odstęp między datą a czasem */
+        }
+        .header-date {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.95rem; /* Nieco mniejsza czcionka dla równowagi */
+        }
+        .header-time {
+            font-size: 1.8rem; /* Większa czcionka dla czasu */
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1; /* Dostosuj wysokość linii, aby zapobiec dodatkowym odstępom */
+        }
+        .emergency-contacts-display { /* Dostosuj ten styl */
+            display: flex;
+            flex-direction: column; /* Ułóż kierownika/właściciela pionowo */
+            gap: 0.2rem; /* Mały odstęp między nimi */
+            font-size: 0.85rem; /* Nieco mniejsza czcionka dla tych danych */
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .emergency-contact-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-right: 0.3rem;
+        }        /* Style dla PIN Modal */
+        #pin-input {
+            caret-color: transparent; /* Ukrywa migający kursor */
+            user-select: none;      /* Zapobiega zaznaczaniu tekstu */
+        }
+
+/* Usunięto duplikaty definicji #admin-section-timesheet - używamy ogólnych stylów .admin-section */
+/* Specyficzne style dla sekcji ewidencji czasu pracy - tylko gdy aktywna */
+#admin-section-timesheet.active {
+    align-items: flex-start; /* Wyrównaj do lewej dla lepszej czytelności */
+}
+
+/* Upewnij się, że wewnętrzne elementy nie przeszkadzają */
+#admin-section-timesheet .admin-section-header,
+#admin-section-timesheet > div:nth-child(2),
+#admin-section-timesheet > div:nth-child(3) {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Dopasowanie elementów sterujących w panelu ewidencji */
+.timesheet-filters-and-add-button {
+    width: 100%; /* Rozciągnij na całą szerokość dostępnego miejsca */
+    /* max-width: 900px; /* USUŃ TĘ LINIĘ - powodowała ograniczenie szerokości i "wolną przestrzeń" */
+    display: flex; /* Aktywuj Flexbox */
+    gap: 1rem; /* Odstęp między elementami */
+    margin-top: 0; /* ZUPEŁNIE USUNIĘTO ODSĘP GÓRNY - "bez żadnej wolnej przestrzeni" */
+    margin-bottom: 1rem; /* Zachowaj odstęp od tabeli poniżej */
+    flex-wrap: nowrap; /* Zapobiega zawijaniu elementów do nowej linii */
+    align-items: center; /* Wyrównuje wszystkie elementy w pionie do środka */
+    justify-content: flex-start; /* Wyrównuje elementy do lewej strony */
+}
+
+.timesheet-filters-and-add-button .form-group {
+    flex: 1; /* Pozwól każdemu formularzowi na równe rozciągnięcie */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Wyrównaj etykietę i pole do lewej w ramach grupy */
+    gap: 0.2rem; /* Mały odstęp między etykietą a polem */
+    /* min-height: 70px; /* USUŃ TĘ LINIĘ - dodawała niepotrzebną wysokość */
+    /* justify-content: flex-end; /* USUŃ TĘ LINIĘ - kolidowała z align-items: center na rodzicu */
+}
+
+.timesheet-filters-and-add-button .form-group label {
+    margin-bottom: 0; /* Brak marginesu poniżej etykiety */
+}
+
+/* Zapewnij spójną wysokość dla selectów i przycisków */
+.timesheet-filters-and-add-button .form-control { /* Dla selectów */
+    height: 44px; /* Eksplicznie ustaw wysokość, aby pasowała do przycisku */
+    min-width: unset; /* Usuń minimalną szerokość, aby flex mógł swobodnie rozciągać */
+    width: 100%; /* Pole wyboru wypełni całą dostępną szerokość w ramach swojej grupy flex */
+}
+
+.timesheet-filters-and-add-button .btn { /* Dla przycisku */
+    height: 44px; /* Upewnij się, że wysokość pasuje do pól wyboru */
+    min-width: 120px; /* Zachowaj minimalną szerokość dla przycisku */
+    white-space: nowrap; /* Zapobiega zawijaniu tekstu przycisku */
+    margin-bottom: 0; /* Upewnij się, że nie ma marginesu od dołu */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}/* Dopasowanie elementów sterujących w panelu ewidencji */
+.timesheet-filters-and-add-button {
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+    margin-top: 0; /* Upewnij się, że ten margines jest 0 */
+    margin-bottom: 1rem;
+    flex-wrap: nowrap;
+    align-items: flex-end; /* Zmieniamy na flex-end, aby elementy były wyrównane do dołu */
+    justify-content: flex-start;
+}
+
+.timesheet-filters-and-add-button .form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem; /* Mały odstęp między etykietą a polem */
+}
+
+.timesheet-filters-and-add-button .form-group label {
+    margin-bottom: 0; /* Brak marginesu poniżej etykiety */
+}
+
+
+.timesheet-filters-and-add-button .form-control {
+    height: 44px; /* Upewnij się, że wysokość pasuje do przycisku */
+    min-width: unset;
+    width: 100%;
+}
+
+.timesheet-filters-and-add-button .btn {
+    height: 44px; /* Upewnij się, że wysokość pasuje do pól wyboru */
+    min-width: 120px;
+    white-space: nowrap;
+    margin-bottom: 0; /* Upewnij się, że nie ma marginesu od dołu */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Nowe style dla przełącznika trybów widoku/edycji tabeli */
+.timesheet-mode-toggle {
+    display: flex;
+    justify-content: flex-end; /* Wyrównaj do prawej */
+    gap: 0.5rem;
+    margin-bottom: 1rem; /* Dodaj odstęp od tabeli */
+}/* ... istniejące style ... */
+
+.btn.btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.875rem;
+    gap: 0.35rem;
+}
+.btn.btn-sm i {
+    font-size: 1em;
+}
+/* Upewnij się, że .btn-secondary istnieje, jeśli go nie masz */
+.btn-secondary {
+    background: #f1f3f5;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+    background: #e9ecef;
+}
+/* W twoim bloku <style> */
+
+@media print {
+    body {
+        background-color: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        zoom: 1; /* Zmieniamy na 1 lub usuwamy, aby nie skalować globalnie */
+        font-size: 10pt; /* Zwiększamy rozmiar czcionki dla lepszej czytelności */
+    }
+
+    /* Ukryj elementy interfejsu aplikacji, które nie powinny być drukowane */
+    .app-wrapper, .app-header, .admin-sidebar, .modal-footer, .modal-close, .btn, #sidebar-backdrop, #event-log-sidebar, .no-print {
+        display: none !important;
+    }
+    
+    /* Zapewnij, że zawartość modali/sekcji admina jest widoczna i skaluje się */
+    .modal, .modal-content, .modal-body-scrollable, .admin-section, .view-container, .schedule-wrapper, #schedule-grid-container {
+        position: static !important;
+        display: block !important;
+        width: 100% !important; /* Rozciągnij na całą szerokość */
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background-color: transparent !important;
+    }
+
+    /* Specyficzne style dla wydruków generowanych przez JS (np. grafik pracownika, zbiorczy) */
+    .print-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    .print-header h1 {
+        font-size: 18pt; /* Nieco większy tytuł */
+        margin: 0;
+        font-weight: 600;
+        color: #333;
+    }
+    .print-header h2 {
+        font-size: 12pt; /* Większy podtytuł */
+        margin: 5px 0 0 0;
+        font-weight: 400;
+        color: #555;
+    }
+
+    table {
+        width: 100%; /* Upewnij się, że tabela zajmuje całą dostępną szerokość */
+        border-collapse: collapse;
+        margin-top: 1rem;
+        table-layout: fixed; /* Kluczowe dla kontroli szerokości kolumn procentowo */
+    }
+    th, td {
+        padding: 6px 8px; /* Zwiększony padding dla lepszej czytelności */
+        text-align: left;
+        border: 1px solid #ddd;
+        vertical-align: middle;
+        line-height: 1.4; /* Lekko większa wysokość linii */
+        word-wrap: break-word; /* Zapobiega przepełnianiu długimi słowami */
+    }
+    thead tr {
+        background-color: #e9ecef;
+        font-weight: 600;
+        color: #000;
+    }
+    thead th {
+        border-color: #adb5bd;
+    }
+
+    /* Specyficzne szerokości kolumn dla wydruku grafiku pracownika */
+    /* Te selektory będą dotyczyły tabeli generowanej w printUserSchedule */
+    /* Ważne: sumaryczna szerokość powinna być bliska 100% */
+    .print-container table th:nth-child(1) { width: 15%; } /* Data */
+    .print-container table th:nth-child(2) { width: 20%; } /* Dzień tygodnia */
+    .print-container table th:nth-child(3) { width: 45%; } /* Zmiana / Zdarzenie */
+    .print-container table th:nth-child(4) { width: 20%; } /* Godziny pracy */
+
+
+    .weekend-row { background-color: #f1f3f5; }
+    .holiday-row { background-color: #e9ecef; font-style: italic; }
+    .holiday-row strong { font-style: normal; font-weight: 600; }
+    .long-weekend-marker { color: #888; font-style: italic; }
+
+    /* Ogólne style dla sekcji podsumowania w raportach */
+    .summary-section-header {
+        font-weight: 600 !important;
+        color: var(--primary-color);
+        font-size: 0.95rem !important;
+        padding: 0.5rem 0.5rem 0.3rem !important;
+    }
+
+    /* Style dla tabeli w raporcie kompleksowym (generateComprehensiveReport) */
+    /* Domyślnie na A4 portrait */
+    .report-container table th:nth-child(1) { width: 12%; } /* Data */
+    .report-container table th:nth-child(2) { width: 10%; } /* Dzień */
+    .report-container table th:nth-child(3) { width: 18%; } /* Grafik */
+    .report-container table th:nth-child(4) { width: 20%; } /* RCP */
+    .report-container table th:nth-child(5) { width: 15%; } /* Czas pracy */
+    .report-container table th:nth-child(6) { width: 10%; } /* Nadgodziny */
+    .report-container table th:nth-child(7) { width: 15%; } /* Uwagi */
+
+    .report-container .summary-section {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Ustaw na 2 kolumny, aby wypełnić szerokość */
+        gap: 1rem;
+        border-top: 2px solid #ccc;
+        padding-top: 1rem;
+        page-break-inside: avoid;
+    }
+    .report-container .summary-box {
+        padding: 0.8rem;
+        background: #f8f8f8;
+        border-radius: 8px;
+        border: 1px solid #eee; /* Dodaj cienką ramkę */
+        height: auto; /* Pozwól wysokości dopasować się do zawartości */
+    }
+    .report-container .summary-box strong {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-size: 9pt;
+    }
+    .report-container .summary-box span {
+        font-size: 1.1em;
+        font-weight: bold;
+        color: #000;
+    }
+
+
+    /* Style dla grafiku zbiorczego (printFullSchedule) */
+    /* Domyślnie na A4 landscape */
+    @page { size: A4 landscape; margin: 1cm; } /* Upewnij się, że to jest poprawne */
+
+    .print-container.full-schedule {
+        width: 100%;
+        margin: auto;
+        /* Możesz dodać max-width, jeśli chcesz ograniczyć, ale 100% powinno być ok */
+    }
+    .print-container.full-schedule table {
+        width: 100%;
+        table-layout: fixed;
+    }
+    .print-container.full-schedule table th,
+    .print-container.full-schedule table td {
+        padding: 2px;
+        height: 30px; /* Zmniejsz wysokość komórek, aby zmieściło się więcej na stronie */
+        font-size: 7pt; /* Zmniejsz czcionkę dla dni/zmian */
+    }
+    .print-container.full-schedule table th {
+        font-size: 6pt; /* Jeszcze mniejsza czcionka w nagłówkach dni */
+    }
+    .print-container.full-schedule table th .day-name { font-weight: normal; }
+
+    .print-container.full-schedule .user-name-cell {
+        text-align: left;
+        font-weight: bold;
+        padding-left: 5px;
+        width: 120px; /* Szerokość kolumny z nazwą użytkownika */
+        font-size: 8pt;
+    }
+    .print-container.full-schedule .shift-name {
+        font-size: 7pt;
+        padding: 2px 0;
+    }
+    .print-container.full-schedule .indicator {
+        width: 6px; /* Mniejsze wskaźniki */
+        height: 6px;
+        margin: 0.5px;
+    }
+
+    @media print {
+        /* General print adjustments for browsers to interpret correctly */
+        body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .no-print { display: none !important; } /* Upewnij się, że przycisk druku jest ukryty */
+    }
+}
+/* ... reszta stylów ... */
+
+/* === NOWE, ZINTEGROWANE STYLE DLA MODUŁU GRAFIKA I EWIDENCJI === */
+
+/* --- Nagłówek i Kontrolki --- */
+.schedule-wrapper {
+    background: var(--bg-panel);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-xl);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#schedule-grid-container {
+    position: relative;
+    flex-grow: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.schedule-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+}
+
+.view-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Używamy istniejących stylów dla przycisków */
+.view-controls .report-btn.secondary {
+    background-color: var(--bg-numpad-func-keys);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-interactive);
+}
+.view-controls .report-btn.secondary:hover {
+    background-color: #e1e7f0;
+    border-color: var(--border-interactive-hover);
+}
+.view-controls .report-btn.secondary.active {
+    background-color: var(--nexus-blue);
+    color: white;
+    border-color: var(--nexus-blue-darker);
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.2);
+}
+
+/* --- Siatka Grafiku --- */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.2fr) repeat(var(--day-count, 7), 1fr);
+    grid-template-rows: auto repeat(var(--user-row-count, 1), minmax(60px, auto));
+    gap: 8px;
+}
+
+.grid-header {
+    font-weight: 600;
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    border-radius: var(--border-radius-base);
+    background: var(--bg-accent-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    border: 1px solid var(--border-color-light);
+}
+
+.grid-name, .grid-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-base);
+    transition: all 0.2s ease-out;
+    position: relative;
+    z-index: 2;
+}
+
+.grid-name {
+    font-weight: 700;
+    padding: 0.8rem 1.2rem;
+    background-color: var(--bg-accent-light);
+    color: var(--nexus-blue-darker);
+    text-align: left;
+    justify-content: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-left: 4px solid var(--nexus-blue);
+}
+
+.grid-name:hover {
+    background-color: var(--nexus-blue-light);
+    transform: translateX(2px);
+}
+
+.grid-cell {
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    background-color: var(--bg-panel);
+    color: var(--text-secondary);
+}
+
+/* --- Kolorystyka Komórek --- */
+.grid-header.is-today, .grid-cell.is-today {
+    background-color: var(--nexus-blue-light) !important;
+    border-color: var(--nexus-blue) !important;
+    color: var(--nexus-blue-darker);
+}
+.grid-header .day-of-week {
+    font-size: 0.8em;
+    text-transform: uppercase;
+}
+.grid-header .date-number {
+    font-size: 1.1em;
+}
+
+.grid-name.is-clocked-in {
+    background-color: var(--nexus-green-light);
+    color: var(--nexus-green-darker);
+    border-left-color: var(--nexus-green);
+}
+.grid-name.is-clocked-in::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--nexus-green);
+    margin-right: 8px;
+    animation: pulse-green 2s infinite;
+}
+
+.grid-header.is-weekend, .grid-cell.is-weekend {
+    background-color: #f9fafb; /* Leciutko szare tło dla weekendów */
+}
+
+/* Kolory dla urlopów i zdarzeń */
+.grid-cell.is-vacation { background: var(--nexus-red-light); color: var(--nexus-red-darker); font-weight: 700; }
+.grid-cell.is-l4 { background: var(--nexus-orange-light); color: var(--nexus-orange-darker); font-weight: 700; }
+.grid-cell.has-shift { color: #fff; border-color: transparent; }
+
+.grid-cell.is-editable { cursor: pointer; }
+.grid-cell.is-editable:hover { transform: scale(1.05); box-shadow: var(--shadow-medium); z-index: 5; }
+
+/* Placeholder dla pustej siatki */
+.grid-placeholder-row {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-placeholder);
+    font-style: italic;
+    background: #fdfdfd;
+    border-radius: var(--border-radius-base);
+}
+
+/* --- Style dla Panelu Administratora (spójne z resztą) --- */
+.admin-header-nav .btn.active {
+    background: var(--surface-color);
+    color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-weight: 600;
+}
+/* --- NOWE STYLE DLA WEEEEKENDU I POPRAWKI CZYTELNOŚCI --- */
+.grid-header.is-weekend, .grid-cell.is-weekend {
+    background-color: var(--bg-accent-light) !important; /* Jaśniejsze tło dla weekendów */
+    color: var(--text-secondary); /* Ciemniejszy tekst dla lepszego kontrastu */
+}
+
+/* Podświetlenie aktywnego dnia (is-today) dla weekendu */
+.grid-header.is-weekend.is-today, .grid-cell.is-weekend.is-today {
+    background-color: var(--nexus-blue-light) !important;
+    border: 2px solid var(--nexus-blue) !important; /* Grubsza ramka dla wyróżnienia */
+    color: var(--nexus-blue-darker);
+}
+
+/* Poprawka dla nazwisk pracowników, aby miały więcej "oddechu" */
+.grid-name {
+    padding: 1rem 1.2rem;
+}
+
+/* Delikatne przyciemnienie pustych komórek, aby lepiej je odróżnić */
+.grid-cell:not(.has-shift):not(.is-vacation):not(.is-l4) {
+    background-color: var(--bg-panel); /* Upewniamy się, że tło jest białe */
+    opacity: 0.8; /* Lekko je "gasimy" */
+}
+.grid-cell.is-weekend:not(.has-shift):not(.is-vacation):not(.is-l4) {
+    background-color: var(--bg-accent-light) !important; /* Tło zgodne z nagłówkiem weekendu */
+    opacity: 0.9;
+}
+/* --- KONIEC NOWYCH STYLÓW --- *//* --- NOWE STYLE DLA NAZWY ŚWIĘTA --- */
+.holiday-name {
+    font-size: 0.8em;
+    font-weight: 700;
+    display: block;
+    margin-top: 4px;
+    color: var(--nexus-red-darker);
+}
+.grid-header.is-holiday {
+    background-color: var(--nexus-red-light) !important;
+}/* === NOWE, DEDYKOWANE STYLE DLA PANELU AKCJI W GRAFIKU === */
+.schedule-actions-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Elastyczna siatka */
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--bg-accent-light);
+    border-radius: var(--border-radius-xl);
+    border: 1px solid var(--border-color);
+}
+
+.action-tile-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8em;
+    padding: 1rem;
+    border-radius: var(--border-radius-base);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-btn);
+    position: relative; /* Dla plakietki */
+}
+
+.action-tile-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--nexus-blue);
+    color: var(--nexus-blue-darker);
+}
+
+.action-tile-btn.primary {
+    background-color: var(--nexus-green);
+    border-color: var(--nexus-green-darker);
+    color: white;
+}
+.action-tile-btn.primary:hover {
+    background-color: var(--nexus-green-darker);
+    color: white;
+}
+
+.action-tile-btn .badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--nexus-red);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 0.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-accent-light);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}/* === NOWE, POPRAWIONE STYLE DLA TABELI W PANELU MANAGERA === */
+.table-container {
+    background-color: var(--bg-accent-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden; /* Ważne dla zaokrąglonych rogów */
+}
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-container th, 
+.table-container td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color-light);
+}
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+.table-container thead {
+    background-color: var(--bg-accent-light); /* Jasne tło dla nagłówka */
+}
+.table-container th {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.table-container td {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+.table-container tbody tr:hover {
+    background-color: var(--bg-panel);
+}
+.table-container .report-btn.small {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+}/* === NOWE STYLE DLA WSKAŹNIKÓW CZASU PRACY === */
+.work-issue-indicator {
+    font-size: 0.8em;
+    font-weight: 700;
+    display: block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: white;
+}
+.work-issue-indicator.late {
+    background-color: var(--nexus-red); /* Czerwone tło dla spóźnień */
+}
+.work-issue-indicator.early {
+    background-color: var(--nexus-orange); /* Pomarańczowe tło dla wcześniejszych wyjść */
+}
+.work-issue-indicator.overtime {
+    background-color: var(--nexus-green); /* Zielone tło dla nadgodzin */
+}/* === NOWE, ZAAWANSOWANE STYLE DLA PANELU "PRACOWNICY" === */
+#admin-section-users .admin-section-header {
+    margin-bottom: 0;
+}
+#admin-section-users h4 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+.table-container {
+    background-color: var(--bg-accent-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+}
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+}
+.table-container th, 
+.table-container td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color); /* Zmieniono na ciemniejszą linię */
+}
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+.table-container thead {
+    background-color: var(--bg-panel); /* Białe tło dla nagłówka */
+}
+.table-container th {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    border-bottom-width: 2px; /* Grubsza linia pod nagłówkiem */
+}
+.table-container td {
+    color: var(--text-primary);
+    font-weight: 600; /* Pogrubiony tekst w komórkach */
+}
+.table-container tbody tr {
+    transition: background-color 0.15s ease-out;
+}
+.table-container tbody tr:hover {
+    background-color: var(--bg-panel);
+}
+/* Style dla przycisków akcji w tabeli */
+.table-container td .report-btn.small {
+    padding: 0.6rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+}/* === NOWE, POPRAWIONE STYLE DLA MODALA PODSUMOWANIA PRACOWNIKA === */
+#user-summary-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.summary-column {
+    background-color: var(--bg-accent-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    padding: 1.5rem;
+}
+
+.summary-column h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--nexus-blue-darker);
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color-light);
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed var(--border-color-light);
+}
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row .label {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.summary-row .value {
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.summary-row .value.positive { color: var(--nexus-green-darker); }
+.summary-row .value.negative { color: var(--nexus-red-darker); }
+
+.summary-row.total-row {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border-color);
+    border-bottom: none;
+}
+.summary-row.total-row .label {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--text-primary);
+}
+.summary-row.total-row .value {
+    font-size: 1.2em;
+    font-weight: 800;
+}/* === NOWE STYLE DLA PANELU EWIDENCJI CZASU PRACY === */
+.timesheet-filters-and-add-button {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-end; /* Wyrównuje kontrolki do dolnej krawędzi */
+    flex-wrap: wrap; /* Pozwala na zawijanie na mniejszych ekranach */
+}
+.timesheet-filters-and-add-button .form-group {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 150px; /* Minimalna szerokość dla czytelności */
+}
+.timesheet-filters-and-add-button .btn {
+    flex-shrink: 0; /* Zapobiega kurczeniu się przycisku */
+    white-space: nowrap; /* Zapobiega zawijaniu tekstu */
+}
+.timesheet-mode-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+    gap: 0.5rem;
+}
+.timesheet-mode-toggle .btn {
+    padding: 0.5rem 1rem;
+}
+.timesheet-mode-toggle .btn.active {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+/* Poprawka dla tabeli ewidencji */
+#timesheet-management-tbody tr {
+    transition: background-color 0.2s ease;
+}
+#timesheet-management-tbody tr:hover {
+    background-color: var(--bg-accent-light);
+}
+#timesheet-management-tbody input[type="time"] {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+#timesheet-management-tbody input[type="time"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    outline: none;
+}

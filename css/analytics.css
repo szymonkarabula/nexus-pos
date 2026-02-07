@@ -1,0 +1,301 @@
+/* =============================================
+   ANALYTICS & REPORTS DETAILED STYLES
+   Style dla analityk sprzedaży i szczegółowych raportów
+   ============================================= */
+
+/* Style for filters and generate button row */
+.filters-and-generate-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.filters-and-generate-row .date-range-selector {
+    margin-bottom: 0;
+}
+
+/* General style for detailed report sections */
+.report-details-section {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.report-details-section h4 {
+    font-size: 1.2rem;
+    color: var(--nexus-blue-darker);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 0.7rem;
+}
+
+/* Style for nested tables */
+.report-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.report-details-table th,
+.report-details-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+    text-align: left;
+}
+
+.report-details-table th {
+    background-color: var(--bg-accent-light);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.report-details-table td {
+    color: var(--text-primary);
+}
+
+.report-details-table tr:last-child td {
+    border-bottom: none;
+}
+
+.report-details-table .total-row td {
+    font-weight: 700;
+    font-size: 1rem;
+    border-top: 2px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.report-details-table .value {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+.report-details-table .value.bold {
+    font-weight: 600;
+}
+.report-details-table .value.primary-color {
+    color: var(--nexus-blue);
+}
+
+/* Sub-navigation for Sales Analytics */
+.sales-analytics-subnav {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.sales-analytics-subnav::-webkit-scrollbar {
+    display: none;
+}
+
+.sales-analytics-subnav-btn {
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+    border: none;
+    background-color: transparent;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    white-space: nowrap;
+}
+
+.sales-analytics-subnav-btn:hover {
+    background-color: var(--bg-accent-light);
+    color: var(--nexus-blue-darker);
+}
+
+.sales-analytics-subnav-btn.active {
+    background-color: var(--nexus-blue);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 110, 255, 0.2);
+    font-weight: 700;
+}
+
+/* Styles for the sub-view containers */
+.analytics-subview {
+    display: none;
+    animation: contentFadeIn 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    padding-top: 1rem;
+}
+
+.analytics-subview.active-subview {
+    display: block;
+}
+
+/* Receipt imitation style */
+.receipt-imitation {
+    position: relative;
+    background-color: #fdfdfd;
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    width: 380px;
+}
+.receipt-imitation::before,
+.receipt-imitation::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5%;
+    bottom: 5%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+    border-radius: 100px / 10px;
+}
+
+.receipt-imitation::before {
+    left: 10px;
+    transform: rotate(-3deg);
+}
+
+.receipt-imitation::after {
+    right: 10px;
+    transform: rotate(3deg);
+}
+
+/* Report type badge */
+.report-type-badge {
+    display: inline-block;
+    padding: 0.4em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: var(--border-radius-base);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.report-type-badge.blue {
+    background-color: var(--nexus-blue);
+}
+.report-type-badge.red {
+    background-color: var(--nexus-red);
+}
+
+/* Report action tiles container */
+.report-action-tiles-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.report-action-tiles-container .setting-card-item {
+    flex-basis: 280px;
+    flex-grow: 1;
+}
+
+/* Reports history header with filter */
+.reports-history-header-with-filter {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color-light);
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+.reports-history-header-with-filter h3 {
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+    font-size: 1.1rem;
+    color: var(--nexus-blue-darker);
+    font-weight: 600;
+}
+
+.date-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.date-filter-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.date-filter-group input[type="month"] {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-interactive);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: var(--bg-panel);
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.date-filter-group input[type="month"]:focus {
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.2);
+    outline: none;
+}
+
+/* Columns layout for reports */
+.reports-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+.reports-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Report summary table */
+.report-summary-table-container {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-base);
+    padding: 1rem 1.5rem;
+}
+.report-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.report-summary-table td {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border-color-light);
+    vertical-align: middle;
+}
+.report-summary-table tr:last-child td {
+    border-bottom: none;
+}
+.report-summary-table td.label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+.report-summary-table td.value {
+    text-align: right;
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+.report-summary-table td.positive { color: var(--nexus-green-darker); }
+.report-summary-table td.negative { color: var(--nexus-red-darker); }
+.report-summary-table tr.total-row td {
+    font-weight: 800;
+    font-size: 1.2rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border-color);
+}
+

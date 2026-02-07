@@ -1,0 +1,944 @@
+/**
+ * ================================================
+ * STYLE: Moduł Centralne Repozytorium Kas (CRK)
+ * ================================================
+ */
+
+/* === GŁÓWNY KONTENER === */
+.crk-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 1rem;
+    padding: 0;
+}
+
+/* === KOMPAKTOWY NAGŁÓWEK === */
+.crk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.crk-summary-compact {
+    display: flex;
+    gap: 2rem;
+}
+
+.crk-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.crk-summary-item i {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: white;
+}
+
+.crk-summary-item:nth-child(1) i {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.crk-summary-item:nth-child(2) i {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.crk-summary-item:nth-child(3) i {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.crk-summary-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.crk-summary-item .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.crk-summary-item .value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.crk-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.crk-btn-icon {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.crk-btn-icon:hover {
+    background: var(--nexus-blue);
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* === STATUS ONLINE Z SYMULACJĄ === */
+.crk-status-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.crk-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.crk-status-indicator.online {
+    background: linear-gradient(135deg, rgba(72, 187, 120, 0.15) 0%, rgba(72, 187, 120, 0.05) 100%);
+    color: var(--nexus-green);
+    border: 1px solid var(--nexus-green);
+}
+
+.crk-status-indicator.offline {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%);
+    color: var(--nexus-red);
+    border: 1px solid var(--nexus-red);
+}
+
+.crk-status-indicator i.fa-circle {
+    font-size: 0.6rem;
+    animation: pulse-online 2s infinite;
+}
+
+.crk-status-indicator.online i.fa-circle {
+    color: var(--nexus-green);
+    text-shadow: 0 0 8px var(--nexus-green);
+}
+
+.crk-status-indicator.offline i.fa-circle {
+    color: var(--nexus-red);
+    animation: pulse-offline 2s infinite;
+}
+
+.crk-status-text {
+    font-weight: 700;
+    min-width: 50px;
+}
+
+.crk-status-details {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.8;
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid currentColor;
+    transition: all 0.3s ease;
+}
+
+.crk-status-indicator:hover .crk-status-details {
+    opacity: 1;
+}
+
+@keyframes pulse-online {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes pulse-offline {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+}
+
+/* Animacja synchronizacji */
+.crk-status-indicator.online::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(72, 187, 120, 0.3), transparent);
+    animation: sync-slide 3s infinite;
+}
+
+@keyframes sync-slide {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* === KOMPAKTOWE FILTRY === */
+.crk-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.crk-filter-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.crk-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.crk-filter-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 60px;
+}
+
+.crk-filter-btn,
+.crk-date-btn,
+.crk-payment-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.crk-filter-btn:hover,
+.crk-date-btn:hover,
+.crk-payment-btn:hover {
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+}
+
+.crk-filter-btn.active,
+.crk-date-btn.active,
+.crk-payment-btn.active {
+    background: var(--nexus-blue);
+    color: white;
+    border-color: var(--nexus-blue);
+}
+
+/* === TOGGLE SWITCH - WIDOK ROZSZERZONY === */
+/* === TOGGLE SWITCH - WIDOK ROZSZERZONY === */
+.crk-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    user-select: none;
+}
+
+.crk-toggle-wrapper {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.crk-toggle-switch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 24px;
+    appearance: none;
+    background: var(--bg-accent-light);
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+}
+
+.crk-toggle-switch:checked {
+    background: var(--nexus-blue);
+    border-color: var(--nexus-blue);
+}
+
+.crk-toggle-slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.crk-toggle-switch:checked ~ .crk-toggle-slider {
+    transform: translateX(20px);
+    background: white;
+}
+
+.crk-toggle-switch:focus {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* === WYSZUKIWANIE === */
+.crk-search-row {
+    display: flex;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.crk-search-input-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 100%;
+}
+
+.crk-search-input-wrapper i.fa-search {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+#crk-search-input {
+    width: 100%;
+    padding: 0.6rem 2.5rem 0.6rem 2.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+#crk-search-input:focus {
+    outline: none;
+    border-color: var(--nexus-blue);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#crk-search-clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--text-secondary);
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 0.75rem;
+}
+
+#crk-search-clear:hover {
+    background: var(--nexus-red);
+}
+
+/* === LISTA TRANSAKCJI === */
+.crk-transactions-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.crk-loading,
+.crk-empty,
+.crk-error {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.crk-error {
+    color: var(--nexus-red);
+}
+
+/* === ELEMENT TRANSAKCJI === */
+.crk-transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.crk-transaction-item:hover {
+    border-color: var(--nexus-blue);
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.crk-transaction-item.fiscal {
+    border-left: 4px solid #667eea;
+}
+
+.crk-transaction-item.nonfiscal {
+    border-left: 4px solid #f5576c;
+}
+
+.crk-tx-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.crk-transaction-item.fiscal .crk-tx-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.crk-transaction-item.nonfiscal .crk-tx-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.crk-tx-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.crk-tx-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    gap: 1rem;
+}
+
+.crk-tx-id {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.crk-tx-date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.crk-tx-details {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.crk-tx-details span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.crk-tx-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.crk-tx-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.crk-tx-left {
+    flex: 1;
+}
+
+.crk-tx-number {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.crk-tx-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.crk-tx-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.crk-tx-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+}
+
+.crk-tx-amount {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--nexus-green);
+}
+
+.crk-tx-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.crk-tx-badge.fiscal {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.crk-tx-badge.non-fiscal {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+/* === STANY === */
+.crk-loading,
+.crk-error,
+.crk-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.crk-loading i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--nexus-blue);
+}
+
+.crk-error i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--nexus-red);
+}
+
+.crk-placeholder i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+/* === MODERN RECEIPT DETAIL (Wersja Nowoczesna) === */
+.crk-modern-detail {
+    padding: 1rem;
+}
+
+.crk-detail-header-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background: var(--bg-accent-light);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.crk-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.crk-info-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.crk-info-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.crk-detail-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.crk-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.crk-items-table th {
+    text-align: left;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.crk-items-table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--border-color-light);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.crk-items-table tr:last-child td {
+    border-bottom: none;
+}
+
+.crk-items-table .col-qty { width: 60px; text-align: center; }
+.crk-items-table .col-price { text-align: right; }
+.crk-items-table .col-total { text-align: right; font-weight: 600; }
+
+.crk-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.crk-vat-table {
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+.crk-vat-table td {
+    padding: 0.25rem 0;
+    color: var(--text-secondary);
+}
+
+.crk-vat-table td:last-child {
+    text-align: right;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.crk-total-box {
+    background: var(--nexus-green-light);
+    border: 1px solid var(--nexus-green);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.crk-total-label {
+    font-size: 0.9rem;
+    color: var(--nexus-green-darker);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.crk-total-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--nexus-green-darker);
+}
+
+/* === RESPONSYWNOŚĆ === */
+@media (max-width: 1024px) {
+    .crk-summary-compact {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .crk-filter-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .crk-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* === MODAL ZE SZCZEGÓŁAMI === */
+.crk-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+}
+
+.crk-modal-top-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.crk-modal-info-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-accent-light);
+    border-radius: 8px;
+}
+
+.crk-info-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nexus-blue);
+    color: white;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.crk-info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.crk-info-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.crk-info-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.crk-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 1rem;
+}
+
+.crk-modal-section {
+    margin-bottom: 1.5rem;
+}
+
+.crk-section-title {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.crk-modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.crk-modal-info-grid div {
+    padding: 0.5rem;
+    background: var(--bg-accent-light);
+    border-radius: 6px;
+}
+
+.crk-modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.crk-modal-table th,
+.crk-modal-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.crk-modal-table th {
+    background: var(--bg-accent-light);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.crk-modal-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.crk-total-row {
+    background: var(--bg-accent-light) !important;
+    font-weight: 700;
+}
+
+.crk-modal-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: var(--bg-accent-light);
+    border-radius: 8px;
+}
+
+.crk-total-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.crk-total-amount {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--nexus-blue);
+}
+
+.crk-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+.crk-modal-btn {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.crk-modal-btn.primary {
+    background: var(--nexus-blue);
+    color: white;
+}
+
+.crk-modal-btn.primary:hover {
+    background: var(--nexus-blue-darker);
+    transform: translateY(-1px);
+}
+
+.crk-modal-btn.secondary {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.crk-modal-btn.secondary:hover {
+    background: var(--bg-hover);
+}
